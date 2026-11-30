@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.4.4 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.4.6 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1134,7 +1134,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.4.4</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.4.6</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -6940,7 +6940,7 @@ window.boardSetKademe = function(kademe) {
             cocukKulubu: 'Ne işe yarar: MEB Çocuk Kulübü yönergesi evrakları (kuruluş, YK, kayıt, program, yoklama, ücret) ve 💰 Mali İşler: aylık gelir dağılımı (bilanço), puantaj, vergi/tavan hesaplı ödeme bordrosu, YK kararları, aidat takibi.\nNasıl: İlgili EK formunu açın; havuz ve öğrenci bilgilerini doldurup yazdırın.',
             ogrenciIsleri: 'Ne işe yarar: Kayıt, şube, devamsızlık, dilekçe ve öğrenci işlemleri.\nNasıl: Alt başlığı seçin; öğrenci havuzundan bilgi çekin veya elle düzenleyin. Dilekçeler ayrı sayfa yazdırılır.',
             kantinKira: 'Ne işe yarar: Kantin kira hesabı ve sözleşme taslağı.\nNasıl: Kira tutarını (kuruş dahil) girin; hesaplanacak ayları işaretleyin; yalnızca tikli aylar hesaba katılır.',
-            kurulToplanti: 'Ne işe yarar: Öğretmenler Kurulu gündemi, karar önerileri ve tutanak.\nNasıl: Kademe/tür seçin; gündem maddesini açın; hazır karar ekleyin. Tarih varsayılanı sene başı takvimine göredir.',
+            kurulToplanti: 'Ne işe yarar: Öğretmenler Kurulu gündemi, karar önerileri ve tutanak; “📝 Tam Tutanak” seçilen gündem maddelerinden okul bilgileri, öğretmen havuzu ve güncel mevzuat kütüphanesiyle uzun ve resmî bir toplantı tutanağı hazırlar.\nNasıl: Kademe/tür seçin; gündem maddelerini ve kararları düzenleyin. Tam Tutanak sekmesinde tarih, yazman ve katılımı girip “Tutanağı oluştur”a dokunun; ardından “Tutanağı düzenle” ile istediğiniz gibi değiştirin, düzenlemeler kaydedilir.',
             aileBirligi: 'Ne işe yarar: Okul-Aile Birliği organları, seçim ve kararlar.\nNasıl: Organları ve üyeleri doldurun; tutanak/yazıları yazdırın.',
             imzaCizelgesi: 'Ne işe yarar: İşçi imza, puantaj ve görev tebliğleri (TYP, İUP, bahçe görevlisi vb.).\nNasıl: İlgili alt formu seçin; personeli diğer personel havuzundan seçin. Puantaj yatay A4 yazdırılır.',
             dogumIzni: 'Ne işe yarar: Doğum izni üst yazısı ve ekleri.\nNasıl: Personeli seçip tarih/süreleri doldurun; yazdırın.',
@@ -20507,7 +20507,7 @@ window.okUpdateKulupAdi = function(idx, value) {
 
                 <div class="no-print mb-3">
                     <h3 class="text-xl font-bold text-slate-800 flex items-center gap-2">✅ Öğretmen Evrak/Görev Takibi</h3>
-                    <p class="text-xs text-slate-500 mt-1">Her hücreye tıklayın: 1. tık <span class="font-bold text-emerald-600">yeşil ✓ (teslim/yapıldı)</span>, 2. tık <span class="font-bold text-rose-600">kırmızı ✗ (eksik)</span>, 3. tık boş. Öğretmenler Personel Havuzu'ndan gelir. Sütunlar (evrak/görev) eklenip düzenlenebilir. Çıktı tek yatay A4 sayfasıdır.</p>
+                    <p class="text-xs text-slate-500 mt-1">Her hücreye tıklayın: 1. tık <span class="font-bold text-emerald-600">yeşil ✓ (teslim/yapıldı)</span>, 2. tık <span class="font-bold text-rose-600">kırmızı ✗ (eksik)</span>, 3. tık boş. Öğretmenler Personel Havuzu'ndan gelir (idareciler ve diğer personel hariç); satır başındaki <b class="text-rose-600">−</b> ile öğretmeni çizelgeden çıkarabilir, alttan geri alabilirsiniz. Sütunlar (evrak/görev) eklenip düzenlenebilir. Çıktı tek yatay A4 sayfasıdır.</p>
                 </div>
 
                 <div class="no-print bg-white border border-slate-200 rounded-xl p-3 mb-4">
@@ -20552,7 +20552,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                             ${ogr.map((o, i) => `
                                 <tr>
                                     <td style="border:0.4mm solid #000;text-align:center;font-size:9pt;padding:0.5mm;">${i+1}</td>
-                                    <td style="border:0.4mm solid #000;padding:0.5mm 2mm;font-size:9pt;white-space:nowrap;">${escHtml2(o.name)}${o.title ? ` <span style="color:#64748b;font-size:7pt;">(${escHtml2(o.title)})</span>` : ''}</td>
+                                    <td style="border:0.4mm solid #000;padding:0.5mm 2mm;font-size:9pt;white-space:nowrap;"><button type="button" class="ot-cikar no-print" onclick="otCikar('${o.id}')" title="Çizelgeden çıkar (Personel Havuzu'ndan silinmez)">−</button>${escHtml2(o.name)}${o.title ? ` <span style="color:#64748b;font-size:7pt;">(${escHtml2(o.title)})</span>` : ''}</td>
                                     ${t.sutunlar.map(s => durumHucre(o.id, s.id)).join('')}
                                 </tr>
                             `).join('')}
@@ -20571,6 +20571,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                     </div>
                     ` : '<p class="text-center text-slate-400 py-10 no-print">Personel Havuzu\'nda öğretmen bulunamadı. Önce Personel Havuzu\'na öğretmen ekleyin.</p>'}
                 </div>
+                ${typeof otCikarilanHtml === 'function' ? otCikarilanHtml() : ''}
             `;
         };
         /* ==================== /ÖĞRETMEN EVRAK/GÖREV TAKİBİ ==================== */
@@ -20620,7 +20621,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                 + '<div style="font-weight:bold;font-size:10pt;text-transform:uppercase;text-decoration:underline;margin-top:3mm;">' + escHtml2((t.baslik||'').toLocaleUpperCase('tr')) + '</div>'
                 + '<div style="border-bottom:1mm double #000;margin:3mm 0;"></div>';
             wrap.appendChild(baslikDiv);
-            wrap.appendChild(alan.cloneNode(true));
+            (function (kl) { kl.querySelectorAll('.ot-cikar').forEach(function (x) { x.remove(); }); wrap.appendChild(kl); })(alan.cloneNode(true));
             printRoot.innerHTML = '';
             printRoot.appendChild(wrap);
             document.body.classList.add('ot-printing');
@@ -30538,7 +30539,8 @@ window.okUpdateKulupAdi = function(idx, value) {
                             <button onclick="boardSetDonem('yil_sonu')" class="px-3 py-1.5 text-xs font-semibold rounded-lg transition ${donem === 'yil_sonu' ? 'bg-white text-slate-800 shadow' : 'text-slate-600'}">Yıl Sonu</button>
                         </div>
 
-                        <div class="flex bg-indigo-50 p-1 rounded-xl border border-indigo-100">
+                        <div class="flex flex-wrap bg-indigo-50 p-1 rounded-xl border border-indigo-100">
+                            <button onclick="boardSetView('tamTutanak')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition ${view === 'tamTutanak' ? 'bg-emerald-600 text-white shadow' : 'text-emerald-700'}">📝 Tam Tutanak</button>
                             <button onclick="boardSetView('tutanak')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition ${view === 'tutanak' ? 'bg-indigo-600 text-white shadow' : 'text-indigo-700'}">Toplantı Kararları</button>
                             <button onclick="boardSetView('imza')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition ${view === 'imza' ? 'bg-indigo-600 text-white shadow' : 'text-indigo-700'}">İmza Çizelgesi</button>
                             <button onclick="boardSetView('ozet')" class="px-3.5 py-1.5 text-xs font-bold rounded-lg transition ${view === 'ozet' ? 'bg-indigo-600 text-white shadow' : 'text-indigo-700'}">Karar Özeti (Tek Sayfa)</button>
@@ -30560,6 +30562,10 @@ window.okUpdateKulupAdi = function(idx, value) {
                 </div>
             `;
 
+            /* v7.4.5: kütüphaneden tam tutanak */
+            if (view === 'tamTutanak') {
+                return menuHtml + (typeof ttEkran === 'function' ? ttEkran({ list: list, donem: donem, params: params, kademe: kademe }) : '');
+            }
             /* ================= KARAR ÖZETİ (Kompakt, sıralı karar listesi) ================= */
             if (view === 'ozet') {
                 const kararli = list.filter(m => (m.yorum || '').trim());
@@ -33250,6 +33256,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                     <p class="text-xs text-slate-500 mb-3">Öğrenci devamsızlık takibi, veli bildirim yazıları ve disiplin/davranış değerlendirme belgeleri.</p>
                     <div class="flex flex-wrap gap-1.5 p-1.5 bg-slate-100 rounded-xl border border-slate-200 w-fit">
                         ${sekmeler.map(s => `<button onclick="oiSetView('${s[0]}')" class="px-3 py-2 text-xs font-bold rounded-lg transition ${view === s[0] ? 'bg-indigo-600 text-white shadow' : 'text-slate-600 hover:bg-white'}">${s[1]} ${s[2]}</button>`).join('')}
+                        ${(() => { const kt = state.koruyucuTedbir; const n = kt && Array.isArray(kt.dosyalar) ? kt.dosyalar.filter(d => d && d.durum !== 'kapandi').length : 0; return `<button onclick="switchTab('koruyucuTedbir')" title="Koruyucu ve Destekleyici Tedbirler" class="px-3 py-2 text-xs font-bold rounded-lg transition text-rose-700 hover:bg-white">🛡️ Tedbir Dosyaları${n ? ` <span class="ml-0.5 inline-block bg-rose-600 text-white rounded-full px-1.5 text-[10px] leading-4">${n}</span>` : ''} ↗</button>`; })()}
                     </div>
                 </div>
             `;
@@ -39749,7 +39756,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.4.4';
+        window.PORTAL_SURUM = '7.4.6';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -40029,6 +40036,13 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'İşaret kutusuna dokununca sayfanın başa atlaması giderildi (ör. Pansiyon Belletici ve Nöbet’te öğretmen seçerken): kendi içinde kayan listeler yerinde kalır, dokunduğunuz kutu parmağınızın altında durur. Düzeltme tüm modüllerde geçerlidir.',
+            'Öğrenci İşleri’ne “🛡️ Tedbir Dosyaları” kısayolu eklendi; açık dosya sayısı düğmede görünür, PIN varsa önce PIN sorulur.',
+            'Öğretmen Evrak/Görev Takibi’ne artık yalnız öğretmenler gelir (müdür, müdür yardımcısı ve diğer personel hariç). Satır başındaki “−” ile öğretmeni çizelgeden çıkarabilir, alttaki “Çıkarılanlar” bölümünden geri alabilirsiniz; Personel Havuzu’ndan silinmez, yazdırmada “−” görünmez.',
+            'Öğretmenler Kurulu → yeni “📝 Tam Tutanak”: seçtiğiniz gündem maddelerinden resmî, uzun ve tutarlı bir toplantı tutanağı hazırlanır — başlık ve toplantı bilgileri, katılmayanlar (mazeretli/raporlu/izinli/mazeretsiz), gündem, açılış, her madde için mevzuata dayanan görüşme metni ve söz alan öğretmenler (müdür yardımcısı, rehber öğretmen, zümre başkanları, kurul üyeleri personel havuzundan), dilek-temenni, kapanış, alınan kararlar, yazman ve müdür imzası, katılanlar imza listesi.',
+            'Tam Tutanak okul bilgileriyle uyumludur: okul adı, kademe yönetmeliği, Okul Profili şartları (ör. pansiyon yoksa “uygulama bulunmadığı” yazılır, rehber öğretmen yoksa RAM iş birliği), şube rehber öğretmenleri, kurul sayısı ve çalışma takvimi tarihleri metne kendiliğinden girer. Gündemde kendi yazdığınız karar varsa o kullanılır.',
+            'Oluşturulan tutanak “✏️ Tutanağı düzenle” ile her satırıyla değiştirilebilir; düzenlemeler kalıcıdır. “🔀 Farklı anlatımla oluştur” aynı içeriği başka cümle kalıplarıyla yeniden yazar. Mevzuat dayanakları isterseniz tutanağa eklenir. İnternet ve yapay zekâ gerekmez; veri cihazdan çıkmaz.',
+            'Tutanak kütüphanesi (sürüm 2026.11.1) programdan ayrı tutulur ve paylaşılan yeni mevzuat, genelge ve çalışma takvimine göre güncellenir; kütüphane güncellendiğinde eski tutanağın yanında “yeniden oluşturmanız önerilir” uyarısı çıkar.',
             'Telefonda menüye her zaman ulaşılır: ekranın sol kenarında, tam ekran evrak düzenleyici ve baskı önizlemesi dahil her durumda üstte duran “☰ Menü” tutamağı var. Tam ekrandayken ilk dokunuş tam ekrandan çıkarır (düzenleyiciyi kapatır / önizlemeden döner), sonraki dokunuş menüyü açar; menü açılır pencerelerin de üstünde açılır.',
             'Yeni modül: 🛡️ Koruyucu ve Destekleyici Tedbirler (Öğrenci İşleri grubu). 5395 danışmanlık tedbiri (Tebliğ, RG 24.04.2026): dosya kaydı, md. 9 süreleri (5 iş günü görevlendirme, 3 iş günü başlatma, 10 gün aile başvurusu, 5 iş günü uygulama planı, üçer aylık rapor) ve gecikme uyarıları; 14 modülden yaş grubuna göre 8 çocuk + 8 aile oturumluk takvim (on beş günde bir), çevrim içi oturum ve 15 dosya sınırı denetimi; evraklar: görevlendirme ve tebliğ şerhi, bilgilendirme belgesi, aile daveti, gelmedi bildirimi, adres tespiti, El Kitabı Çocuk ve Aile Tanıma Formu, Uygulama Planı, Değerlendirme Süreç Raporu, mahkeme üst yazıları (kapalı zarf), kaldırma/devam, danışman değişikliği, md. 9/4 bildirim tutanağı, oturum devam çizelgesi.',
             'Aynı modülde: eğitim tedbiri (okul idaresi — uygulama planı, üç aylık rapor, devamsızlık ve nakil bildirimi), 6284 koruyucu/önleyici tedbir (okula yaklaşmama, teslim alabilecek/alamayacak kişiler, kayıtlarda gizlilik talimatı, giriş-çıkış görevlileri için gizli bilgi notu, ihlal tutanağı ve kolluk yazısı, süre bitiş uyarısı) ve 2828 koruma kararı (veli yetkisini kullanan kurum yetkilisi, bilgi formu, izin belgesi). Bilgiler yalnızca bu cihazda; isteğe bağlı PIN ekranı; tüm evraklar GİZLİDİR ibareli.',
@@ -43624,7 +43638,13 @@ function isgPrint(kind){
     var bul = function (kok, y) { var el = kok; for (var i = 0; i < y.length && el; i++) el = el.children[y[i]]; return el; };
     /* v7.4.0: son tıklanan öğe (yeniden çizimden sonra parmağın altında kalsın) */
     var sonTik = null;
-    document.addEventListener('click', function (e) { var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null; sonTik = el ? { el: el, z: Date.now() } : null; }, true);
+    document.addEventListener('click', function (e) {
+        var t = e.target, el = null;
+        if (t && t.closest) { el = t.closest('[onclick],[onchange]'); if (!el) { var lb = t.closest('label'); if (lb) el = lb.querySelector('[onchange],[onclick]'); } }
+        sonTik = el ? { el: el, z: Date.now() } : null;
+    }, true);
+    /* v7.4.6: kaydırma kutusunun kimliği — içindeki ilk etkileşimli öğenin işleyicisi */
+    var imza = function (el) { try { var c = el.querySelector('[onchange],[onclick]'); return c ? (c.getAttribute('onchange') || c.getAttribute('onclick') || '') : ''; } catch (e) { return ''; } };
     var kur = function () {
         var gercek = window.updateUI;
         if (typeof gercek !== 'function' || gercek.__sakin) return;
@@ -43637,7 +43657,7 @@ function isgPrint(kind){
             var sx = window.scrollX, sy = window.scrollY, kutular = [];
             if (acikMi) {
                 Array.prototype.forEach.call(aktif.querySelectorAll('*'), function (el) {
-                    if (el.scrollTop > 0 || el.scrollLeft > 0) { var y = yol(el, aktif); if (y) kutular.push({ y: y, id: el.id, cls: el.className, t: el.scrollTop, l: el.scrollLeft }); }
+                    if (el.scrollTop > 0 || el.scrollLeft > 0) { var y = yol(el, aktif); if (y) kutular.push({ y: y, id: el.id, cls: el.className, im: imza(el), t: el.scrollTop, l: el.scrollLeft }); }
                 });
             }
             /* v7.4.0: ana kaydırma kutusu, açık başlıklar ve tıklanan öğenin ekrandaki yeri */
@@ -43645,8 +43665,10 @@ function isgPrint(kind){
             if (acikMi) {
                 Array.prototype.forEach.call(aktif.querySelectorAll('details'), function (dt) { detay.push(dt.open); });
                 if (sonTik && Date.now() - sonTik.z < 1500 && aktif.contains(sonTik.el)) {
-                    var oc = sonTik.el.getAttribute('onclick'), ayni = Array.prototype.filter.call(aktif.querySelectorAll('[onclick]'), function (x) { return x.getAttribute('onclick') === oc; });
-                    capa = { oc: oc, i: ayni.indexOf(sonTik.el), ust: sonTik.el.getBoundingClientRect().top };
+                    var at = sonTik.el.hasAttribute('onclick') ? 'onclick' : 'onchange';
+                    var oc = sonTik.el.getAttribute(at), ayni = Array.prototype.filter.call(aktif.querySelectorAll('[' + at + ']'), function (x) { return x.getAttribute(at) === oc; });
+                    capa = { at: at, oc: oc, i: ayni.indexOf(sonTik.el), ust: sonTik.el.getBoundingClientRect().top };
+                    sonTik = null;
                 }
             }
             var odak = document.activeElement, odakId = odak && odak.id && aktif && aktif.contains(odak) ? odak.id : null;
@@ -43675,6 +43697,13 @@ function isgPrint(kind){
                     });
                 }
             } catch (e) {}
+            /* v7.4.6: modül başındaki şeritleri (Nasıl kullanılır, eksik veri, mevzuat, sayfa araç çubuğu) yeniden çizimde koru;
+               yoksa ~180 ms kaybolup geri geliyor ve sayfa zıplıyordu */
+            var seritler = [];
+            if (acikMi) for (var sc = aktif.firstElementChild; sc; sc = sc.nextElementSibling) {
+                var scl = sc.classList;
+                if (scl.contains('tur-serit') || scl.contains('eksik-serit') || scl.contains('mevzuat-serit') || scl.contains('evrak-arac-sayfa')) seritler.push(sc); else break;
+            }
             var sonuc;
             try { sonuc = gercek.apply(this, arguments); }
             finally {
@@ -43682,12 +43711,29 @@ function isgPrint(kind){
                 atlanan.forEach(function (pn) { try { delete pn.innerHTML; } catch (e) {} });
                 if (wrap) Array.prototype.forEach.call(wrap.querySelectorAll('.tab-pane'), function (pn) { if (atlanan.indexOf(pn) < 0) pn.__cizildi = true; });
             }
+            try {
+                if (seritler.length && document.getElementById('tab-' + state.activeTab) === aktif) {
+                    for (var si = seritler.length - 1; si >= 0; si--) {
+                        var sn = seritler[si]; if (sn.isConnected) continue;
+                        var ana = ['tur-serit', 'eksik-serit', 'mevzuat-serit', 'evrak-arac-sayfa'].filter(function (c) { return sn.classList.contains(c); })[0];
+                        if (aktif.querySelector(':scope > .' + ana)) continue;
+                        aktif.insertBefore(sn, aktif.firstChild);
+                    }
+                }
+            } catch (e) {}
             /* Kaydırma ve odağı geri yükle */
             var yeniAktif = document.getElementById('tab-' + state.activeTab);
             if (acikMi && yeniAktif === aktif) {
                 kutular.forEach(function (k) {
                     var el = (k.id && document.getElementById(k.id)) || bul(aktif, k.y);
-                    if (el && (k.id || el.className === k.cls)) { el.scrollTop = k.t; el.scrollLeft = k.l; }
+                    if (!(el && (k.id || (el.className === k.cls && imza(el) === k.im)))) {
+                        el = null;
+                        if (!k.id) {
+                            var adaylar = Array.prototype.filter.call(aktif.getElementsByTagName('*'), function (x) { return x.className === k.cls && imza(x) === k.im; });
+                            if (adaylar.length === 1 || (adaylar.length && k.im)) el = adaylar[0];
+                        }
+                    }
+                    if (el) { el.scrollTop = k.t; el.scrollLeft = k.l; }
                 });
                 if (window.scrollX !== sx || window.scrollY !== sy) window.scrollTo(sx, sy);
                 try {
@@ -43695,10 +43741,17 @@ function isgPrint(kind){
                     if (detay.length && yd.length === detay.length) Array.prototype.forEach.call(yd, function (dt, i) { if (dt.open !== detay[i]) dt.open = detay[i]; });
                     if (wrap && wrap.scrollTop !== wsT) wrap.scrollTop = wsT;
                     if (capa && capa.i >= 0) {
-                        var yAyni = Array.prototype.filter.call(aktif.querySelectorAll('[onclick]'), function (x) { return x.getAttribute('onclick') === capa.oc; });
+                        var yAyni = Array.prototype.filter.call(aktif.querySelectorAll('[' + capa.at + ']'), function (x) { return x.getAttribute(capa.at) === capa.oc; });
                         var ye = yAyni[capa.i];
                         if (ye && ye.offsetParent) {
                             var fark = ye.getBoundingClientRect().top - capa.ust;
+                            /* v7.4.6: önce öğeyi içeren iç kaydırma kutularını düzelt */
+                            for (var ka = ye.parentElement; ka && Math.abs(fark) > 1 && ka !== aktif && ka !== wrap; ka = ka.parentElement) {
+                                if (ka.scrollHeight > ka.clientHeight + 1) {
+                                    var oy = getComputedStyle(ka).overflowY;
+                                    if (oy === 'auto' || oy === 'scroll') { ka.scrollTop += fark; fark = ye.getBoundingClientRect().top - capa.ust; }
+                                }
+                            }
                             if (Math.abs(fark) > 1) { if (wrap && wrap.scrollHeight > wrap.clientHeight + 1) wrap.scrollTop += fark; else window.scrollBy(0, fark); }
                         }
                     }
@@ -47384,7 +47437,7 @@ window.KDT_TANIMA = [
         var formHtml = form.length ? '<div class="no-print bg-white border border-slate-200 rounded-xl p-3 mb-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">' + form.map(function (f) { return alan('evrak.' + id + '.' + f[0], f[1], e[f[0]], f[2]); }).join('') + '</div>' : '';
         if (d.tur === 'k6284' && /t6Ihlal|t6Kolluk/.test(id) && (d.ihlaller || []).length > 1) formHtml += '<div class="no-print mb-3">' + sec('ihlalSec', 'İhlal kaydı', d.ihlalSec || 0, d.ihlaller.map(function (x, i) { return [i, (i + 1) + '. ' + (x.zaman || '') + ' ' + (x.kisi || '')]; })) + '</div>';
         var yatay = false;
-        return liste + formHtml + '<div id="kdt-evrak-' + d.id + '-' + id + '" data-evrak="1" data-evrak-kimlik="kdt-' + d.id + '-' + id + '"' + (yatay ? ' data-evrak-yatay="1"' : '') + ' class="bg-white text-black border border-slate-300 rounded-lg mx-auto" style="font-family:\'Times New Roman\',serif;font-size:12pt;line-height:1.4;padding:14mm 15mm;max-width:200mm">' + kdtEvrakHtml(d, id) + '</div>';
+        return liste + formHtml + '<div id="kdt-evrak-' + d.id + '-' + id + '" data-evrak="1" data-evrak-kimlik="kdt-' + d.id + '-' + id + '"' + (yatay ? ' data-evrak-yatay="1"' : '') + ' class="tt-belge bg-white text-black border border-slate-300 rounded-lg mx-auto" style="font-family:\'Times New Roman\',serif;font-size:12pt;line-height:1.4;padding:14mm 15mm;max-width:200mm">' + kdtEvrakHtml(d, id) + '</div>';
     }
 })();
 /* ==================== /v7.4.3 koruyucu ve destekleyici tedbirler ==================== */
@@ -48209,6 +48262,588 @@ window.MKO_OE = {"ogretmen":[{"ad":"Manava Gidiyorum","g":"Düşünüyorum ve Ke
     window.addEventListener('load', function () { setTimeout(basla, 300); });
 })();
 /* ==================== /v7.4.3 mobil menü + evrak çubuğu ==================== */
+
+</script>
+<script>
+/* ==================== ÖĞRETMENLER KURULU TUTANAK KÜTÜPHANESİ ====================
+   Bu blok programdan bağımsız veridir; mevzuat, çalışma takvimi veya genelge değiştiğinde yalnızca bu blok
+   güncellenir ve "surum" artırılır. Yapı:
+     surum, tarih            : kütüphane sürümü ve son güncelleme günü
+     kaynaklar               : son eklenen / kontrol edilen kaynaklar (en yeni üstte)
+     takvim                  : çalışma takvimi tarihleri (metinlerde {derslerBaslama} vb. olarak kullanılır)
+     maddeler[]              : gündem konuları
+        id, ad               : kısa kimlik ve görünen ad
+        es                   : gündem maddesinin metniyle eşleşen düzenli ifade (ilk eşleşen kullanılır)
+        sart                 : (isteğe bağlı) Okul Profili şartı; yoksa "yok" metni yazılır
+        d                    : dayanaklar (mevzuat adı / genelge)
+        g                    : görüşme paragrafı anlatımları (biri seçilir); cümleler {belirteç} içerebilir
+        gd                   : döneme özel ek cümle  { sene_basi, iki_donem_basi, yil_sonu }
+        gk                   : kademeye özel ek cümle { ilkokul, ortaokul, ortaogretim, anaokulu, ozel_egitim, yaygin, birlestirilmis }
+        s                    : söz alanlar  [ { r: rol, v: [anlatımlar] } ]  — roller: mudur, my, rehber, ogretmen, sinif,
+                               zumre, brans:<unvan düzenli ifadesi>, kurul:<kurul no>
+        k                    : kararlar (hepsi yazılır); kd: döneme özel ek kararlar
+        yok                  : şart sağlanmadığında yazılacak cümle
+   Belirteçler değeri boş kalırsa içinde geçtikleri cümle kendiliğinden atlanır. */
+window.TT_KUTUPHANE = {
+    surum: '2026.11.1',
+    tarih: '2026-11-29',
+    kaynaklar: [
+        '2026-2027 Eğitim-Öğretim Yılı Çalışma Takvimi (ders başlangıcı 14 Eylül, ara tatiller 16-20 Kasım ve 8-12 Mart, yıl sonu 25 Haziran)',
+        'Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği; Ortaöğretim Kurumları Yönetmeliği (öğretmenler kurulu, nöbet, başarı ve devam hükümleri)',
+        'Türkiye Yüzyılı Maarif Modeli öğretim programları',
+        'Danışmanlık Tedbirlerinin Uygulanmasına İlişkin Tebliğ (RG 24.04.2026)'
+    ],
+    takvim: {
+        meslekiCalismaBas: '1 Eylül', uyum: '7-11 Eylül', derslerBaslama: '14 Eylül', araTatil1: '16-20 Kasım', donemSonu1: '22 Ocak',
+        yariyil: '25 Ocak - 5 Şubat', donem2Bas: '8 Şubat', araTatil2: '8-12 Mart', yilSonu: '25 Haziran', meslekiCalismaSon: '28-30 Haziran'
+    },
+    acilis: [
+        'Toplantı, okul müdürü {mudur} başkanlığında {saat} saatinde {yer} yapıldı. Yapılan yoklamada kurul üyesi {uyeSayisi} öğretmenden {katilanSayisi} öğretmenin toplantıya katıldığı, toplantı yeter sayısının sağlandığı görüldü. Saygı duruşu ve İstiklâl Marşı’nın okunmasının ardından gündem maddeleri okunarak kurulun onayına sunuldu ve oy birliğiyle kabul edildi.',
+        'Okul müdürü {mudur}, toplantıyı {saat} saatinde açarak kurul üyelerini selamladı. Yoklamada {uyeSayisi} üyeden {katilanSayisi} üyenin hazır bulunduğu tespit edildi. Saygı duruşu ve İstiklâl Marşı’nı müteakip gündem okundu; gündeme ek madde önerisi olmadığından gündem aynen kabul edildi.',
+        '{tarih} tarihinde saat {saat}’da {yer} toplanan öğretmenler kurulu, okul müdürü {mudur} tarafından açıldı. Yoklama sonucunda {katilanSayisi} üyenin katıldığı görülerek toplantı yeter sayısının bulunduğu anlaşıldı. Saygı duruşunda bulunulup İstiklâl Marşı okunduktan sonra gündem maddeleri kurulun bilgisine sunuldu ve kabul edildi.'
+    ],
+    acilisDonem: {
+        sene_basi: 'Okul müdürü, {yil} eğitim-öğretim yılının kurumumuz, öğrencilerimiz ve meslektaşlarımız için başarılı geçmesi dileğiyle sözlerine başladı; yeni katılan öğretmenleri kurula tanıttı.',
+        iki_donem_basi: 'Okul müdürü, birinci dönemde gösterilen özveri için kurul üyelerine teşekkür ederek ikinci dönemin verimli geçmesi dileğinde bulundu.',
+        yil_sonu: 'Okul müdürü, {yil} eğitim-öğretim yılı boyunca gösterilen gayret için kurul üyelerine teşekkür ederek yıl sonu değerlendirmesine geçildiğini belirtti.'
+    },
+    dilek: [
+        'Dilek ve temenniler bölümünde söz alan {ogretmen}, okulumuzda kurulan iş birliği ortamından memnuniyetini dile getirerek çalışmaların bu anlayışla sürdürülmesini diledi.',
+        'Dilek ve temenniler bölümünde {ogretmen}, alınan kararların zamanında uygulanması için zümreler arası iletişimin güçlendirilmesini önerdi; öneri kurulca olumlu karşılandı.',
+        'Dilek ve temenniler bölümünde söz alan üyeler, öğrencilerimizin akademik ve sosyal gelişimi için ortak hareket etmenin önemine değindi.'
+    ],
+    dilekDonem: {
+        yil_sonu: 'Okul müdürü, emekliye ayrılan ve tayini çıkan öğretmenlere okula katkıları için teşekkür ederek yeni görev yerlerinde başarılar diledi.'
+    },
+    kapanis: [
+        'Görüşülecek başka konu kalmadığından okul müdürü {mudur}, kurul üyelerine katılımları için teşekkür ederek toplantıyı kapattı.',
+        'Gündemde görüşülecek başka madde bulunmadığından toplantı, okul müdürü {mudur} tarafından iyi dilekler eşliğinde sona erdirildi.',
+        'Okul müdürü {mudur}, alınan kararların titizlikle uygulanacağına inandığını belirterek kurul üyelerine teşekkür etti ve toplantıyı kapattı.'
+    ],
+    genel: {
+        g: [
+            'Gündemin bu maddesinde “{konu}” konusu görüşüldü. Okul müdürü {mudur}, konuya ilişkin mevzuat hükümleri ile Bakanlık ve İlçe Millî Eğitim Müdürlüğü yazıları hakkında kurula bilgi verdi; uygulamada dikkat edilecek hususları açıkladı.',
+            '“{konu}” konusuna geçildi. Konuyla ilgili yürürlükteki düzenlemeler ve okulumuzdaki mevcut durum kurula aktarıldı; üyelerin görüş ve önerileri alındı.',
+            'Bu maddede “{konu}” ele alındı. Konunun okulumuzdaki uygulaması gözden geçirilerek iyileştirilmesi gereken yönler üzerinde duruldu.'
+        ],
+        s: [{ r: 'ogretmen', v: ['{kisi}, konuya ilişkin uygulamada karşılaşılan güçlükleri dile getirerek çözüm önerilerini paylaştı.', '{kisi}, konunun zümre toplantılarında da ele alınarak uygulamanın birlikte izlenmesini önerdi.'] }],
+        k: ['“{konu}” konusundaki iş ve işlemlerin ilgili mevzuat ve üst yazılar doğrultusunda yürütülmesine']
+    },
+    maddeler: [
+        { id: 'onceki', ad: 'Önceki toplantı kararları', es: 'önceki toplantı|önceki kurul|alınan kararlar(ın)? (gözden|okun)',
+          d: ['Öğretmenler kurulu hükümleri (ilgili kurum yönetmeliği)'],
+          g: ['Bir önceki öğretmenler kurulu toplantısında alınan kararlar okunarak uygulanma durumu tek tek değerlendirildi. Büyük bölümünün yerine getirildiği, süreklilik gerektiren kararların ise izlenmeye devam edileceği ifade edildi.',
+              'Önceki toplantı tutanağı okunarak alınan kararların uygulama sonuçları gözden geçirildi. Tamamlanan kararlar ile henüz sonuçlanmayan hususlar ayrı ayrı belirtildi.'],
+          gd: { iki_donem_basi: 'Sene başı kurulunda alınan kararların birinci dönemdeki uygulamaları üzerinde duruldu.', yil_sonu: 'Sene başı ve ikinci dönem başı kurullarında alınan kararların yıl içindeki uygulamaları değerlendirildi.' },
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, kararların uygulanmasına ilişkin izleme sonuçlarını aktardı.', 'Müdür yardımcısı {kisi}, yerine getirilmesi devam eden kararların sorumlularını hatırlattı.'] }],
+          k: ['Önceki kurul kararlarının uygulama sonuçlarının bilgi olarak kayda geçirilmesine,', 'Süreklilik gerektiren kararların uygulanmasının izlenmeye devam edilmesine'] },
+        { id: 'mevzuat', ad: 'Mevzuat ve genelgeler', es: 'mevzuat|genelge|tebliğler dergisi|resmî yazı|resmi yazı|MEBBİS|e-Okul|e-Mesem|e-Pansiyon|Bakanlık karar',
+          d: ['657 sayılı Devlet Memurları Kanunu', '1739 sayılı Millî Eğitim Temel Kanunu', '{kademeYonetmelik}'],
+          g: ['Okul müdürü {mudur}, son kuruldan bu yana yayımlanan mevzuat değişiklikleri, Bakanlık genelgeleri ve İlçe Millî Eğitim Müdürlüğü yazılarını özetleyerek kurula sundu. Tebliğler Dergisi ve resmî yazıların öğretmenlerce takip edilmesinin görevin bir parçası olduğu hatırlatıldı.',
+              'Bu maddede yürürlükteki mevzuat ile son dönemde yayımlanan genelge ve yazılar gözden geçirildi. MEBBİS ve e-Okul sistemlerindeki kişisel ve mesleki bilgilerin güncel tutulmasının her öğretmenin sorumluluğunda olduğu vurgulandı.'],
+          gk: { ortaogretim: 'e-Okul’daki not, devamsızlık ve ders kayıtlarının süresi içinde işlenmesinin öğrencilerin sınıf geçme ve mezuniyet işlemlerini doğrudan etkilediği belirtildi.', ortaokul: 'e-Okul’a not ve devamsızlık girişlerinin süresinde yapılmasının LGS ve dönem sonu işlemleri açısından önemli olduğu belirtildi.' },
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, resmî yazıların DYS üzerinden duyurulduğunu, okundu bilgisinin süresinde verilmesi gerektiğini hatırlattı.', 'Müdür yardımcısı {kisi}, e-Okul veri girişlerinin takvimini kurula aktardı.'] }],
+          k: ['Mevzuat değişiklikleri ve üst yazıların öğretmenlerce takip edilerek uygulanmasına,', 'MEBBİS ve e-Okul bilgilerinin her öğretmen tarafından güncel tutulmasına,', 'Resmî yazıların okunduğuna dair bilgilerin süresinde verilmesine'] },
+        { id: 'tymm', ad: 'TYMM ve öğretim programları', es: 'TYMM|Maarif Modeli|öğretim program|ölçme[- ]değerlendirme|beceri temelli',
+          d: ['Türkiye Yüzyılı Maarif Modeli öğretim programları', 'Talim ve Terbiye Kurulu kararları', '{kademeYonetmelik}'],
+          g: ['Türkiye Yüzyılı Maarif Modeli kapsamında güncellenen öğretim programlarının beceri temelli yaklaşımı, alan becerileri, kavramsal beceriler ve eğilimler ile değerler boyutu üzerinde duruldu. Ölçme ve değerlendirmenin süreç odaklı yürütülmesi, öğrenci ürün dosyalarının ve gözlem kayıtlarının düzenli tutulması gerektiği vurgulandı.',
+              'Öğretim programlarının uygulanmasına ilişkin esaslar görüşüldü. Programların öğrenme çıktıları ve süreç bileşenleriyle birlikte okunarak planlamaların buna göre yapılması, ölçme araçlarının çıktılarla uyumlu hazırlanması gerektiği ifade edildi.'],
+          gk: { ilkokul: 'İlkokulda öğrencinin gelişiminin bütüncül izlenmesi ve velilerle düzenli bilgi paylaşımı yapılması gerektiği belirtildi.', anaokulu: 'Okul öncesinde gelişim gözlem formlarının ve öğrenci dosyalarının düzenli işlenmesi gerektiği belirtildi.' },
+          s: [{ r: 'zumre', v: ['Zümre başkanı {kisi}, zümrelerde program incelemesinin tamamlandığını ve ortak ölçme araçlarının hazırlandığını belirtti.', 'Zümre başkanı {kisi}, programda öne çıkan beceri alanlarına yönelik ortak etkinliklerin planlandığını aktardı.'] }, { r: 'ogretmen', v: ['{kisi}, süreç değerlendirmesinde kullanılacak gözlem formlarının zümrelerce ortaklaştırılmasını önerdi.'] }],
+          k: ['Öğretim programlarının Türkiye Yüzyılı Maarif Modeli esasları doğrultusunda uygulanmasına,', 'Ölçme ve değerlendirmenin süreç odaklı yürütülmesine ve kayıtların düzenli tutulmasına,', 'Program uygulamasına ilişkin güçlüklerin zümre toplantılarında ele alınmasına'] },
+        { id: 'stratejik', ad: 'Stratejik plan ve okul gelişimi', es: 'stratejik|toplam kalite|okul gelişim|yönetim ekibi',
+          d: ['Kamu İdarelerinde Stratejik Planlamaya İlişkin Usul ve Esaslar Hakkında Yönetmelik', 'Okul gelişim modeli uygulamaları'],
+          g: ['Okulumuz stratejik planı ve okul gelişim çalışmaları hakkında bilgi verildi. Plandaki hedef ve göstergelerin izlenmesinin, eğitim-öğretim faaliyetlerinin planlanmasına yön vereceği ifade edildi.',
+              'Stratejik plan izleme sonuçları ile okul gelişim ekibinin çalışmaları değerlendirildi; hedeflere ulaşma düzeyi ve gelişime açık alanlar üzerinde duruldu.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, performans göstergelerine ilişkin verilerin dönem sonlarında derlendiğini belirtti.'] }],
+          k: ['Stratejik plan hedeflerinin izlenmesine ve izleme sonuçlarının kurulla paylaşılmasına,', 'Okul gelişim ekibinin çalışmalarını sürdürmesine'] },
+        { id: 'basari', ad: 'Başarı, devam ve davranış', es: 'başarı|devam[- ]devamsızlık|devamsızlık|ödül|disiplin|LGS izlem|okul birincisi',
+          d: ['{kademeYonetmelik} (devam-devamsızlık, ödül ve disiplin hükümleri)', 'Öğrenci davranışlarının değerlendirilmesine ilişkin hükümler'],
+          g: ['Öğrencilerimizin başarı, devam-devamsızlık ve davranış durumları değerlendirildi. Devamsızlığı artan öğrencilerin velileriyle iletişime geçilmesi ve devamsızlık bildirimlerinin mevzuatta belirtilen sürelerde yapılması gerektiği hatırlatıldı.',
+              'Bu maddede öğrenci başarısı, devam durumu ile ödül ve disiplin işlemleri ele alındı. Öğrenci davranışlarında öncelikle rehberlik ve eğitsel yaklaşımın esas olduğu, disiplin işlemlerinin mevzuata uygun ve belgeli yürütülmesi gerektiği vurgulandı.'],
+          gd: { iki_donem_basi: 'Birinci dönem sonu başarı durumu ders ve şube bazında incelenerek başarısı düşük derslerde alınacak önlemler görüşüldü.', yil_sonu: 'Yıl sonu başarı durumu, sınıf tekrarı ve sorumluluk durumundaki öğrenciler ile ödül alacak öğrenciler değerlendirildi.' },
+          gk: { ortaokul: 'Sekizinci sınıf öğrencilerinin merkezî sınava hazırlık sürecinin izlenmesi gerektiği belirtildi.', ortaogretim: 'Sınıf geçme, sorumluluk ve mezuniyet işlemlerinde öğrencilerin zamanında bilgilendirilmesi gerektiği vurgulandı.', ilkokul: 'İlkokulda devamsızlık takibinde sınıf öğretmenlerinin velilerle düzenli iletişim kurması gerektiği belirtildi.' },
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, devamsızlığı artan öğrencilerle bireysel görüşmeler yapıldığını ve gerekli durumlarda ev ziyaretlerinin planlanacağını belirtti.', 'Rehber öğretmen {kisi}, uyum ve davranış sorunu yaşayan öğrenciler için sınıf öğretmenleriyle iş birliği yapılacağını ifade etti.'] }, { r: 'my', v: ['Müdür yardımcısı {kisi}, devamsızlık bildirimlerinin e-Okul üzerinden düzenli yapıldığını aktardı.'] }],
+          k: ['Devamsızlık takibinin düzenli yapılmasına ve velilere zamanında bildirilmesine,', 'Başarısı düşük öğrenciler için rehberlik servisi ve ders öğretmenleriyle iş birliği içinde destek çalışması planlanmasına,', 'Ödül ve disiplin işlemlerinin mevzuata uygun ve eğitsel yaklaşımla yürütülmesine'] },
+        { id: 'kilik', ad: 'Kılık ve kıyafet', es: 'kılık',
+          d: ['Kamu Kurum ve Kuruluşlarında Çalışan Personelin Kılık ve Kıyafetine Dair Yönetmelik', 'Millî Eğitim Bakanlığına Bağlı Okul Öğrencilerinin Kılık ve Kıyafetlerine Dair Yönetmelik'],
+          g: ['Personel ve öğrenci kılık ve kıyafetine ilişkin yönetmelik hükümleri okundu. Personelin göreve resmî kıyafet kurallarına uygun gelmesi, öğrencilerin ise okul kıyafeti konusunda okul-aile birliği kararlarına uygun hareket etmesi gerektiği hatırlatıldı.',
+              'Kılık ve kıyafet mevzuatı üzerinde duruldu. Öğretmenlerin öğrencilere örnek olacak şekilde mevzuata uygun giyinmesi, öğrencilerin kıyafetlerinde temizlik ve sadeliğin esas alınması gerektiği ifade edildi.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, öğrenci kıyafetine ilişkin uygulamanın veli toplantılarında da duyurulacağını belirtti.'] }],
+          k: ['Personel ve öğrenci kılık ve kıyafet yönetmeliklerine uyulmasına,', 'Öğrenci kıyafetine ilişkin hususların veli toplantılarında velilere duyurulmasına'] },
+        { id: 'dyk', ad: 'Yetiştirme ve DYK', es: 'yetiştir|DYK|destekleme|destek eğitim odası|telafi',
+          d: ['Destekleme ve Yetiştirme Kursları Yönergesi', 'Özel Eğitim Hizmetleri Yönetmeliği (destek eğitim odası)'],
+          g: ['İstenen başarı düzeyine ulaşamayan öğrencilerin belirlenerek yetiştirilmesine yönelik çalışmalar görüşüldü. Destekleme ve yetiştirme kurslarına ilişkin öğrenci ihtiyaçlarının tespit edilmesi, kursların verimliliğinin artırılması için ders öğretmenleriyle iş birliği yapılması gerektiği belirtildi.',
+              'Öğrencilerin öğrenme eksikliklerinin giderilmesi amacıyla yapılacak yetiştirme çalışmaları ele alındı. Kurs açılması için öğrenci ve veli taleplerinin toplanması, kurs devamının izlenmesi gerektiği ifade edildi.'],
+          gk: { ilkokul: 'İlkokulda okuma-yazma ve temel matematik becerilerinde desteğe ihtiyaç duyan öğrenciler için sınıf içi destek çalışmaları planlanması önerildi.' },
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, kurs başvurularının e-Okul üzerinden alınacağını ve kurs programlarının ilan edileceğini belirtti.'] }, { r: 'ogretmen', v: ['{kisi}, kurslarda öğrencilerin ihtiyaçlarına göre gruplandırılmasının verimliliği artıracağını belirtti.'] }],
+          k: ['Destek ihtiyacı olan öğrencilerin ders öğretmenlerince belirlenmesine,', 'Destekleme ve yetiştirme kurslarının yönergeye uygun açılmasına ve devamın izlenmesine,', 'Destek eğitim odası hizmetlerinin BEP doğrultusunda planlanmasına'] },
+        { id: 'sinav', ad: 'Sınav ve yarışmalar', es: 'LGS|YKS|merkezî sınav|merkezi sınav|deneme|olimpiyat|TEKNOFEST|yarışma|sınav',
+          d: ['{kademeYonetmelik} (sınav hükümleri)', 'Merkezî sınav kılavuzları'],
+          g: ['Yerel, ulusal ve uluslararası düzeyde yapılacak sınav ve yarışmalar hakkında bilgi verildi. Yarışma duyurularının öğrencilere zamanında iletilmesi ve danışman öğretmenlerin başvuru süreçlerini takip etmesi gerektiği belirtildi.',
+              'Sınav ve yarışma takvimi görüşüldü. Öğrencilerin ilgi ve yeteneklerine uygun yarışmalara yönlendirilmesi, okulumuzu temsil edecek öğrencilerin danışman öğretmen rehberliğinde hazırlanması gerektiği ifade edildi.'],
+          gk: { ortaokul: 'Merkezî sınava hazırlanan sekizinci sınıf öğrencileri için deneme sınavları ve konu tekrarlarının planlanması gerektiği belirtildi.', ortaogretim: 'Yükseköğretime geçiş sınavına hazırlanan öğrencilerin rehberlik servisi ve ders öğretmenlerince izlenmesi gerektiği belirtildi.' },
+          s: [{ r: 'ogretmen', v: ['{kisi}, yarışmalara katılacak öğrenciler için okul içi ön elemelerin yapılmasını önerdi.', '{kisi}, proje ve yarışmalara katılımın öğrencilerin araştırma becerilerine katkı sağladığını belirtti.'] }],
+          k: ['Sınav ve yarışma duyurularının öğrencilere zamanında iletilmesine,', 'Yarışmalara katılacak öğrencilerin danışman öğretmenler rehberliğinde hazırlanmasına'] },
+        { id: 'ataturk', ad: 'Atatürkçülük', es: 'Atatürk',
+          d: ['1739 sayılı Millî Eğitim Temel Kanunu', 'Talim ve Terbiye Kurulu kararları'],
+          g: ['Atatürkçülükle ilgili konuların derslerde işlenişine ilişkin esaslar görüşüldü. Konuların ilgili derslerin öğrenme çıktılarıyla ilişkilendirilerek ve öğrencilerin yaş düzeyine uygun etkinliklerle işlenmesi gerektiği vurgulandı.',
+              'Atatürk ilke ve inkılaplarının öğrencilere kavratılması amacıyla derslerde ve belirli gün ve haftalarda yapılacak çalışmalar ele alındı. Konuların yıllık planlarda yer almasına dikkat edilmesi istendi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, Atatürk Haftası ve 10 Kasım anma programlarının öğrencilerin aktif katılımıyla hazırlanmasını önerdi.'] }],
+          k: ['Atatürkçülükle ilgili konuların yıllık planlarda yer alarak derslerde işlenmesine,', 'Belirli gün ve haftalarda Atatürk’ü anlatan etkinliklere yer verilmesine'] },
+        { id: 'kitap', ad: 'Ders kitapları ve materyal', es: 'ders kitab|eğitim aracı|materyal|kaynak kitap',
+          d: ['Ders Kitapları ve Eğitim Araçları Yönetmeliği'],
+          g: ['Ders kitapları, eğitim araçları ve bireysel öğrenme materyalleri görüşüldü. Bakanlıkça ücretsiz dağıtılan kitapların öğrencilere tam olarak ulaştırıldığı, yardımcı kaynak konusunda velilere herhangi bir zorunluluk getirilmemesi gerektiği hatırlatıldı.',
+              'Eğitim araç-gereçleri ve ders kitaplarına ilişkin hususlar ele alındı. Okulun materyal ihtiyaçlarının zümrelerce belirlenerek idareye bildirilmesi gerektiği ifade edildi.'],
+          s: [{ r: 'zumre', v: ['Zümre başkanı {kisi}, zümrenin materyal ihtiyaçlarını derleyerek idareye sunacaklarını belirtti.'] }],
+          k: ['Ders kitaplarının öğrencilere eksiksiz dağıtılmasının sağlanmasına,', 'Velilere yardımcı kaynak alma zorunluluğu getirilmemesine,', 'Materyal ihtiyaçlarının zümrelerce belirlenerek idareye bildirilmesine'] },
+        { id: 'zumre', ad: 'Zümre, yıllık plan ve BEP', es: 'zümre|yıllık plan|BEP|ŞÖK|ders plan|GEP|bireysel plan',
+          d: ['{kademeYonetmelik} (zümre öğretmenler kurulu)', 'Özel Eğitim Hizmetleri Yönetmeliği (BEP)'],
+          g: ['Zümre öğretmenler kurulu toplantılarının zamanında yapılması, yıllık planların öğretim programlarına uygun hazırlanarak süresinde teslim edilmesi gerektiği görüşüldü. Özel eğitim ihtiyacı olan öğrenciler için bireyselleştirilmiş eğitim programlarının BEP geliştirme biriminde hazırlanacağı hatırlatıldı.',
+              'Bu maddede zümre çalışmaları ve planlamalar ele alındı. Zümre kararlarının uygulanmasının izlenmesi, ortak sınav ve ölçme araçlarının zümrece hazırlanması ve BEP’lerin dönem sonlarında değerlendirilmesi gerektiği ifade edildi.'],
+          gd: { sene_basi: 'Zümre toplantılarının derslerin başlamasından önce tamamlanması gerektiği belirtildi.', iki_donem_basi: 'İkinci dönem zümre toplantılarının dönemin ilk haftasında yapılması gerektiği belirtildi.', yil_sonu: 'Yıl sonu zümre toplantılarında yılın değerlendirilerek yeni yıl için önerilerin hazırlanması istendi.' },
+          s: [{ r: 'zumre', v: ['Zümre başkanı {kisi}, zümre toplantı tutanaklarının süresinde idareye teslim edileceğini belirtti.', 'Zümre başkanı {kisi}, zümreler arası ortak etkinliklerin planlanmasını önerdi.'] }, { r: 'kurul:414', v: ['BEP geliştirme birimi üyesi {kisi}, BEP’lerin hazırlanma ve değerlendirme takvimini aktardı.'] }],
+          k: ['Zümre toplantılarının zamanında yapılarak tutanakların idareye teslim edilmesine,', 'Yıllık planların öğretim programlarına uygun hazırlanmasına,', 'Özel eğitim ihtiyacı olan öğrenciler için BEP’lerin hazırlanmasına ve dönem sonlarında değerlendirilmesine'] },
+        { id: 'subeRehber', ad: 'Şube rehber ve kulüp danışman öğretmenleri', es: 'şube rehber|sınıf/şube rehber|kulüp danışman|danışman öğretmen',
+          d: ['Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği', 'MEB Eğitim Kurumları Sosyal Etkinlikler Yönetmeliği'],
+          g: ['Sınıf/şube rehber öğretmenleri ile öğrenci kulübü danışman öğretmenlerinin belirlenmesi görüşüldü. Şube rehber öğretmenlerinin sınıf rehberlik planlarını okul rehberlik programıyla uyumlu hazırlaması gerektiği belirtildi. {subeListesi}',
+              'Bu maddede şube rehber öğretmenleri ve kulüp danışmanları ele alındı. Rehber öğretmenlerin öğrencileri yakından tanıyarak rehberlik servisiyle iş birliği içinde çalışması istendi. {subeListesi}'],
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, sınıf rehberlik planlarının rehberlik servisine teslim tarihini hatırlattı.'] }],
+          k: ['Sınıf/şube rehber öğretmenlerinin görevlendirilmesine,', 'Öğrenci kulübü danışman öğretmenlerinin belirlenmesine'] },
+        { id: 'rehberlik', ad: 'Rehberlik hizmetleri', es: 'rehberlik|psikolojik danışma|RPD|aile eğitimi',
+          d: ['Rehberlik ve Psikolojik Danışma Hizmetleri Yönetmeliği'],
+          g: ['Okul rehberlik ve psikolojik danışma hizmetleri görüşüldü. Okul rehberlik programının yıllık plan doğrultusunda uygulanacağı, sınıf rehberlik etkinliklerinin aksatılmadan yürütülmesi gerektiği ifade edildi.',
+              'Rehberlik hizmetlerinin planlanması ve uygulanması ele alındı. Öğrencilerin akademik, kariyer ve sosyal-duygusal gelişimlerinin desteklenmesi için rehberlik servisi ile öğretmenlerin iş birliği yapması gerektiği vurgulandı.'],
+          gd: { sene_basi: 'Uyum programı ve öğrenci tanıma çalışmalarının ilk haftalarda tamamlanması istendi.', yil_sonu: 'Yıl içinde yürütülen rehberlik çalışmalarının raporlanması ve yeni yıl ihtiyaçlarının belirlenmesi istendi.' },
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, okul rehberlik programını ve veli seminer takvimini kurula sundu.', 'Rehber öğretmen {kisi}, risk altındaki öğrencilerin erken fark edilmesi için öğretmenlerden gözlem paylaşmalarını istedi.'] }],
+          yokRol: { rehber: 'Okulumuzda rehber öğretmen bulunmadığından rehberlik hizmetlerinin il/ilçe millî eğitim müdürlüğünce görevlendirilecek rehber öğretmen ve Rehberlik ve Araştırma Merkezi ile iş birliği içinde yürütüleceği belirtildi.' },
+          k: ['Okul rehberlik ve psikolojik danışma programının uygulanmasına,', 'Sınıf rehberlik etkinliklerinin plana uygun yürütülmesine,', 'Desteğe ihtiyaç duyan öğrencilerin rehberlik servisine yönlendirilmesine'] },
+        { id: 'sosyal', ad: 'Sosyal etkinlikler ve geziler', es: 'sosyal|kültürel|sportif|sanatsal|gezi|etkinlik|sosyal sorumluluk|festival|sergi',
+          d: ['MEB Eğitim Kurumları Sosyal Etkinlikler Yönetmeliği', 'Okul dışı eğitim etkinliklerine (gezi) ilişkin yönerge'],
+          g: ['Bilimsel, sosyal, kültürel, sanatsal ve sportif etkinlikler ile geziler görüşüldü. Etkinliklerin yıllık plan doğrultusunda yürütülmesi, gezilerde veli izin belgeleri ve gezi planlarının mevzuata uygun hazırlanması gerektiği hatırlatıldı.',
+              'Sosyal etkinlik çalışmaları ele alındı. Öğrencilerin sosyal sorumluluk ve toplum hizmeti çalışmalarına katılımının teşvik edilmesi, yapılan çalışmaların belgelenerek e-Okul’a işlenmesi gerektiği ifade edildi.'],
+          s: [{ r: 'kurul:416', v: ['Sosyal etkinlikler kurulu üyesi {kisi}, yıllık etkinlik planını kurula sundu.', 'Sosyal etkinlikler kurulu üyesi {kisi}, kulüp çalışmalarının ay ay planlandığını belirtti.'] }],
+          k: ['Sosyal etkinliklerin yıllık plan doğrultusunda yürütülmesine,', 'Gezilerde veli izin belgelerinin ve gezi planlarının mevzuata uygun hazırlanmasına,', 'Yapılan çalışmaların belgelenmesine'] },
+        { id: 'proje', ad: 'Projeler', es: 'proje|eTwinning|Erasmus|TÜBİTAK|Ahilik|atölye',
+          d: ['Bakanlık proje ve yarışma duyuruları'],
+          g: ['Okulumuzda tamamlanan ve planlanan proje çalışmaları hakkında bilgi verildi. Ulusal ve uluslararası projelere katılımın öğrenci ve öğretmen gelişimine katkı sağladığı, başvuru takvimlerinin takip edilmesi gerektiği ifade edildi.',
+              'Proje çalışmaları görüşüldü. Öğretmenlerin proje fikirlerini idareyle paylaşması, proje ekiplerinin oluşturulması ve proje çıktılarının okul içinde paylaşılması önerildi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, yürüttüğü proje çalışması hakkında kurula bilgi verdi.', '{kisi}, eTwinning projelerinde iş birliği yapılabilecek ortak okullar bulunduğunu belirtti.'] }],
+          k: ['Ulusal ve uluslararası proje çağrılarının öğretmenlere duyurulmasına,', 'Proje çalışmalarının okul içinde paylaşılmasına'] },
+        { id: 'kardes', ad: 'Kardeş okul', es: 'kardeş okul',
+          d: ['Kardeş okul uygulamalarına ilişkin Bakanlık yazıları'],
+          g: ['Kardeş okul uygulamaları görüşüldü. Kardeş okulumuzla ortak etkinlikler düzenlenmesi, karşılıklı ziyaretler ve materyal paylaşımı yoluyla iş birliğinin güçlendirilmesi önerildi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, kardeş okulla mektuplaşma ve ortak kitap okuma etkinliği yapılmasını önerdi.'] }],
+          k: ['Kardeş okul ile yıl içinde ortak etkinlikler düzenlenmesine'] },
+        { id: 'degerler', ad: 'Değerler eğitimi', es: 'değerler',
+          d: ['Türkiye Yüzyılı Maarif Modeli değerler boyutu'],
+          g: ['Değerler eğitimi çalışmaları görüşüldü. Öğretim programlarında yer alan değerlerin ders içi etkinlikler, okul genelindeki çalışmalar ve aile katılımıyla desteklenmesi gerektiği vurgulandı.'],
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, değerler eğitimi çalışmalarının aylık temalarla planlanmasını önerdi.'] }],
+          k: ['Değerler eğitimi çalışmalarının aylık plan dahilinde yürütülmesine'] },
+        { id: 'kulup', ad: 'Öğrenci kulüpleri', es: 'kulüp',
+          d: ['MEB Eğitim Kurumları Sosyal Etkinlikler Yönetmeliği'],
+          g: ['Faaliyet gösterecek öğrenci kulüplerinin belirlenmesi görüşüldü. Öğrenci tercihleri ve okulun imkânları dikkate alınarak kulüplerin oluşturulacağı, kulüp çalışmalarının yıllık plan çerçevesinde yürütüleceği belirtildi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, kulüp tercihlerinin öğrencilerle birlikte belirlenmesini önerdi.'] }],
+          k: ['Faaliyet gösterecek öğrenci kulüplerinin öğrenci tercihleri dikkate alınarak belirlenmesine'] },
+        { id: 'kurulGorev', ad: 'Kurul ve komisyon görevlendirmeleri', es: 'kurul ve komisyon|komisyonlara öğretmen|zümre başkan|görev dağılım',
+          d: ['{kademeYonetmelik}', 'İlgili kurul ve komisyon mevzuatı'],
+          g: ['Okulumuzda oluşturulacak kurul ve komisyonlara öğretmen seçimi ile görev dağılımı görüşüldü. {kurulSayisi} Kurul ve komisyon üyelerinin görev ve sorumlulukları hatırlatıldı.',
+              'Kurul ve komisyonların oluşturulması ele alındı. Görevlendirmelerde öğretmenlerin alanları ve iş yükü dengesi gözetildi. {kurulSayisi}'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, kurul ve komisyon listesinin imzaya sunulacağını ve okul panosunda ilan edileceğini belirtti.'] }],
+          k: ['Kurul ve komisyonların oluşturularak üyelerin görevlendirilmesine,', 'Zümre başkanlarının belirlenmesine,', 'Görevlendirme listesinin tebliğ edilerek ilan edilmesine'] },
+        { id: 'nobet', ad: 'Nöbet', es: 'nöbet',
+          d: ['{kademeYonetmelik} (nöbet hükümleri)'],
+          g: ['Nöbet uygulamalarıyla ilgili esaslar görüşüldü. Nöbetçi öğretmenlerin nöbet saatinden önce görev yerinde bulunması, teneffüslerde öğrencilerin güvenliğini sağlaması ve nöbet defterine olağan dışı durumları işlemesi gerektiği hatırlatıldı.',
+              'Nöbet görevinin önemi üzerinde duruldu. Nöbet çizelgesinin ilan edildiği, nöbetin aksatılmaması ve zorunlu hâllerde idareye önceden bilgi verilmesi gerektiği ifade edildi.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, nöbet çizelgesinin hazırlandığını ve nöbet yerlerinin belirlendiğini açıkladı.', 'Müdür yardımcısı {kisi}, nöbet değişikliklerinin idareye yazılı bildirilmesi gerektiğini hatırlattı.'] }],
+          k: ['Nöbet görevinin çizelgeye uygun ve aksatılmadan yürütülmesine,', 'Nöbet değişikliklerinin idarenin onayıyla yapılmasına,', 'Olağan dışı durumların nöbet defterine işlenerek idareye bildirilmesine'] },
+        { id: 'pansiyon', ad: 'Pansiyon ve belleticilik', es: 'pansiyon|belletici', sart: 'pansiyon',
+          d: ['Millî Eğitim Bakanlığına Bağlı Resmî Okullarda Yatılılık, Bursluluk, Sosyal Yardımlar ve Okul Pansiyonları Yönetmeliği'],
+          g: ['Pansiyon ve belletici öğretmenlik uygulamaları görüşüldü. Belletici öğretmenlerin çizelgeye uygun görev yapması, pansiyon öğrencilerinin etüt, beslenme ve güvenliğinin titizlikle takip edilmesi gerektiği vurgulandı.'],
+          yok: 'Okulumuzda pansiyon bulunmadığından bu madde kapsamında işlem yapılmasına gerek olmadığı bilgisi verildi.',
+          s: [{ r: 'my', v: ['Pansiyondan sorumlu müdür yardımcısı {kisi}, belletici çizelgesinin hazırlandığını belirtti.'] }],
+          k: ['Belletici öğretmen görevlerinin çizelgeye uygun yürütülmesine,', 'Pansiyon öğrencilerinin etüt ve güvenliğinin takip edilmesine'] },
+        { id: 'oab', ad: 'Okul-aile birliği ve veli', es: 'okul aile|okul-aile|veli toplantı|aile iş birliği|aile katılım',
+          d: ['Okul-Aile Birliği Yönetmeliği'],
+          g: ['Okul-aile birliği çalışmaları ve veli toplantıları görüşüldü. Veli toplantılarının çalışma takvimine uygun yapılması, velilerin öğrenci gelişimi hakkında düzenli bilgilendirilmesi gerektiği ifade edildi.',
+              'Veli ile iş birliği ele alındı. Okul-aile birliğinin gelir ve giderlerinin mevzuata uygun yürütüldüğü, öğrenciden ve veliden zorunlu bağış istenmeyeceği hatırlatıldı.'],
+          gd: { sene_basi: 'Sene başı veli toplantılarının derslerin başlamasını izleyen haftalarda yapılması istendi.' },
+          s: [{ r: 'sinif', v: ['{kisi}, veli toplantılarında öğrenci gelişim bilgilerinin bireysel görüşmelerle de paylaşılmasını önerdi.'] }],
+          k: ['Veli toplantılarının çalışma takvimine uygun yapılmasına,', 'Öğrenci ve veliden zorunlu bağış istenmemesine,', 'Okul-aile birliği çalışmalarının yönetmeliğe uygun yürütülmesine'] },
+        { id: 'cevre', ad: 'Okul-çevre ilişkileri', es: 'çevre ilişki|okul çevre|paydaş',
+          d: ['{kademeYonetmelik}'],
+          g: ['Okul-çevre ilişkileri görüşüldü. Okulun çevredeki kurum ve kuruluşlarla iş birliği yapması, yerel imkânların eğitim-öğretim amaçlı kullanılması gerektiği ifade edildi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, çevredeki kütüphane ve müzelere düzenli ziyaretler yapılmasını önerdi.'] }],
+          k: ['Okulun çevreyle iş birliğinin geliştirilmesine'] },
+        { id: 'kultur', ad: 'Kurum kültürü', es: 'kurum kültür',
+          d: ['Okul gelişim çalışmaları'],
+          g: ['Kurum kültürünün oluşturulması ve güçlendirilmesi görüşüldü. Okul kimliğini yansıtan ortak değerlerin, törenlerin ve geleneklerin sürdürülmesi; personel arasında iletişim ve dayanışmanın artırılması gerektiği belirtildi.'],
+          s: [{ r: 'ogretmen', v: ['{kisi}, öğretmenler arası paylaşım toplantılarının düzenli yapılmasını önerdi.'] }],
+          k: ['Kurum kültürünü güçlendirecek ortak etkinliklerin planlanmasına'] },
+        { id: 'turkce', ad: 'Türkçenin doğru kullanımı', es: 'Türkçe',
+          d: ['Talim ve Terbiye Kurulu kararları'],
+          g: ['Okulda ve çevrede Türkçenin doğru, güzel ve etkili kullanılması görüşüldü. Tüm derslerde yazım ve noktalama kurallarına dikkat edilmesi, panolarda ve okul yayınlarında dil kurallarına uyulması gerektiği vurgulandı.'],
+          s: [{ r: 'brans:türkçe|edebiyat', v: ['Türkçe/edebiyat öğretmeni {kisi}, okuma alışkanlığı kazandırmaya yönelik kitap okuma saatlerinin sürdürülmesini önerdi.'] }],
+          k: ['Tüm derslerde ve okul yayınlarında Türkçenin doğru kullanılmasına özen gösterilmesine'] },
+        { id: 'cocukHak', ad: 'Çocuk hakları', es: 'çocuk hak|çocuk koruma|ihmal|istismar',
+          d: ['Birleşmiş Milletler Çocuk Haklarına Dair Sözleşme', '5395 sayılı Çocuk Koruma Kanunu'],
+          g: ['Çocuk haklarına ilişkin uygulamalar görüşüldü. Öğrencilerin üstün yararının gözetilmesi, ihmal ve istismar şüphesi bulunan durumlarda okul idaresi ve rehberlik servisine derhâl bilgi verilmesi gerektiği vurgulandı.'],
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, ihmal ve istismar belirtileri ile bildirim yükümlülüğü hakkında bilgi verdi.'] }],
+          k: ['Çocuk haklarına ilişkin farkındalık çalışmalarının yapılmasına,', 'İhmal ve istismar şüphesi olan durumların gecikmeksizin okul idaresine bildirilmesine'] },
+        { id: 'hizmetici', ad: 'Hizmet içi eğitim', es: 'hizmet içi|hizmetiçi|mesleki gelişim|seminer',
+          d: ['MEB Hizmet İçi Eğitim Yönetmeliği'],
+          g: ['Hizmet içi eğitim ihtiyaçlarının belirlenmesi görüşüldü. Öğretmenlerin mesleki gelişim taleplerinin derlenerek ilçe millî eğitim müdürlüğüne bildirileceği, MEBBİS üzerinden açılan faaliyetlerin takip edilmesi gerektiği belirtildi.'],
+          gd: { yil_sonu: 'Sene sonu mesleki çalışma programının {meslekiCalismaSon} tarihlerinde uygulanacağı hatırlatıldı.', sene_basi: 'Sene başı mesleki çalışma programının uygulanışı değerlendirildi.' },
+          s: [{ r: 'ogretmen', v: ['{kisi}, ölçme-değerlendirme ve dijital araçlar konusunda eğitim ihtiyacı bulunduğunu belirtti.'] }],
+          k: ['Hizmet içi eğitim ihtiyaçlarının belirlenerek ilçe millî eğitim müdürlüğüne bildirilmesine'] },
+        { id: 'mezun', ad: 'Mezun izleme', es: 'mezun',
+          d: ['{kademeYonetmelik}'],
+          g: ['Mezunların izlenmesi görüşüldü. Mezun öğrencilerin bir üst öğrenim kurumuna geçiş durumlarının takip edilmesi, başarılı mezunların okul etkinliklerine davet edilerek öğrencilere örnek gösterilmesi önerildi.'],
+          s: [{ r: 'rehber', v: ['Rehber öğretmen {kisi}, mezun izleme verilerinin rehberlik servisince derlendiğini belirtti.'] }],
+          k: ['Mezun izleme çalışmalarının sürdürülmesine'] },
+        { id: 'isg', ad: 'İş sağlığı ve güvenliği', es: 'iş sağlığı|İSG|güvenliği ile|afet|acil durum|sivil savunma',
+          d: ['6331 sayılı İş Sağlığı ve Güvenliği Kanunu', 'İşyerlerinde Acil Durumlar Hakkında Yönetmelik'],
+          g: ['İş sağlığı ve güvenliği ile ilgili hususlar görüşüldü. Okulun acil durum planı, tahliye krokileri ve acil durum ekipleri hakkında bilgi verildi; yıl içinde yapılacak tahliye tatbikatlarına herkesin katılması gerektiği hatırlatıldı.',
+              'İSG kapsamında okulda tespit edilen riskler ve alınan önlemler değerlendirildi. Fark edilen tehlikeli durumların vakit kaybetmeden idareye bildirilmesi gerektiği vurgulandı.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, risk değerlendirmesi ve acil durum planının güncellendiğini aktardı.'] }],
+          k: ['Acil durum planına uygun tatbikatların yapılmasına,', 'Tespit edilen risklerin idareye bildirilmesine ve önlemlerin alınmasına'] },
+        { id: 'denetim', ad: 'Denetim ve rehberlik', es: 'denetim',
+          d: ['MEB Rehberlik ve Denetim Başkanlığı ile Maarif Müfettişleri Başkanlıkları Yönetmeliği'],
+          g: ['Denetim ve rehberlik çalışmaları görüşüldü. Maarif müfettişlerince yapılacak rehberlik ve denetim ziyaretlerinde istenebilecek belge ve kayıtların (plan, defter, dosya, e-Okul kayıtları) güncel tutulması gerektiği belirtildi.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, öğretmen dosyalarında bulunması gereken belgeleri hatırlattı.'] }],
+          k: ['Denetimde istenebilecek belge ve kayıtların güncel tutulmasına'] },
+        { id: 'yz', ad: 'Yapay zekâ etiği', es: 'yapay zek|YAZEK',
+          d: ['Bakanlığın eğitimde yapay zekâ uygulamalarına ilişkin etik ilkeleri'],
+          g: ['Yapay zekâ uygulamalarının eğitimde etik ve güvenli kullanımı görüşüldü. Öğrenci kişisel verilerinin yapay zekâ araçlarına girilmemesi, ölçme ve değerlendirmede yapay zekâ çıktılarının öğretmen denetiminden geçirilmesi gerektiği vurgulandı.'],
+          s: [{ r: 'brans:bilişim', v: ['Bilişim teknolojileri öğretmeni {kisi}, öğrencilere yapay zekâ okuryazarlığı ve güvenli kullanım konusunda etkinlik yapılacağını belirtti.'] }],
+          k: ['Yapay zekâ araçlarının etik ilkelere ve kişisel verilerin korunması mevzuatına uygun kullanılmasına'] },
+        { id: 'ozel', ad: 'Özel eğitim ve bütünleştirme', es: 'özel eğitim|bütünleştirme|kaynaştırma|Rehberlik ve Araştırma|RAM iş|RAM mevzuat|tanılama',
+          d: ['Özel Eğitim Hizmetleri Yönetmeliği'],
+          g: ['Özel eğitim ihtiyacı olan öğrencilere yönelik uygulamalar görüşüldü. Bütünleştirme yoluyla eğitim alan öğrencilerin sınıf ortamında desteklenmesi, BEP’lerin uygulanması ve aile ile iş birliği yapılması gerektiği belirtildi.'],
+          yokSart: 'kaynastirma|ozelEgitim',
+          s: [{ r: 'brans:özel eğitim', v: ['Özel eğitim öğretmeni {kisi}, destek eğitim programlarının BEP doğrultusunda hazırlandığını belirtti.'] }, { r: 'rehber', v: ['Rehber öğretmen {kisi}, RAM ile yürütülen tanılama süreçleri hakkında bilgi verdi.'] }],
+          k: ['Özel eğitim ihtiyacı olan öğrencilerin BEP doğrultusunda desteklenmesine,', 'RAM ve aile ile iş birliğinin sürdürülmesine'] },
+        { id: 'mesleki', ad: 'Mesleki eğitim', es: 'meslek|işletme|staj|koordinatör|e-Mesem|istihdam|kalfalık|ustalık',
+          d: ['3308 sayılı Mesleki Eğitim Kanunu', 'Ortaöğretim Kurumları Yönetmeliği (işletmelerde mesleki eğitim)'],
+          g: ['Mesleki eğitim ve işletmelerde mesleki eğitim uygulamaları görüşüldü. Koordinatör öğretmenlerin işletme ziyaretlerini plana uygun yapması, öğrencilerin SGK işlemlerinin ve devlet katkısı başvurularının zamanında tamamlanması gerektiği vurgulandı.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, işletme listesi ve koordinatör görevlendirmelerinin hazırlandığını belirtti.'] }],
+          k: ['Koordinatör öğretmen görevlendirmelerinin yapılmasına,', 'İşletmelerde mesleki eğitim gören öğrencilerin işlemlerinin süresinde tamamlanmasına'] },
+        { id: 'yaygin', ad: 'Yaygın eğitim', es: 'kursiyer|usta öğretici|yaygın|olgunlaşma|kurs açma|kurs plan',
+          d: ['Millî Eğitim Bakanlığı Hayat Boyu Öğrenme Kurumları Yönetmeliği'],
+          g: ['Kurs planlaması ve kursiyer işlemleri görüşüldü. Kursların ihtiyaç analizine göre açılması, kursiyer devamının izlenmesi ve e-Yaygın kayıtlarının güncel tutulması gerektiği belirtildi.'],
+          s: [{ r: 'my', v: ['Müdür yardımcısı {kisi}, açılacak kurs listesini ve usta öğretici görevlendirmelerini kurula sundu.'] }],
+          k: ['Kursların ihtiyaç analizine göre planlanmasına,', 'Kursiyer devamının ve e-Yaygın kayıtlarının takip edilmesine'] }
+    ]
+};
+
+/* ==================== v7.4.5: ÖĞRETMENLER KURULU — TAM TUTANAK MOTORU ====================
+   Seçilen gündem maddelerinden; okul bilgileri, öğretmen havuzu, Okul Profili ve TT_KUTUPHANE verisiyle
+   resmî, tutarlı ve uzun bir toplantı tutanağı üretir. Üretilen tutanak "Düzenle" ile serbestçe düzenlenir;
+   düzenlemeler kalıcıdır. "Yeniden oluştur" yeni bir sürüm üretir (eski düzenlemeler sorulduktan sonra bırakılır).
+   Yapay zekâ kullanmaz; çevrimdışı çalışır, veri cihaz dışına çıkmaz. */
+(function () {
+    try { var st = document.createElement('style'); st.textContent = '@media screen and (max-width:640px){.tt-belge{padding:14px 10px!important;font-size:11pt!important}.tt-belge table{font-size:10pt!important}}'; document.head.appendChild(st); } catch (e) {}
+    var E = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var UP = function (s) { return String(s || '').toLocaleUpperCase('tr-TR'); };
+    var kaydet = function () { try { saveAllData(); } catch (e) {} };
+    var K = function () { return window.TT_KUTUPHANE || { maddeler: [], genel: { g: [''], k: [] }, acilis: [''], kapanis: [''], dilek: [''], takvim: {} }; };
+    var SIRA = ['onceki', 'mevzuat', 'ataturk', 'yz', 'denetim', 'kurulGorev', 'subeRehber', 'pansiyon', 'kilik', 'dyk', 'yaygin', 'mesleki', 'basari', 'tymm', 'stratejik', 'kitap', 'zumre', 'rehberlik', 'ozel', 'sosyal', 'sinav', 'proje', 'kardes', 'degerler', 'kulup', 'nobet', 'oab', 'cevre', 'kultur', 'turkce', 'cocukHak', 'hizmetici', 'mezun', 'isg'];
+    var DONEM_AD = { sene_basi: 'Sene Başı', iki_donem_basi: 'İkinci Dönem Başı', yil_sonu: 'Yıl Sonu' };
+    var YONETMELIK = { ortaogretim: 'Ortaöğretim Kurumları Yönetmeliği', yaygin: 'Hayat Boyu Öğrenme Kurumları Yönetmeliği' };
+
+    /* ---------- eşleme ---------- */
+    window.ttEsle = function (konu) {
+        var L = K().maddeler || [], t = String(konu || '');
+        var sirali = L.slice().sort(function (a, b) { var ia = SIRA.indexOf(a.id), ib = SIRA.indexOf(b.id); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib); });
+        for (var i = 0; i < sirali.length; i++) { try { if (new RegExp(sirali[i].es, 'i').test(t)) return sirali[i]; } catch (e) {} }
+        return null;
+    };
+
+    /* ---------- durum ---------- */
+    var tt = function (donem) {
+        var b = state.boardMeetings || (state.boardMeetings = {});
+        if (!b.tamTutanak || typeof b.tamTutanak !== 'object') b.tamTutanak = {};
+        if (!b.tamTutanak[donem]) b.tamTutanak[donem] = { uret: 0, seed: 1, html: '', secim: {}, katilmayan: {}, yazman: [], ayar: { soz: true, dayanak: false, imza: true, karar: 'kullanici' }, no: '' };
+        var x = b.tamTutanak[donem];
+        if (!x.ayar) x.ayar = { soz: true, dayanak: false, imza: true, karar: 'kullanici' };
+        if (!x.secim) x.secim = {}; if (!x.katilmayan) x.katilmayan = {}; if (!Array.isArray(x.yazman)) x.yazman = [];
+        return x;
+    };
+    var aktifDonem = function () { return (state.boardMeetings || {}).activeDonem || 'sene_basi'; };
+    window.ttSet = function (alan, deger, tazele) { var x = tt(aktifDonem()); var p = alan.split('.'), o = x; for (var i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = deger; kaydet(); if (tazele !== false) updateUI(); };
+    window.ttYazman = function (i, id) { var x = tt(aktifDonem()); x.yazman[i] = id === '' ? null : (isNaN(Number(id)) ? id : Number(id)); kaydet(); updateUI(); };
+    window.ttTumunuSec = function (on) { var x = tt(aktifDonem()); x.secim = {}; if (!on) (aktifListe()).forEach(function (m) { x.secim[m.konu] = false; }); kaydet(); updateUI(); };
+    window.ttSecim = function (i, on) { var m = aktifListe()[i]; if (!m) return; var x = tt(aktifDonem()); x.secim[m.konu] = !!on; kaydet(); updateUI(); };
+    var aktifListe = function () { var d = aktifDonem(); return ((state.boardMeetings.data || {})[d] || []).filter(function (m) { return !m._gizle; }); };
+
+    /* ---------- kişiler ---------- */
+    var staff = function () { return state.staff || []; };
+    var unv = function (s) { return String(s.title || ''); };
+    var uyeler = function () { return staff().filter(function (p) { var t = unv(p).toLocaleLowerCase('tr-TR'); return t.indexOf('öğretmen') !== -1 || t.indexOf('müdür') !== -1; }); };
+    var mudurBul = function () { try { var d = gdDirectorStaff(); if (d && d.name) return d; } catch (e) {} return staff().find(function (s) { return /müdür/i.test(unv(s)) && !/yardımcı/i.test(unv(s)); }) || { name: '……………………', title: 'Okul Müdürü' }; };
+
+    /* ---------- rastgele (tohumlu, tekrarlanabilir) ---------- */
+    var hash = function (s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+    var rngYap = function (tohum) { var a = tohum >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+
+    /* ---------- belirteç doldurma: değeri boş belirteç içeren cümle atlanır ---------- */
+    var doldur = function (metin, ctx) {
+        if (!metin) return '';
+        var cumleler = String(metin).match(/[^.!?…]+[.!?…]+[”"’]?\s*|[^.!?…]+$/g) || [metin];
+        return cumleler.map(function (c) {
+            var bos = false;
+            var r = c.replace(/\{([a-zA-Z0-9_]+)\}/g, function (_, k) { var v = ctx[k]; if (v == null || v === '') { bos = true; return ''; } return v; });
+            return bos ? '' : r;
+        }).join('').replace(/\s{2,}/g, ' ').trim();
+    };
+
+    function baglam(o) {
+        var p = o.params || {}, k = K(), tk = k.takvim || {};
+        var prof = {}; try { prof = okulProfilEnsure(); } catch (e) {}
+        var uy = uyeler(), x = o.x;
+        var katilmayan = uy.filter(function (s) { var v = x.katilmayan[s.id]; return v && v !== 'katildi'; });
+        var subeler = ((state.boardMeetings || {}).subeler || []).filter(function (s) { return s.isim; });
+        var subeListesi = subeler.length ? 'Şube rehber öğretmenleri: ' + subeler.map(function (s) { var t = staff().find(function (z) { return String(z.id) === String(s.ogretmenId); }); return s.isim + ' — ' + (t ? t.name : '…'); }).join('; ') + ' olarak belirlendi.' : '';
+        var kurulSay = (state.commissions || []).filter(function (c) { return !c.hidden; }).length;
+        var c = {
+            okul: state.schoolName || '', yil: state.academicYear || '', donem: DONEM_AD[o.donem] || '', mudur: mudurBul().name,
+            tarih: p.tarih || '', saat: p.saat || '', yer: p.yeri ? (p.yeri + (/[aeıioöuü]$/i.test(p.yeri) ? 'nda' : 'nda')) : '',
+            uyeSayisi: uy.length ? String(uy.length) : '', katilanSayisi: uy.length ? String(uy.length - katilmayan.length) : '',
+            kademeYonetmelik: YONETMELIK[o.kademe] || 'Okul Öncesi Eğitim ve İlköğretim Kurumları Yönetmeliği',
+            subeListesi: subeListesi, kurulSayisi: kurulSay ? 'Okulumuzda ' + kurulSay + ' kurul ve komisyon oluşturulduğu, görevlendirme listesinin ekte yer aldığı belirtildi.' : ''
+        };
+        Object.keys(tk).forEach(function (t) { c[t] = tk[t]; });
+        /* "Öğretmenler Odası" → "Öğretmenler Odasında", "Toplantı Salonu" → "Toplantı Salonunda" */
+        if (p.yeri) {
+            var y = String(p.yeri).trim(), un = (y.match(/[aeıioöuüâ]/gi) || []).pop() || 'a';
+            var kalin = /[aıouâ]/i.test(un), sesli = /[aeıioöuü]$/i.test(y), sert = /[çfhkpsşt]$/i.test(y);
+            c.yer = y + (sesli ? 'n' : '') + (sert && !sesli ? 't' : 'd') + (kalin ? 'a' : 'e');
+        }
+        return { c: c, prof: prof, katilmayan: katilmayan, uyeler: uy };
+    }
+
+    function kisiSecici(bg, rnd) {
+        var say = {};
+        var yok = {}; bg.katilmayan.forEach(function (s) { yok[s.id] = true; });
+        var uygun = function (l) { return l.filter(function (s) { return s && !yok[s.id]; }); };
+        var en = function (l) { l = uygun(l); if (!l.length) return null; l.sort(function (a, b) { return (say[a.id] || 0) - (say[b.id] || 0) || (rnd() - .5); }); var s = l[0]; say[s.id] = (say[s.id] || 0) + 1; return s; };
+        var S = staff();
+        return function (rol) {
+            var t = function (re) { return S.filter(function (s) { return re.test(unv(s)); }); };
+            if (rol === 'mudur') return mudurBul();
+            if (rol === 'my') return en(t(/müdür yard/i));
+            if (rol === 'rehber') return en(t(/rehber öğretmen|psikolojik danışman|rehberlik öğretmen/i));
+            if (rol === 'sinif') return en(t(/sınıf öğretmen/i)) || en(t(/öğretmen/i).filter(function (s) { return !/rehber|psikolojik|müdür/i.test(unv(s)); }));
+            if (rol === 'zumre') { var z = ((state.boardMeetings || {}).zumreler || []).map(function (q) { return S.find(function (s) { return String(s.id) === String(q.baskanId); }); }).filter(Boolean); return en(z); }
+            if (rol.indexOf('brans:') === 0) { var re = new RegExp(rol.slice(6), 'i'); return en(t(re)); }
+            if (rol.indexOf('kurul:') === 0) { var ids = []; try { ids = kurulStaffIdleri(+rol.slice(6)); } catch (e) {} return en(S.filter(function (s) { return ids.indexOf(s.id) !== -1; })); }
+            return en(t(/öğretmen/i).filter(function (s) { return !/rehber|psikolojik|müdür/i.test(unv(s)); }));
+        };
+    }
+    /* "Sınıf Öğretmeni (4/A)" → "Sınıf öğretmeni Zeynep Koç (4/A)" */
+    var kisiAdi = function (k) {
+        var t = unv(k), par = '';
+        var m = /^(.*?)\s*\(([^)]+)\)\s*$/.exec(t); if (m) { t = m[1]; par = m[2]; }
+        t = t.trim(); if (t) t = t.charAt(0).toLocaleUpperCase('tr-TR') + t.slice(1).toLocaleLowerCase('tr-TR');
+        return (t ? t + ' ' : '') + k.name + (par ? ' (' + par + ')' : '');
+    };
+    var sec = function (l, rnd) { return l && l.length ? l[Math.floor(rnd() * l.length)] : ''; };
+    var kararBirlestir = function (l) {
+        l = l.map(function (s) { return String(s || '').trim().replace(/[,;.]\s*$/, ''); }).filter(Boolean);
+        if (!l.length) return '';
+        return l.join(', ') + ' oy birliğiyle karar verildi.';
+    };
+
+    function maddeYaz(m, no, bg, ctx, x, kisi, rnd, donem, kademe, kul0) {
+        var L = ttEsle(m.konu), G = K().genel;
+        var tekrar = false, gSec = null;
+        if (L) {
+            var u = kul0[L.id] || (kul0[L.id] = { g: [], s: [] });
+            tekrar = u.g.length > 0;
+            var bos = (L.g || []).map(function (_, i) { return i; }).filter(function (i) { return u.g.indexOf(i) === -1; });
+            if (bos.length) { var gi = bos[Math.floor(rnd() * bos.length)]; u.g.push(gi); gSec = L.g[gi]; }
+            else gSec = sec(G.g, rnd);
+        }
+        var c = Object.assign({}, ctx, { konu: m.konu });
+        var par = [], dayanak = [], kararlar = [];
+        var sartYok = false;
+        if (L && L.sart) { var sv = (bg.prof.sart || {})[L.sart]; if (!sv) sartYok = true; }
+        if (L && sartYok && L.yok) {
+            par.push(doldur(L.yok, c));
+            kararlar = ['Okulumuzda bu madde kapsamında uygulama bulunmadığının bilgi olarak kayda geçirilmesine'];
+        } else {
+            var g = doldur(L ? gSec : sec(G.g, rnd), c);
+            if (L && !tekrar && L.gd && L.gd[donem]) g += ' ' + doldur(L.gd[donem], c);
+            if (L && !tekrar && L.gk && L.gk[kademe]) g += ' ' + doldur(L.gk[kademe], c);
+            if (L && L.yokSart) { var vs = L.yokSart.split('|').some(function (k) { return (bg.prof.sart || {})[k]; }); if (!vs && kademe !== 'ozel_egitim') g += ' Okulumuzda hâlen bu kapsamda öğrenci bulunmamakla birlikte, ihtiyaç doğması hâlinde Rehberlik ve Araştırma Merkezi ile iş birliği içinde gerekli işlemlerin başlatılacağı belirtildi.'; }
+            par.push(g);
+            if (x.ayar.soz) {
+                (tekrar ? G.s : ((L || G).s || [])).forEach(function (s) {
+                    var k = kisi(s.r);
+                    if (!k) { if (L && L.yokRol && L.yokRol[s.r] && !(bg.prof.sart || {}).rehber) par.push(doldur(L.yokRol[s.r], c)); return; }
+                    var v = sec(s.v, rnd);
+                    var ad = /^\{kisi\}/.test(v) ? kisiAdi(k) : k.name;
+                    par.push(doldur(v, Object.assign({}, c, { kisi: ad })));
+                });
+            }
+            if (x.ayar.aciklama && m.aciklama && String(m.aciklama).trim()) par.push(E(m.aciklama).replace(/\n/g, '<br>'));
+            var kul = String(m.yorum || '').trim();
+            if (kul && x.ayar.karar === 'kullanici') kararlar = [kul];
+            else kararlar = ((tekrar ? G : (L || G)).k || []).map(function (s) { return doldur(s, c); }).concat(L && L.kd && L.kd[donem] ? L.kd[donem] : []);
+            if (L) dayanak = (L.d || []).map(function (s) { return doldur(s, c); }).filter(Boolean);
+        }
+        return { no: no, konu: m.konu, par: par.filter(Boolean), dayanak: dayanak, karar: kararlar, kullanici: !!(String(m.yorum || '').trim() && x.ayar.karar === 'kullanici'), tema: L ? L.ad : '' };
+    }
+
+    window.ttUret = function (o) {
+        var x = o.x, donem = o.donem, kademe = o.kademe;
+        var bg = baglam(o), ctx = bg.c, rnd = rngYap(hash((state.schoolName || '') + '|' + donem + '|' + (x.seed || 1)));
+        var kisi = kisiSecici(bg, rnd);
+        var sec0 = o.list.filter(function (m) { return x.secim[m.konu] !== false; });
+        var gundem = ['Açılış, yoklama, saygı duruşu ve İstiklâl Marşı'].concat(sec0.map(function (m) { return m.konu; })).concat(['Dilek ve temenniler', 'Kapanış']);
+        var kul0 = {};
+        var maddeler = sec0.map(function (m, i) { return maddeYaz(m, i + 2, bg, ctx, x, kisi, rnd, donem, kademe, kul0); });
+        var p = o.params || {}, M = mudurBul();
+        var yazmanlar = (x.yazman || []).map(function (id) { return staff().find(function (s) { return String(s.id) === String(id); }); }).filter(Boolean);
+        var td = 'border:1px solid #000;padding:3px 6px;vertical-align:top', th = td + ';background:#f1f5f9;font-weight:bold;text-align:center';
+        var P = function (t) { return '<p style="text-indent:1.25cm;text-align:justify;margin:4px 0">' + t + '</p>'; };
+        var h = '<div style="text-align:center;font-weight:bold;line-height:1.35">T.C.<br>' + E(UP(typeof makamUstSatir === 'function' ? makamUstSatir() : '')) + '<br>' + E(UP(state.schoolName || '')) + ' MÜDÜRLÜĞÜ<br><span style="display:inline-block;margin-top:6px">' + E(UP((state.academicYear || '') + ' EĞİTİM-ÖĞRETİM YILI ' + (DONEM_AD[donem] || '') + ' ÖĞRETMENLER KURULU TOPLANTI TUTANAĞI')) + '</span></div>';
+        h += '<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:11pt"><tr><td style="' + td + ';width:25%"><b>Toplantı No</b></td><td style="' + td + '">' + E(x.no || '…') + '</td><td style="' + td + ';width:25%"><b>Tarih / Gün</b></td><td style="' + td + '">' + E([p.tarih, p.gun].filter(Boolean).join(' ') || '…/…/20…') + '</td></tr><tr><td style="' + td + '"><b>Saat</b></td><td style="' + td + '">' + E(p.saat || '…') + '</td><td style="' + td + '"><b>Yer</b></td><td style="' + td + '">' + E(p.yeri || '…') + '</td></tr><tr><td style="' + td + '"><b>Kurul Başkanı</b></td><td style="' + td + '">' + E(M.name) + ' (Okul Müdürü)</td><td style="' + td + '"><b>Yazman</b></td><td style="' + td + '">' + E(yazmanlar.map(function (s) { return s.name; }).join(', ') || '…') + '</td></tr></table>';
+        if (bg.katilmayan.length) h += '<p style="margin:6px 0"><b>TOPLANTIYA KATILMAYANLAR:</b> ' + bg.katilmayan.map(function (s) { var v = x.katilmayan[s.id]; return E(s.name) + ' (' + E(v === 'mazeretsiz' ? 'mazeretsiz' : v === 'raporlu' ? 'raporlu' : v === 'izinli' ? 'izinli' : 'mazeretli') + ')'; }).join(', ') + '</p>';
+        h += '<p style="font-weight:bold;margin:10px 0 4px">GÜNDEM MADDELERİ</p><ol style="margin:0 0 6px 22px;padding:0;list-style:decimal">' + gundem.map(function (g) { return '<li>' + E(g) + '</li>'; }).join('') + '</ol>';
+        h += '<p style="font-weight:bold;margin:12px 0 4px">GÜNDEM MADDELERİNİN GÖRÜŞÜLMESİ</p>';
+        var ac = doldur(sec(K().acilis, rnd), ctx) + (K().acilisDonem && K().acilisDonem[donem] ? ' ' + doldur(K().acilisDonem[donem], ctx) : '');
+        h += '<p style="margin:8px 0 2px;font-weight:bold">1. Açılış, yoklama, saygı duruşu ve İstiklâl Marşı</p>' + P(ac);
+        maddeler.forEach(function (m) {
+            h += '<p style="margin:10px 0 2px;font-weight:bold;break-after:avoid">' + m.no + '. ' + E(m.konu) + '</p>' + m.par.map(P).join('');
+            if (x.ayar.dayanak && m.dayanak.length) h += '<p style="margin:2px 0 0 1.25cm;font-size:10pt;font-style:italic">Dayanak: ' + E(m.dayanak.join('; ')) + '</p>';
+        });
+        var dn = maddeler.length + 2;
+        var dk = kisi('ogretmen');
+        var dil = doldur(sec(K().dilek, rnd), Object.assign({}, ctx, { ogretmen: dk ? kisiAdi(dk) : '' })) || 'Dilek ve temenniler bölümünde söz alan olmadı.';
+        if (K().dilekDonem && K().dilekDonem[donem]) dil += ' ' + doldur(K().dilekDonem[donem], ctx);
+        h += '<p style="margin:10px 0 2px;font-weight:bold">' + dn + '. Dilek ve temenniler</p>' + P(dil);
+        h += '<p style="margin:10px 0 2px;font-weight:bold">' + (dn + 1) + '. Kapanış</p>' + P(doldur(sec(K().kapanis, rnd), ctx));
+        h += '<p style="font-weight:bold;margin:14px 0 4px;break-after:avoid">ALINAN KARARLAR</p>';
+        maddeler.forEach(function (m) {
+            if (!m.karar.length) return;
+            if (m.kullanici) h += P('<b>' + m.no + '.</b> ' + E(m.karar[0]).replace(/\n/g, '<br>'));
+            else h += P('<b>' + m.no + '.</b> ' + E(m.konu.replace(/[.:]\s*$/, '')) + ' konusunda; ' + E(kararBirlestir(m.karar)));
+        });
+        h += '<table style="width:100%;margin-top:26px;break-inside:avoid"><tr>' + (yazmanlar.length ? yazmanlar : [{ name: '……………………' }]).map(function (s) { return '<td style="text-align:center;vertical-align:top"><div style="height:30px"></div><b>' + E(s.name) + '</b><br>Yazman</td>'; }).join('') + '<td style="text-align:center;vertical-align:top"><div style="height:30px"></div><b>' + E(M.name) + '</b><br>Okul Müdürü<br>Kurul Başkanı</td></tr></table>';
+        if (x.ayar.imza) {
+            var kat = bg.uyeler.filter(function (s) { var v = x.katilmayan[s.id]; return !v || v === 'katildi'; });
+            h += '<p style="font-weight:bold;margin:16px 0 4px;break-before:page">TOPLANTIYA KATILANLAR İMZA LİSTESİ</p><table style="width:100%;border-collapse:collapse;font-size:11pt"><tr><th style="' + th + ';width:8%">S.N.</th><th style="' + th + '">Adı Soyadı</th><th style="' + th + '">Unvanı / Branşı</th><th style="' + th + ';width:24%">İmza</th></tr>' +
+                kat.map(function (s, i) { return '<tr style="height:26px"><td style="' + td + ';text-align:center">' + (i + 1) + '</td><td style="' + td + '">' + E(s.name) + '</td><td style="' + td + '">' + E(unv(s)) + '</td><td style="' + td + '"></td></tr>'; }).join('') + '</table>';
+        }
+        return h;
+    };
+
+    /* ---------- oluştur / yeniden oluştur ---------- */
+    var olustur = function (farkli) {
+        var d = aktifDonem(), x = tt(d), o = window.__ttSon || {};
+        var yap = function () {
+            if (farkli) x.seed = (x.seed || 1) + 1;
+            x.uret = (x.uret || 0) + 1;
+            x.html = ttUret(Object.assign({}, o, { x: x, donem: d }));
+            x.tarih = new Date().toISOString(); x.surum = K().surum;
+            kaydet(); updateUI();
+            setTimeout(function () { var el = document.getElementById('board-tam-tutanak'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
+        };
+        var el = document.getElementById('board-tam-tutanak'), duz = false;
+        try { duz = !!(el && typeof evdDuzenliMi === 'function' && evdDuzenliMi(el)); } catch (e) {}
+        if (x.html && duz) showCustomConfirm('Tutanağı Yeniden Oluştur', 'Mevcut tutanakta elle yaptığınız düzenlemeler var. Yeni tutanak oluşturulursa bu düzenlemeler yeni metne taşınmaz. Devam edilsin mi?', function (ok) { if (ok) yap(); });
+        else yap();
+    };
+    window.ttOlustur = function () { olustur(false); };
+    window.ttFarkli = function () { olustur(true); };
+    window.ttDuzenle = function () { var el = document.getElementById('board-tam-tutanak'); if (!el) return; try { evdAc('board-tam-tutanak'); } catch (e) { try { var k = document.querySelector('.evrak-arac[data-evrak-icin="board-tam-tutanak"] [onclick^="evdAc"]'); if (k) k.click(); } catch (e2) {} } };
+
+    /* ---------- ekran ---------- */
+    window.ttEkran = function (o) {
+        window.__ttSon = { list: o.list, params: o.params, kademe: o.kademe };
+        var d = o.donem, x = tt(d), k = K(), uy = uyeler();
+        var inp = 'border border-slate-300 rounded px-2 py-1.5 text-xs';
+        var p = o.params || {};
+        var bilgi = '<div class="grid grid-cols-2 md:grid-cols-5 gap-2">' + [['tarih', 'Tarih'], ['gun', 'Gün'], ['saat', 'Saat'], ['yeri', 'Yer']].map(function (f) { return '<label class="text-[10.5px] font-bold text-slate-500">' + f[1] + '<input value="' + E(p[f[0]] || '') + '" onchange="boardUpdateParams(\'' + f[0] + '\', this.value); updateUI()" class="' + inp + ' w-full font-normal"></label>'; }).join('') +
+            '<label class="text-[10.5px] font-bold text-slate-500">Toplantı no<input value="' + E(x.no || '') + '" onchange="ttSet(\'no\', this.value)" class="' + inp + ' w-full font-normal" placeholder="1"></label></div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2">' + [0, 1].map(function (i) { return '<label class="text-[10.5px] font-bold text-slate-500">' + (i ? '2. yazman (isteğe bağlı)' : 'Yazman') + '<select onchange="ttYazman(' + i + ', this.value)" class="' + inp + ' w-full font-normal"><option value="">Seçiniz…</option>' + uy.map(function (s) { return '<option value="' + s.id + '"' + (String(x.yazman[i]) === String(s.id) ? ' selected' : '') + '>' + E(s.name + ' — ' + unv(s)) + '</option>'; }).join('') + '</select></label>'; }).join('') + '</div>';
+        var gundem = o.list.map(function (m, i) {
+            var L = ttEsle(m.konu), on = x.secim[m.konu] !== false;
+            return '<label class="flex items-start gap-2 py-1.5 border-b border-slate-100 text-xs"><input type="checkbox" class="mt-0.5" ' + (on ? 'checked' : '') + ' onchange="ttSecim(' + i + ', this.checked)"><span class="flex-1"><b>' + E(m.harf || (i + 1)) + ')</b> ' + E(m.konu) + ' <span class="text-[10px] ' + (L ? 'text-emerald-700' : 'text-slate-400') + '">' + (L ? '📚 ' + E(L.ad) : '· genel anlatım') + '</span>' + (String(m.yorum || '').trim() ? ' <span class="text-[10px] text-indigo-600">· sizin kararınız kullanılır</span>' : '') + '</span></label>';
+        }).join('');
+        var katil = uy.length ? '<div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">' + uy.map(function (s) {
+            var v = x.katilmayan[s.id] || 'katildi';
+            return '<label class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 text-xs"><span class="truncate">' + E(s.name) + ' <span class="text-[10px] text-slate-400">' + E(unv(s)) + '</span></span><select onchange="ttSet(\'katilmayan.' + s.id + '\', this.value)" class="border border-slate-300 rounded px-1 py-0.5 text-[11px] ' + (v !== 'katildi' ? 'bg-amber-50 border-amber-300' : '') + '">' + [['katildi', 'Katıldı'], ['mazeretli', 'Mazeretli'], ['raporlu', 'Raporlu'], ['izinli', 'İzinli'], ['mazeretsiz', 'Mazeretsiz']].map(function (q) { return '<option value="' + q[0] + '"' + (v === q[0] ? ' selected' : '') + '>' + q[1] + '</option>'; }).join('') + '</select></label>';
+        }).join('') + '</div>' : '<p class="text-xs text-amber-700">Personel havuzunda öğretmen/müdür bulunmuyor.</p>';
+        var ck = function (alan, on, t) { return '<label class="flex items-center gap-2 text-xs"><input type="checkbox" ' + (on ? 'checked' : '') + ' onchange="ttSet(\'' + alan + '\', this.checked)"> ' + t + '</label>'; };
+        var ayar = '<div class="flex flex-wrap gap-x-5 gap-y-1.5">' + ck('ayar.soz', x.ayar.soz, 'Söz alan öğretmenleri yaz') + ck('ayar.dayanak', x.ayar.dayanak, 'Mevzuat dayanaklarını tutanağa yaz') + ck('ayar.imza', x.ayar.imza, 'İmza listesini ekle') + ck('ayar.aciklama', x.ayar.aciklama, 'Gündemdeki “ek açıklama” notlarını ekle') +
+            '<label class="flex items-center gap-2 text-xs"><input type="checkbox" ' + (x.ayar.karar === 'kullanici' ? 'checked' : '') + ' onchange="ttSet(\'ayar.karar\', this.checked ? \'kullanici\' : \'kutuphane\')"> Gündemde yazdığım karar metinlerini kullan</label></div>';
+        var kart = function (b, ic, ek) { return '<div class="bg-white border border-slate-200 rounded-xl p-3 mb-3 ' + (ek || '') + '"><p class="text-xs font-bold text-slate-700 mb-2">' + b + '</p>' + ic + '</div>'; };
+        var kutBilgi = '<details class="text-[11px] text-slate-600"><summary class="cursor-pointer"><b>📚 Tutanak kütüphanesi</b> sürüm ' + E(k.surum || '') + ' · son güncelleme ' + E((k.tarih || '').split('-').reverse().join('.')) + ' · ' + (k.maddeler || []).length + ' konu</summary><ul class="list-disc pl-4 mt-1 space-y-0.5">' + (k.kaynaklar || []).map(function (s) { return '<li>' + E(s) + '</li>'; }).join('') + '</ul><p class="mt-1 text-slate-500">Mevzuat, çalışma takvimi veya genelge değiştiğinde kütüphane güncellenir; yeni tutanaklar güncel bilgilerle oluşturulur.</p></details>';
+        var dugmeler = '<div class="flex flex-wrap gap-2"><button type="button" onclick="ttOlustur()" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-bold shadow">📝 ' + (x.html ? 'Tutanağı yeniden oluştur' : 'Tutanağı oluştur') + '</button>' +
+            (x.html ? '<button type="button" onclick="ttFarkli()" class="px-3 py-2 rounded-lg border border-indigo-300 text-indigo-700 text-xs font-bold">🔀 Farklı anlatımla oluştur</button><button type="button" onclick="ttDuzenle()" class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-bold">✏️ Tutanağı düzenle</button>' : '') + '</div>' +
+            (x.html ? '<p class="text-[10.5px] text-slate-500 mt-1.5">Son oluşturma: ' + E(new Date(x.tarih || Date.now()).toLocaleString('tr-TR')) + ' · kütüphane ' + E(x.surum || '') + (x.surum && x.surum !== k.surum ? ' <b class="text-amber-700">— kütüphane güncellendi, yeniden oluşturmanız önerilir</b>' : '') + '. “Tutanağı düzenle” ile her satırı değiştirebilirsiniz; düzenlemeleriniz kaydedilir.</p>' : '');
+        var panel = '<div class="no-print">' +
+            kart('1. Toplantı bilgileri', bilgi) +
+            kart('2. Görüşülecek gündem maddeleri <span class="font-normal text-slate-400">(' + o.list.length + ' madde · ' + (DONEM_AD[d] || '') + ')</span> <button type="button" onclick="ttTumunuSec(true)" class="ml-2 text-[10px] text-indigo-600 underline">tümü</button> <button type="button" onclick="ttTumunuSec(false)" class="text-[10px] text-indigo-600 underline">hiçbiri</button>', '<div class="max-h-80 overflow-y-auto pr-1">' + gundem + '</div><p class="text-[10.5px] text-slate-500 mt-1">Gündemi “Toplantı Kararları” sekmesinden ekleyip değiştirebilirsiniz. Bir maddeye karar yazdıysanız tutanakta o karar kullanılır; yazmadıysanız kütüphanedeki karar önerisi kullanılır.</p>') +
+            kart('3. Katılım', katil) + kart('4. Seçenekler', ayar) +
+            kart('5. Oluştur', dugmeler + '<div class="mt-2">' + kutBilgi + '</div>', 'border-indigo-200 bg-indigo-50/40') + '</div>';
+        var belge = x.html ? '<div id="board-tam-tutanak" data-evrak="1" data-evrak-kimlik="board-tam-' + d + '-' + (x.uret || 1) + '" class="tt-belge bg-white text-black border border-slate-300 rounded-lg mx-auto" style="font-family:\'Times New Roman\',serif;font-size:12pt;line-height:1.45;padding:14mm 15mm;max-width:200mm">' + x.html + '</div>'
+            : '<div class="no-print text-center text-slate-400 text-sm py-10 border-2 border-dashed border-slate-200 rounded-xl">Gündem maddelerini ve katılımı kontrol edip “Tutanağı oluştur”a dokunun.</div>';
+        return panel + belge;
+    };
+})();
+/* ==================== /v7.4.5 tam tutanak ==================== */
+
+</script>
+<script>
+/* ==================== v7.4.6: ÖĞRETMEN EVRAK TAKİBİ — YALNIZ ÖĞRETMENLER, ÇIKAR / GERİ AL ==================== */
+(function () {
+    var E = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var tumOgretmenler = function () {
+        if (typeof window.diOgretmenler === 'function') return window.diOgretmenler();
+        return (state.staff || []).filter(function (s) {
+            if (!s || !s.name || !String(s.name).trim()) return false;
+            var t = String(s.title || '').toLocaleLowerCase('tr-TR');
+            if (/müdür/.test(t)) return false;
+            return (s.pool || 'ogretmen') === 'ogretmen' || /öğretmen/.test(t);
+        });
+    };
+    var cikanlar = function () { var t = otEnsure(); if (!Array.isArray(t.cikarilan)) t.cikarilan = []; return t.cikarilan; };
+    window.otOgretmenler = function () {
+        var c = cikanlar();
+        return tumOgretmenler().filter(function (s) { return c.indexOf(String(s.id)) < 0; });
+    };
+    window.otCikar = function (id) {
+        var c = cikanlar(); id = String(id);
+        if (c.indexOf(id) < 0) c.push(id);
+        try { saveAllData(); } catch (e) {} updateUI();
+    };
+    window.otGeriAl = function (id) {
+        var t = otEnsure(); id = String(id);
+        t.cikarilan = cikanlar().filter(function (x) { return x !== id; });
+        try { saveAllData(); } catch (e) {} updateUI();
+    };
+    window.otCikarilanHtml = function () {
+        var c = cikanlar();
+        var l = tumOgretmenler().filter(function (s) { return c.indexOf(String(s.id)) >= 0; });
+        if (!l.length) return '';
+        return '<div class="no-print ot-cikarilan"><p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Çizelgeden çıkarılanlar (' + l.length + ') · Personel Havuzu’nda duruyorlar</p><div class="flex flex-wrap gap-1.5">' +
+            l.map(function (s) {
+                return '<span class="ot-cikarilan-kisi">' + E(s.name) + '<button type="button" onclick="otGeriAl(\'' + E(String(s.id)) + '\')">+ Geri al</button></span>';
+            }).join('') + '</div></div>';
+    };
+    var st = document.createElement('style');
+    st.textContent = '#tab-ogretmenTakip .ot-cikar{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;margin-right:5px;border:1px solid #fecaca;background:#fff1f2;color:#dc2626;border-radius:6px;font:700 15px/1 sans-serif;cursor:pointer;vertical-align:middle}' +
+        '#tab-ogretmenTakip .ot-cikar:hover{background:#dc2626;color:#fff}' +
+        '#tab-ogretmenTakip .ot-cikarilan{margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}' +
+        '#tab-ogretmenTakip .ot-cikarilan-kisi{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:3px 4px 3px 10px;font-size:12px;color:#334155}' +
+        '#tab-ogretmenTakip .ot-cikarilan-kisi button{border:0;background:#ecfdf5;color:#047857;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;cursor:pointer}' +
+        '@media print{.ot-cikar,.ot-cikarilan{display:none!important}}';
+    document.head.appendChild(st);
+})();
+/* ==================== /v7.4.6 ÖĞRETMEN EVRAK TAKİBİ ==================== */
 
 </script>
 </body>
