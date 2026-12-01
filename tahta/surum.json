@@ -1,0 +1,16 @@
+{
+  "surum": "4.5",
+  "tarih": "2026-12-01",
+  "yenilikler": [
+    "Teneffüs ekranı: teneffüste tahtalar okul ekranına geçer; kayan duyurular, nöbetçiler ve sınav sayacı",
+    "Sınıf araçları: rastgele öğrenci, zamanlayıcı, gürültü ölçer, grup, skor, çark, ekran perdesi ve daha fazlası (23 araç)",
+    "Sınav sayacı: LGS, YKS ve okulun kendi sınavları için geri sayım",
+    "Panelde yeni sürüm bildirimi ve tek tıkla güncelleme",
+    "3 günlük deneme süresi; lisans anahtarı ücretsiz"
+  ],
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.5/TahtaYonetimAsistani-4.5.zip",
+  "sha256": "30eee516d1a3412b7898d31b073bdc3bbe86d479b973ad088381376c07486a93",
+  "boyut": 15401378,
+  "mesaj": "",
+  "iptal": []
+}
