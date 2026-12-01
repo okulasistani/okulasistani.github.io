@@ -59,12 +59,13 @@
     "kisaAd": "Tahta",
     "ico": "🖥️",
     "renk": "#1d4e89",
-    "dosya": "TahtaYonetim.zip",
-    "indirAdi": "TahtaYonetimAsistani-4.3.zip",
+    "uzakIndir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.5/TahtaYonetimAsistani-4.5.zip",
+    "surumKaynak": "tahta/surum.json",
+    "surumSayfasi": "https://github.com/okulasistani/tahta-yonetim-indir/releases/latest",
     "kilavuz": "tahta-kilavuz.html",
-    "surum": "4.3",
-    "boyut": "3,7 MB",
-    "sha256": "56995be231cd828e682780fa1edd9b5e8bf89fe88861168a10fa4ab4e6bec726",
+    "surum": "4.5",
+    "boyut": "14,7 MB",
+    "sha256": "30eee516d1a3412b7898d31b073bdc3bbe86d479b973ad088381376c07486a93",
     "platform": [
       "Windows 10/11 (yönetim)",
       "Pardus / ETAP tahtalar",
@@ -85,6 +86,22 @@
       {
         "ad": "Duyuru",
         "acik": "Tam ekran ya da köşe mesajı, hazır şablonlar"
+      },
+      {
+        "ad": "Teneffüs ekranı",
+        "acik": "Teneffüste tahtalar okul ekranına geçer: kayan duyurular, nöbetçiler, sınav sayacı"
+      },
+      {
+        "ad": "Sınıf araçları",
+        "acik": "23 araç: rastgele öğrenci, zamanlayıcı, gürültü ölçer, grup, skor, çark, ekran perdesi…"
+      },
+      {
+        "ad": "Sınav sayacı",
+        "acik": "LGS, YKS ve okulun kendi sınavları için geri sayım"
+      },
+      {
+        "ad": "Yeni sürüm bildirimi",
+        "acik": "Panel yeni sürümü haber verir, tek tıkla güncellenir"
       },
       {
         "ad": "Dosya gönderme",
@@ -198,17 +215,17 @@
     "adimlar": [
       "Zip dosyasını indirip yönetim bilgisayarında bir klasöre çıkarın.",
       "KUR.bat dosyasına çift tıklayın, “1” yazıp Enter'a basın; Windows izin sorusuna “Evet” deyin.",
-      "Açılan panelde okul adını ve yönetici şifresini belirleyin.",
+      "Açılan panelde okul adını ve yönetici şifresini belirleyin. Program ilk 3 gün deneme olarak çalışır; bu sürede ücretsiz lisans anahtarınızı alın (aşağıdaki “Lisans: ücretsiz” bölümüne bakın).",
       "Panelde “Tahta Ekle” sayfasında tahtanın adını yazın ve oluşan komutu tahtada bir kez çalıştırın; ya da “Ağdan toplu kurulum” ile ağdaki Pardus tahtaların hepsine tek seferde kurun. Windows tahtalar için paneldeki “Windows” düğmesini kullanın."
     ],
     "gereksinimler": [
-      "Yönetim bilgisayarı: Windows 10 veya 11",
+      "Yönetim bilgisayarı: Windows 10 veya 11 (Python gerekmez, program .exe olarak gelir)",
       "Tahtalar: Pardus / ETAP (Python 3.7 ve üstü, ek paket gerekmez) veya Windows 10/11",
       "Tüm cihazlar aynı okul ağında olmalı",
-      "İlk kurulumda internet (Python yoksa resmî kaynaktan kurulur)"
+      "Lisans anahtarı (ücretsiz, Telegram grubundan)"
     ],
     "not": "Resmî MEB yazılımı değildir. Kurulum ve kullanım okul idaresinin sorumluluğundadır. Kilit ekranı öğrencilerin izinsiz kullanımını önlemek içindir; teknik bilgisi olan birine karşı tam güvenlik sağlamaz.",
-    "dugmeAdi": "Tahta Yönetim Asistanı",
+    "dugmeAdi": "Tahta Yönetim Asistanı'nı indir",
     "baglantilar": [
       {
         "ad": "Ekran Yansıtma (Android)",
@@ -224,7 +241,27 @@
       "Windows “bilgisayarınız korundu” ekranı: “Ek bilgi → Yine de çalıştır”.",
       "Zip'i çalıştırmadan önce bir klasöre çıkarın; zip içinden çalıştırmayın.",
       "Ekran Yansıtma (Android): telefonda “Bilinmeyen kaynaklardan yükleme” izni verin; Play Protect uyarırsa “Yine de yükle”. Uygulamayı yalnızca bu siteden ya da tahtadan indirin."
-    ]
+    ],
+    "tarih": "2026-12-01",
+    "yenilikler": [
+      "Teneffüs ekranı: teneffüste tahtalar okul ekranına geçer; kayan duyurular, nöbetçiler ve sınav sayacı",
+      "Sınıf araçları: rastgele öğrenci, zamanlayıcı, gürültü ölçer, grup, skor, çark, ekran perdesi ve daha fazlası (23 araç)",
+      "Sınav sayacı: LGS, YKS ve okulun kendi sınavları için geri sayım",
+      "Panelde yeni sürüm bildirimi ve tek tıkla güncelleme",
+      "3 günlük deneme süresi; lisans anahtarı ücretsiz"
+    ],
+    "lisans": {
+      "baslik": "Lisans: ücretsiz",
+      "adimlar": [
+        "Programı kurun; ilk 3 gün lisanssız deneme olarak çalışır.",
+        "Paneldeki lisans ekranında “İstek mesajını kopyala” düğmesine basın; makine kodu ve okul adı hazır gelir.",
+        "Mesajı Telegram grubuna gönderin; lisans anahtarınız ücretsiz gönderilir.",
+        "Gelen anahtarı lisans ekranına yapıştırın."
+      ],
+      "not": "Birden çok yönetim bilgisayarı kullanacaksanız her bilgisayarın makine kodunu aynı mesajda gönderin.",
+      "dugme": "Telegram grubuna git",
+      "url": "https://t.me/okulprogram"
+    }
   },
   {
     "id": "zil",
