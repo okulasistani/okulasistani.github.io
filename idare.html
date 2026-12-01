@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.4.6 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.4.7 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1134,7 +1134,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.4.6</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.4.7</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -39756,7 +39756,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.4.6';
+        window.PORTAL_SURUM = '7.4.7';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -40036,6 +40036,7 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Personel Nakil Bildirimi ekranda okunaklı hâle getirildi: yazı büyüdü, iki satırlık başlıklar artık üst üste binmiyor, imza tablosu belge genişliğinde ve telefonda belge ekrana sığıyor. Yazdırma, PDF ve Word çıktısı eskisi gibi tek A4 sayfadır.',
             'İşaret kutusuna dokununca sayfanın başa atlaması giderildi (ör. Pansiyon Belletici ve Nöbet’te öğretmen seçerken): kendi içinde kayan listeler yerinde kalır, dokunduğunuz kutu parmağınızın altında durur. Düzeltme tüm modüllerde geçerlidir.',
             'Öğrenci İşleri’ne “🛡️ Tedbir Dosyaları” kısayolu eklendi; açık dosya sayısı düğmede görünür, PIN varsa önce PIN sorulur.',
             'Öğretmen Evrak/Görev Takibi’ne artık yalnız öğretmenler gelir (müdür, müdür yardımcısı ve diğer personel hariç). Satır başındaki “−” ile öğretmeni çizelgeden çıkarabilir, alttaki “Çıkarılanlar” bölümünden geri alabilirsiniz; Personel Havuzu’ndan silinmez, yazdırmada “−” görünmez.',
@@ -48844,6 +48845,39 @@ window.TT_KUTUPHANE = {
     document.head.appendChild(st);
 })();
 /* ==================== /v7.4.6 ÖĞRETMEN EVRAK TAKİBİ ==================== */
+
+</script>
+<script>
+/* ==================== v7.4.7: PERSONEL NAKİL BİLDİRİMİ — EKRANDA OKUNAKLI GÖRÜNÜM ====================
+   Yalnız ekrandaki (sekme içindeki) belgeye uygulanır. Yazdırma (@media print), PDF ve Word
+   çıktıları sekme dışındaki kopyalardan üretildiği için tek A4 sayfa düzeni değişmez. */
+(function () {
+    var K = '#tab-personelNakil #nakil-print-container';
+    var st = document.createElement('style');
+    st.id = 'nk747-ekran';
+    st.textContent = '@media screen{' +
+        K + ' .nakil-print-table{display:table!important;width:100%!important;table-layout:auto!important;overflow:visible}' +
+        K + ' .nakil-print-table td.nk-label{width:34%}' +
+        K + ' .nakil-print-table td{font-size:10pt;line-height:1.28;padding:3px 6px;overflow-wrap:break-word}' +
+        K + ' .nakil-print-table .nk-title{font-size:13pt;padding:6px}' +
+        K + ' .nakil-print-table .nk-sub{font-size:8.5pt;line-height:1.2;padding:2px 4px}' +
+        K + ' .nakil-print-table .nk-sig-head{font-size:8.5pt;line-height:1.2;padding:3px}' +
+        K + ' .nakil-print-table .nk-sig-box{font-size:9pt;line-height:1.25;height:auto;padding:6px 4px}' +
+        K + ' .nakil-print-table .nk-sig-unvan{font-size:8pt}' +
+        K + ' .nakil-print-table .nk-sig-imza{font-size:8pt;height:auto;padding:2px}' +
+        '}' +
+        '@media screen and (max-width:640px){' +
+        K + '{padding:12px 8px!important;min-height:0!important;overflow-x:hidden}' +
+        K + ' .nakil-print-table td{font-size:8.6pt;padding:3px 4px}' +
+        K + ' .nakil-print-table td.nk-label{width:42%!important;font-size:7.8pt;line-height:1.22}' +
+        K + ' .nakil-print-table .nk-title{font-size:11pt}' +
+        K + ' .nakil-print-table .nk-sub,' + K + ' .nakil-print-table .nk-sig-head{font-size:7.4pt}' +
+        K + ' .nakil-print-table .nk-sig-box{font-size:7.8pt}' +
+        K + ' .nakil-print-table .nk-sig-unvan,' + K + ' .nakil-print-table .nk-sig-imza{font-size:7pt}' +
+        '}';
+    document.head.appendChild(st);
+})();
+/* ==================== /v7.4.7 NAKİL ==================== */
 
 </script>
 </body>
