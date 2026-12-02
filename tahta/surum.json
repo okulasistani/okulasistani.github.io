@@ -1,17 +1,15 @@
 {
-  "surum": "4.6",
+  "surum": "4.7",
   "tarih": "2026-12-02",
   "yenilikler": [
-    "Uygulama ekle sihirbazı: adını yazın; Pardus deposu, Flathub ve winget'te aranır, paket adı ve kaynak kendiliğinden bulunur (120+ hazır eğitim uygulaması)",
-    "Mağaza dışı uygulamalar: indirme sayfası bağlantısını ya da kurulum dosyasını verin; doğru dosya bulunur, sessiz kurulum ayarlanır",
-    "Web uygulaması kısayolu (EBA, PhET, Wordwall…) ve tek uygulamada Pardus + Windows kaynağı",
-    "Uzak komut: seçili tahtalarda komut çalıştırın, tahta tahta çıktı görün (ana yönetici, şifreyle)",
-    "Güncelleme koruması: güncelleme sürerken tahta kapanmaz; yarım kalan güncelleme ve önyükleme (grub>) sorunu açılışta onarılır",
-    "Tanıla ve onar: bozuk depo listeleri (Beklenmeyen dosya sonu, ETA Kayıt hatası) ve önyükleme menüsü onarımı"
+    "Lisans talebi: lisans ekranından tek formla ücretsiz lisans isteyin; onaylanınca lisans kendiliğinden gelir, mesaj atmanız gerekmez",
+    "Deneme bitmeden hatırlatma ve 'Lisans talep et' düğmesi; süre dolunca da talep ekranı açılır, veriler silinmez",
+    "Lisans süresi değişikliği ve yeni anahtar bilgisayara kendiliğinden uygulanır",
+    "Okul Asistanı'ndan mesajlar: panelde duyuru bandı, önemli mesajlar için pencere; panelden yanıt yazabilirsiniz"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.6/TahtaYonetimAsistani-4.6.zip",
-  "sha256": "6c98faccbb2dfd488d69a54b2eb1634dea654b66763ae38efa65c02961756945",
-  "boyut": 15911547,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.7/TahtaYonetimAsistani-4.7.zip",
+  "sha256": "b30a279f060f7b4165366ea01dae6f38a1ed25ab92ce5b82bf558ef689a7b5e0",
+  "boyut": 15996934,
   "mesaj": "",
   "iptal": []
 }
