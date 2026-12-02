@@ -1,16 +1,17 @@
 {
-  "surum": "4.5",
-  "tarih": "2026-12-01",
+  "surum": "4.6",
+  "tarih": "2026-12-02",
   "yenilikler": [
-    "Teneffüs ekranı: teneffüste tahtalar okul ekranına geçer; kayan duyurular, nöbetçiler ve sınav sayacı",
-    "Sınıf araçları: rastgele öğrenci, zamanlayıcı, gürültü ölçer, grup, skor, çark, ekran perdesi ve daha fazlası (23 araç)",
-    "Sınav sayacı: LGS, YKS ve okulun kendi sınavları için geri sayım",
-    "Panelde yeni sürüm bildirimi ve tek tıkla güncelleme",
-    "3 günlük deneme süresi; lisans anahtarı ücretsiz"
+    "Uygulama ekle sihirbazı: adını yazın; Pardus deposu, Flathub ve winget'te aranır, paket adı ve kaynak kendiliğinden bulunur (120+ hazır eğitim uygulaması)",
+    "Mağaza dışı uygulamalar: indirme sayfası bağlantısını ya da kurulum dosyasını verin; doğru dosya bulunur, sessiz kurulum ayarlanır",
+    "Web uygulaması kısayolu (EBA, PhET, Wordwall…) ve tek uygulamada Pardus + Windows kaynağı",
+    "Uzak komut: seçili tahtalarda komut çalıştırın, tahta tahta çıktı görün (ana yönetici, şifreyle)",
+    "Güncelleme koruması: güncelleme sürerken tahta kapanmaz; yarım kalan güncelleme ve önyükleme (grub>) sorunu açılışta onarılır",
+    "Tanıla ve onar: bozuk depo listeleri (Beklenmeyen dosya sonu, ETA Kayıt hatası) ve önyükleme menüsü onarımı"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.5/TahtaYonetimAsistani-4.5.zip",
-  "sha256": "30eee516d1a3412b7898d31b073bdc3bbe86d479b973ad088381376c07486a93",
-  "boyut": 15401378,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.6/TahtaYonetimAsistani-4.6.zip",
+  "sha256": "6c98faccbb2dfd488d69a54b2eb1634dea654b66763ae38efa65c02961756945",
+  "boyut": 15911547,
   "mesaj": "",
   "iptal": []
 }
