@@ -1,15 +1,16 @@
 {
-  "surum": "4.7",
-  "tarih": "2026-12-02",
+  "surum": "4.7.1",
+  "tarih": "2026-12-03",
   "yenilikler": [
-    "Lisans talebi: lisans ekranından tek formla ücretsiz lisans isteyin; onaylanınca lisans kendiliğinden gelir, mesaj atmanız gerekmez",
-    "Deneme bitmeden hatırlatma ve 'Lisans talep et' düğmesi; süre dolunca da talep ekranı açılır, veriler silinmez",
-    "Lisans süresi değişikliği ve yeni anahtar bilgisayara kendiliğinden uygulanır",
-    "Okul Asistanı'ndan mesajlar: panelde duyuru bandı, önemli mesajlar için pencere; panelden yanıt yazabilirsiniz"
+    "Lisans değişiklikleri (süre, iptal, yeni anahtar) ve mesajlar artık 1–2 dakika içinde bilgisayara ulaşır",
+    "İnternet bağlantısı koparsa program birkaç dakikada bir yeniden dener; saatlerce beklemez",
+    "Ayarlar › Lisans: lisans servisinin durumu, son denetim saati ve 'Şimdi denetle' düğmesi",
+    "Lisans süresi dolmadan kendiliğinden yenilenir; okul bir şey yapmaz",
+    "Ayarlar › 'Tanı raporu indir' düğmesi yeniden gerçek raporu indiriyor"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.7/TahtaYonetimAsistani-4.7.zip",
-  "sha256": "b30a279f060f7b4165366ea01dae6f38a1ed25ab92ce5b82bf558ef689a7b5e0",
-  "boyut": 15996934,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.7.1/TahtaYonetimAsistani-4.7.1.zip",
+  "sha256": "be9f37b84b1768fa74eec066ea9ff6c3fa4e06c8d2b87e223f585b4dac49b016",
+  "boyut": 16025060,
   "mesaj": "",
   "iptal": [],
   "lisans_servisi": "https://script.google.com/macros/s/AKfycbzbyj2VDscsNaHjHWWchloixj5_EdksLb921WHErVooMMxBPqPLUn489OQi3B1rXMNR/exec"
