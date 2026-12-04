@@ -12,6 +12,10 @@
   "sha256": "be9f37b84b1768fa74eec066ea9ff6c3fa4e06c8d2b87e223f585b4dac49b016",
   "boyut": 16025060,
   "mesaj": "",
-  "iptal": [],
+  "iptal": [
+    "1D464DE5",
+    "7FBC0182",
+    "959BBD2F"
+  ],
   "lisans_servisi": "https://script.google.com/macros/s/AKfycbzbyj2VDscsNaHjHWWchloixj5_EdksLb921WHErVooMMxBPqPLUn489OQi3B1rXMNR/exec"
 }
