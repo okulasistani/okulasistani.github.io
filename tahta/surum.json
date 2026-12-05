@@ -1,15 +1,16 @@
 {
-  "surum": "4.8",
+  "surum": "4.9",
   "tarih": "2026-12-05",
   "yenilikler": [
-    "Ders programı: e-Okul'un haftalık ders programı PDF'ini (tek şube ya da toplu) yükleyin; her şube adı aynı olan tahtaya kendiliğinden bağlanır",
-    "Tahtada bugünün dersleri nöbet listesinin solunda, zeminsiz görünür; o anki ders renkli, sıradaki ders çerçeveli gösterilir",
-    "Site engelleme: 'Ders saatlerinde' seçeneği — teneffüste ve okul saatleri dışında siteler açılır",
-    "Üst çubukta Videolar: kullanım videoları YouTube kanalında"
+    "Dosya Köprüsü: tahtaya bağlı telefondan tahtaya dosya gönderme (Masaüstü › Telefondan Gelenler), fotoğraf/PDF/video tahtada hemen açılabilir",
+    "Tahtadan telefona: Telefona Gönderilecekler ve Tahta Kayıtları klasörlerindeki dosyalar ile tahtanın ekran görüntüsü",
+    "Okul Yansıtma 1.2: Çek ve göster, Dosya gönder, Tahtadan al, Gelenler, Paylaş menüsü, canlı ilerleme çubuğu",
+    "Uygulamasız telefonlar (iPhone dahil) yansıtma sayfasından dosya gönderip alabilir",
+    "Panel: Dosya Köprüsü ayarları (yönler, en büyük dosya, otomatik temizlik, çalıştırılabilir dosya engeli) ve dosya kaydı"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.8/TahtaYonetimAsistani-4.8.zip",
-  "sha256": "33807ea7eb2aca45bb6dc7f64350b208b213f0267d00963dce2f47a0ce079f47",
-  "boyut": 16234426,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.9/TahtaYonetimAsistani-4.9.zip",
+  "sha256": "12e6879812ffca084a66b05d9dec64dbe8ee1c1e1dfbb33b20b0874e4d6edee6",
+  "boyut": 16250736,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
