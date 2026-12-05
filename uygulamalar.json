@@ -121,7 +121,7 @@
       },
       {
         "ad": "Ekran Yansıtma",
-        "acik": "Telefon ekranı tahtada tam ekran; Android uygulaması ya da iPhone ile karekodla bağlanır"
+        "acik": "Telefon ekranı tahtada tam ekran; Android uygulaması ya da iPhone ile karekodla bağlanır; Okul Yansıtma ile telefon ve tahta arasında dosya alışverişi"
       },
       {
         "ad": "Tahtanın kendi Wi-Fi'si",
@@ -228,19 +228,19 @@
     "dugmeAdi": "Tahta Yönetim Asistanı'nı indir",
     "baglantilar": [
       {
-        "ad": "Ekran Yansıtma (Android)",
+        "ad": "Okul Yansıtma (Android)",
         "ico": "📱",
         "kod": "apk",
         "dosya": "EkranYansitma.apk",
-        "indirAdi": "EkranYansitma-1.1.apk",
-        "boyut": "325 KB"
+        "indirAdi": "OkulYansitma-1.2.apk",
+        "boyut": "341 KB"
       }
     ],
     "uyarilar": [
       "Chrome: indirilenler listesinde “Sakla” / “Yine de indir”.",
       "Windows “bilgisayarınız korundu” ekranı: “Ek bilgi → Yine de çalıştır”.",
       "Zip'i çalıştırmadan önce bir klasöre çıkarın; zip içinden çalıştırmayın.",
-      "Ekran Yansıtma (Android): telefonda “Bilinmeyen kaynaklardan yükleme” izni verin; Play Protect uyarırsa “Yine de yükle”. Uygulamayı yalnızca bu siteden ya da tahtadan indirin."
+      "Okul Yansıtma (Android): telefonda “Bilinmeyen kaynaklardan yükleme” izni verin; Play Protect uyarırsa “Yine de yükle”. Uygulamayı yalnızca bu siteden ya da tahtadan indirin."
     ],
     "tarih": "2026-12-01",
     "yenilikler": [
