@@ -1,16 +1,15 @@
 {
-  "surum": "4.7.1",
-  "tarih": "2026-12-03",
+  "surum": "4.8",
+  "tarih": "2026-12-05",
   "yenilikler": [
-    "Lisans değişiklikleri (süre, iptal, yeni anahtar) ve mesajlar artık 1–2 dakika içinde bilgisayara ulaşır",
-    "İnternet bağlantısı koparsa program birkaç dakikada bir yeniden dener; saatlerce beklemez",
-    "Ayarlar › Lisans: lisans servisinin durumu, son denetim saati ve 'Şimdi denetle' düğmesi",
-    "Lisans süresi dolmadan kendiliğinden yenilenir; okul bir şey yapmaz",
-    "Ayarlar › 'Tanı raporu indir' düğmesi yeniden gerçek raporu indiriyor"
+    "Ders programı: e-Okul'un haftalık ders programı PDF'ini (tek şube ya da toplu) yükleyin; her şube adı aynı olan tahtaya kendiliğinden bağlanır",
+    "Tahtada bugünün dersleri nöbet listesinin solunda, zeminsiz görünür; o anki ders renkli, sıradaki ders çerçeveli gösterilir",
+    "Site engelleme: 'Ders saatlerinde' seçeneği — teneffüste ve okul saatleri dışında siteler açılır",
+    "Üst çubukta Videolar: kullanım videoları YouTube kanalında"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.7.1/TahtaYonetimAsistani-4.7.1.zip",
-  "sha256": "be9f37b84b1768fa74eec066ea9ff6c3fa4e06c8d2b87e223f585b4dac49b016",
-  "boyut": 16025060,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.8/TahtaYonetimAsistani-4.8.zip",
+  "sha256": "33807ea7eb2aca45bb6dc7f64350b208b213f0267d00963dce2f47a0ce079f47",
+  "boyut": 16234426,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
