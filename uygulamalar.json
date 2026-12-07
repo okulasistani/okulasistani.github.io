@@ -228,19 +228,19 @@
     "dugmeAdi": "Tahta Yönetim Asistanı'nı indir",
     "baglantilar": [
       {
-        "ad": "Okul Yansıtma (Android)",
+        "ad": "Ekran Yansıtma (Android)",
         "ico": "📱",
         "kod": "apk",
         "dosya": "EkranYansitma.apk",
-        "indirAdi": "OkulYansitma-1.2.apk",
-        "boyut": "341 KB"
+        "indirAdi": "EkranYansitma-1.4.apk",
+        "boyut": "345 KB"
       }
     ],
     "uyarilar": [
       "Chrome: indirilenler listesinde “Sakla” / “Yine de indir”.",
       "Windows “bilgisayarınız korundu” ekranı: “Ek bilgi → Yine de çalıştır”.",
       "Zip'i çalıştırmadan önce bir klasöre çıkarın; zip içinden çalıştırmayın.",
-      "Okul Yansıtma (Android): telefonda “Bilinmeyen kaynaklardan yükleme” izni verin; Play Protect uyarırsa “Yine de yükle”. Uygulamayı yalnızca bu siteden ya da tahtadan indirin."
+      "Ekran Yansıtma (Android): telefonda “Bilinmeyen kaynaklardan yükleme” izni verin; Play Protect uyarırsa “Yine de yükle”. Uygulamayı yalnızca bu siteden ya da tahtadan indirin."
     ],
     "tarih": "2026-12-01",
     "yenilikler": [
