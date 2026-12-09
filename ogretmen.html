@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>ÖĞRETMEN ASİSTANI v2.4.5</title>
+<title>ÖĞRETMEN ASİSTANI v2.4.6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comic+Neue:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
@@ -606,7 +606,7 @@ button:has(.fa-print) i.fa-print{ color:#fff !important; }
         </div>
         <div class="flex-1 min-w-0">
           <div class="font-display font-semibold text-white text-[15.5px] leading-tight">Öğretmen Asistanı</div>
-          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.4.5</div>
+          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.4.6</div>
         </div>
         <button onclick="siteHaritasiAc()" class="p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Site Haritası"><i class="fa-solid fa-sitemap text-[15px]"></i></button><button type="button" onclick="turMenuAc()" class="tur-baslat-btn p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Tanıtımlar: programı ve modülleri adım adım tanıtır" aria-label="Tanıtımlar"><span style="font-size:16px;line-height:1;">🎓</span></button>
       </div>
@@ -699,10 +699,15 @@ button:has(.fa-print) i.fa-print{ color:#fff !important; }
 
 /* Depolama: sürüm değişince eski iskelet kalıntıları (eski checklist, eski
    şema alanları vb.) temizlenir; okul/öğretmen bilgisi ve öğrenci havuzu korunur. */
-const APP_VERSION = '2.4.5';
+const APP_VERSION = '2.4.6';
 /* Sürüm dizisi: 1.2.1, 1.2.2, 1.2.3 ... — her sürümde SURUM_NOTLARI güncellenir */
 const SURUM_GORUNTULEME_KEY = 'oa_surumPopupGosterim'; /* { version, count } */
 const SURUM_NOTLARI = {
+  '2.4.6': [
+    'İYEP’e yeni sekme: Tespit Sınavı Puanlama. 2. sınıf, 3. sınıf Türkçe ve 3. sınıf Matematik puanlama tabloları; öğrenciler havuzdan gelir, hücreye dokundukça puan değişir (boş → 0 → 1 → 2 …)',
+    'Her öğrenci için toplam, en yüksek puan ve yüzde; her sorunun sınıf ortalaması; boş kalan sorular işaretlenir; “İYEP’e alınacak” öğrenciler işaretlenir',
+    'Çıktılar: resmî puanlama tablosu düzeninde A4 yatay çıktı (verilen puan X ile), özet liste (puan, yüzde, alınacaklar, en düşük ortalamalı sorular) ve Excel (.xlsx, toplam formüllü)'
+  ],
   '2.4.5': [
     'Yeni modül: Rehberlik → BİLSEM Gözlem Formu (2026-2027 Kılavuzu, EK-1). 1–3. sınıf şubelerinin öğrencileri havuzdan gelir; önerilecek öğrenci için en fazla iki alan (Genel Yetenek, Resim, Müzik) seçilir, maddeler 1–5 / 1–4 puanla tek dokunuşla işaretlenir; boş madde kalınca uyarır',
     'Sınıf seviyesi %20 aday sınırı okuldaki aynı seviye şubelerden hesaplanır (elle de girilebilir); sınır aşılınca uyarı verir',
@@ -27956,6 +27961,333 @@ function bsmListeYazdir(){
 }
 
 /* ==========================================================================
+   v2.4.6 — İYEP TESPİT SINAVI PUANLAMA
+   Veri: iyepState().puanlama = { tablo:'s2'|'s3t'|'s3m', subeId,
+         kayit:{ '<tablo>::<şubeId>':{ tarih, p:{ ogrId:{ '1a':2, '2':0, ... } }, al:{ ogrId:true } } } }
+   ========================================================================== */
+const IYP_TABLOLAR = {
+  s2:  { ad:'2. Sınıf', baslik:'2. SINIF PUANLAMA TABLOSU', seviye:2, sorular:[
+         { n:1, alt:['a','b','c','ç','d'], p:[0,1,2] }, { n:2, p:[0,1,2] }, { n:3, p:[0,1,2] },
+         { n:4, alt:['a','b','c','ç','d'], p:[0,1,2] }, { n:5, p:[0,1,2] } ] },
+  s3t: { ad:'3. Sınıf Türkçe', baslik:'TÜRKÇE PUANLAMA TABLOSU', seviye:3, sorular:[
+         { n:1, p:[0,2] }, { n:2, p:[0,2] }, { n:3, p:[0,2] }, { n:4, p:[0,2] },
+         { n:5, alt:['a','b','c'], p:[0,1,2,3] }, { n:6, alt:['a','b','c'], p:[0,1,2,3] } ] },
+  s3m: { ad:'3. Sınıf Matematik', baslik:'MATEMATİK PUANLAMA TABLOSU', seviye:3, sorular:[
+         { n:1, p:[0,1,2] }, { n:2, p:[0,1,2] }, { n:3, p:[0,1,2] }, { n:4, p:[0,1,2] },
+         { n:5, alt:['a','b','c'], p:[0,1,2] }, { n:6, alt:['a','b','c'], p:[0,1,2] } ] }
+};
+/* Tablonun maddeleri: [{k:'1a', n:1, h:'a', p:[0,1,2]}] */
+function iypMaddeler(tid){
+  const out = [];
+  IYP_TABLOLAR[tid].sorular.forEach(function(s){
+    if(s.alt) s.alt.forEach(function(h){ out.push({ k:s.n + h, n:s.n, h:h, p:s.p }); });
+    else out.push({ k:String(s.n), n:s.n, h:'', p:s.p });
+  });
+  return out;
+}
+function iypMaks(tid){ return iypMaddeler(tid).reduce(function(t, m){ return t + Math.max.apply(null, m.p); }, 0); }
+function iypSeviye(sube){ const m = String((sube && sube.ad) || '').match(/\d+/); return m ? parseInt(m[0], 10) : 0; }
+function iypAyar(){
+  const p = iyepState();
+  if(!p.puanlama || typeof p.puanlama !== 'object') p.puanlama = { tablo:'', subeId:'', kayit:{} };
+  const a = p.puanlama; a.kayit = a.kayit || {};
+  const sb = state.subeler || [];
+  if(!sb.some(function(s){ return s.id === a.subeId; })){
+    const uygun = sb.find(function(s){ const n = iypSeviye(s); return n === 2 || n === 3; });
+    a.subeId = uygun ? uygun.id : (sb[0] ? sb[0].id : '');
+  }
+  if(!IYP_TABLOLAR[a.tablo]){
+    const s = sb.find(function(x){ return x.id === a.subeId; });
+    a.tablo = iypSeviye(s) === 3 ? 's3t' : 's2';
+  }
+  return a;
+}
+function iypSube(){ const a = iypAyar(); return (state.subeler || []).find(function(s){ return s.id === a.subeId; }) || null; }
+function iypKayit(olustur){
+  const a = iypAyar(), k = a.tablo + '::' + a.subeId;
+  let r = a.kayit[k];
+  if(!r && olustur) r = a.kayit[k] = { tarih:'', p:{}, al:{} };
+  if(r){ r.p = r.p || {}; r.al = r.al || {}; }
+  return r || { tarih:'', p:{}, al:{} };
+}
+function iypOgrenciler(sube){
+  return ((sube && sube.ogrenciler) || []).slice().sort(function(x, y){
+    const a = parseInt(x.okulNo, 10), b = parseInt(y.okulNo, 10);
+    if(!isNaN(a) && !isNaN(b) && a !== b) return a - b;
+    return String(x.adSoyad || '').localeCompare(String(y.adSoyad || ''), 'tr');
+  });
+}
+function iypDeger(r, oid, k){ const o = r.p[oid]; return o && o[k] != null ? o[k] : null; }
+function iypToplam(r, oid, tid){ return iypMaddeler(tid).reduce(function(t, m){ const v = iypDeger(r, oid, m.k); return t + (v || 0); }, 0); }
+function iypDolu(r, oid, tid){ return iypMaddeler(tid).filter(function(m){ return iypDeger(r, oid, m.k) != null; }).length; }
+function iypYuzde(t, maks){ return maks ? Math.round(t * 100 / maks) : 0; }
+function iypOrtalama(r, ogr, k){
+  const v = ogr.map(function(o){ return iypDeger(r, o.id, k); }).filter(function(x){ return x != null; });
+  return v.length ? v.reduce(function(a, b){ return a + b; }, 0) / v.length : null;
+}
+function iypTarihTR(t){ if(!t) return ''; const p = String(t).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : t; }
+
+/* ---------- İşlemler ---------- */
+function iypAyarDegis(alan, deger){
+  const a = iypAyar(); a[alan] = deger;
+  if(alan === 'subeId'){ const s = iypSube(); const n = iypSeviye(s); if(n === 2) a.tablo = 's2'; else if(n === 3 && a.tablo === 's2') a.tablo = 's3t'; }
+  kaydet(); render();
+}
+function iypTarih(t){ iypKayit(true).tarih = t; kaydet(); }
+/* Hücreye dokunma: boş → 0 → … → en yüksek → boş */
+function iypHucre(td){
+  const a = iypAyar(), oid = td.dataset.o, k = td.dataset.k;
+  const m = iypMaddeler(a.tablo).find(function(x){ return x.k === k; }); if(!m) return;
+  const r = iypKayit(true);
+  if(!r.p[oid]) r.p[oid] = {};
+  const v = r.p[oid][k];
+  if(v == null) r.p[oid][k] = m.p[0];
+  else { const i = m.p.indexOf(v); if(i < 0 || i === m.p.length - 1) delete r.p[oid][k]; else r.p[oid][k] = m.p[i + 1]; }
+  if(!Object.keys(r.p[oid]).length) delete r.p[oid];
+  if(!r.tarih) r.tarih = (typeof bugunISO === 'function') ? bugunISO() : new Date().toISOString().slice(0, 10);
+  kaydet();
+  iypSatirGuncelle(oid, k);
+}
+function iypSatirGuncelle(oid, k){
+  const a = iypAyar(), r = iypKayit(), tid = a.tablo, sube = iypSube(), ogr = iypOgrenciler(sube);
+  const td = document.querySelector('#iyp-tablo td[data-o="' + oid + '"][data-k="' + k + '"]');
+  if(td){ const v = iypDeger(r, oid, k); td.textContent = v == null ? '' : v; td.className = 'iyp-h' + (v == null ? '' : ' iyp-v' + v); }
+  const maks = iypMaks(tid), t = iypToplam(r, oid, tid), d = iypDolu(r, oid, tid), n = iypMaddeler(tid).length;
+  const tt = document.querySelector('#iyp-tablo td[data-top="' + oid + '"]');
+  if(tt) tt.innerHTML = iypTopHtml(t, maks, d, n);
+  const ort = document.querySelector('#iyp-tablo td[data-ort="' + k + '"]');
+  if(ort){ const o = iypOrtalama(r, ogr, k); ort.textContent = o == null ? '' : o.toFixed(1).replace('.', ','); }
+  const genel = document.getElementById('iyp-genel'); if(genel) genel.innerHTML = iypGenelHtml(r, ogr, tid);
+}
+function iypAl(oid, on){ const r = iypKayit(true); if(on) r.al[oid] = true; else delete r.al[oid]; kaydet(); const g = document.getElementById('iyp-genel'); if(g) g.innerHTML = iypGenelHtml(r, iypOgrenciler(iypSube()), iypAyar().tablo); }
+function iypTemizle(){
+  const a = iypAyar(), sube = iypSube(); if(!sube) return;
+  if(!confirm(sube.ad + ' şubesinin «' + IYP_TABLOLAR[a.tablo].ad + '» puanları silinsin mi?')) return;
+  delete a.kayit[a.tablo + '::' + a.subeId]; kaydet(); render();
+}
+
+/* ---------- Ekran ---------- */
+function iypTopHtml(t, maks, d, n){
+  return '<b>' + t + '</b><span class="iyp-mx">/' + maks + '</span><div class="iyp-yz">%' + iypYuzde(t, maks) + (d < n ? ' · <span class="iyp-eksik">' + (n - d) + ' boş</span>' : '') + '</div>';
+}
+function iypGenelHtml(r, ogr, tid){
+  const puanli = ogr.filter(function(o){ return iypDolu(r, o.id, tid) > 0; });
+  const al = ogr.filter(function(o){ return r.al[o.id]; }).length;
+  if(!puanli.length) return 'Henüz puan girilmedi.';
+  const maks = iypMaks(tid);
+  const ort = puanli.reduce(function(s, o){ return s + iypToplam(r, o.id, tid); }, 0) / puanli.length;
+  return 'Puanlanan: <b>' + puanli.length + '</b>/' + ogr.length + ' öğrenci · Sınıf ortalaması: <b>' + ort.toFixed(1).replace('.', ',') + '</b>/' + maks + ' (%' + iypYuzde(ort, maks) + ') · İYEP’e alınacak: <b>' + al + '</b>';
+}
+function renderIyepPuanlama(){
+  const a = iypAyar(), sb = state.subeler || [];
+  const ust = iyepSekmeBaslik('puanlama') + ipucu('<b>Tespit sınavı puanlama:</b> Hücreye her dokunuşta puan sırayla değişir (boş → 0 → 1 → 2 …); en yüksek puandan sonraki dokunuş hücreyi boşaltır. Toplam ve yüzde kendiliğinden hesaplanır; en alttaki satır her sorunun sınıf ortalamasıdır. İYEP’e alınacak öğrencileri son sütundan işaretleyin. Programa alma kararı komisyonundur; sonuçlar e-Okul İYEP İşlemleri’ne işlenir.');
+  if(!sb.length) return ust + '<div class="bos-durum"><div>Önce Öğrenci Havuzu’na şube ve öğrenci ekleyin.</div><button class="btn-primary mt-3" onclick="gitModule(\'ogrenciHavuzu\')">Öğrenci Havuzu’na git</button></div>';
+  const sube = iypSube(), r = iypKayit(), tid = a.tablo, T = IYP_TABLOLAR[tid];
+  const ogr = iypOgrenciler(sube), M = iypMaddeler(tid), maks = iypMaks(tid);
+  const n = iypSeviye(sube);
+  const uyari = (n && n !== T.seviye) ? '<div class="iyp-uyari">⚠ Seçilen tablo ' + T.seviye + '. sınıf içindir; ' + escapeHtml(sube.ad) + ' şubesi ' + n + '. sınıf görünüyor.</div>' : '';
+  /* başlık: soru no satırı + alt madde satırı */
+  let b1 = '<tr><th class="iyp-ad" rowspan="2">Öğrenci</th>', b2 = '<tr>';
+  T.sorular.forEach(function(s){
+    if(s.alt){ b1 += '<th colspan="' + s.alt.length + '">' + s.n + '</th>'; s.alt.forEach(function(h){ b2 += '<th class="iyp-alt">' + h + '<div class="iyp-ar">' + s.p[0] + '–' + s.p[s.p.length - 1] + '</div></th>'; }); }
+    else { b1 += '<th rowspan="2">' + s.n + '<div class="iyp-ar">' + (s.p.length === 2 ? s.p.join('/') : s.p[0] + '–' + s.p[s.p.length - 1]) + '</div></th>'; }
+  });
+  b1 += '<th rowspan="2">Toplam</th><th rowspan="2" class="iyp-alc">İYEP’e<br>alınacak</th></tr>'; b2 += '</tr>';
+  const satirlar = ogr.map(function(o){
+    let s = '<tr><td class="iyp-ad"><span class="iyp-no">' + escapeHtml(o.okulNo || '') + '</span> ' + escapeHtml(o.adSoyad || '') + '</td>';
+    M.forEach(function(m){ const v = iypDeger(r, o.id, m.k); s += '<td class="iyp-h' + (v == null ? '' : ' iyp-v' + v) + '" data-o="' + o.id + '" data-k="' + m.k + '" onclick="iypHucre(this)">' + (v == null ? '' : v) + '</td>'; });
+    s += '<td class="iyp-top" data-top="' + o.id + '">' + iypTopHtml(iypToplam(r, o.id, tid), maks, iypDolu(r, o.id, tid), M.length) + '</td>';
+    s += '<td class="iyp-alc"><input type="checkbox" ' + (r.al[o.id] ? 'checked' : '') + ' onchange="iypAl(\'' + o.id + '\',this.checked)" aria-label="İYEP’e alınacak"></td></tr>';
+    return s;
+  }).join('');
+  let ortS = '<tr class="iyp-ort"><td class="iyp-ad">Soru ortalaması</td>';
+  M.forEach(function(m){ const v = iypOrtalama(r, ogr, m.k); ortS += '<td data-ort="' + m.k + '">' + (v == null ? '' : v.toFixed(1).replace('.', ',')) + '</td>'; });
+  ortS += '<td></td><td></td></tr>';
+  return ust + `
+  <div class="evrak-panel p-4 mb-3">
+    <div class="flex flex-wrap gap-3 items-end">
+      <div><label class="form-label">Sınıf / Şube</label>
+        <select class="form-input" style="min-width:130px;" onchange="iypAyarDegis('subeId',this.value)">${sb.map(function(x){ return '<option value="' + x.id + '"' + (x.id === a.subeId ? ' selected' : '') + '>' + escapeHtml(x.ad) + '</option>'; }).join('')}</select></div>
+      <div><label class="form-label">Puanlama tablosu</label>
+        <select class="form-input" onchange="iypAyarDegis('tablo',this.value)">${Object.keys(IYP_TABLOLAR).map(function(k){ return '<option value="' + k + '"' + (k === tid ? ' selected' : '') + '>' + IYP_TABLOLAR[k].ad + ' (en yüksek ' + iypMaks(k) + ')</option>'; }).join('')}</select></div>
+      <div><label class="form-label">Sınav tarihi</label><input type="date" class="form-input" value="${escapeHtml(r.tarih || '')}" onchange="iypTarih(this.value)"></div>
+    </div>
+    ${uyari}
+    <div class="iyp-genel" id="iyp-genel">${iypGenelHtml(r, ogr, tid)}</div>
+    <div class="flex flex-wrap gap-2 mt-3">
+      <button type="button" class="btn-primary" onclick="iypYazdir()"><i class="fa-solid fa-print"></i> Puanlama tablosu</button>
+      <button type="button" class="btn-secondary" onclick="iypOzetYazdir()"><i class="fa-solid fa-list"></i> Özet liste</button>
+      <button type="button" class="btn-secondary" onclick="iypExcelIndir()"><i class="fa-solid fa-file-excel"></i> Excel</button>
+      ${Object.keys(r.p).length || Object.keys(r.al).length ? '<button type="button" class="btn-danger-ghost" onclick="iypTemizle()"><i class="fa-solid fa-trash"></i> Temizle</button>' : ''}
+    </div>
+  </div>
+  ${ogr.length ? '<div class="iyp-kap"><table id="iyp-tablo" class="iyp-t"><thead>' + b1 + b2 + '</thead><tbody>' + satirlar + '</tbody><tfoot>' + ortS + '</tfoot></table></div>' : '<div class="bos-durum"><div>' + escapeHtml(sube.ad) + ' şubesinde öğrenci yok.</div></div>'}
+  ${iypStil()}`;
+}
+function iypStil(){
+  return '<style>' +
+  '.iyp-uyari{margin-top:10px;font-size:12.5px;color:#a61e1e;background:#fff5f5;border:1px solid #ffc9c9;border-radius:8px;padding:6px 10px;}' +
+  '.iyp-genel{margin-top:10px;font-size:13px;color:#1c3a63;background:#f0f6ff;border:1px solid #c5d8f5;border-radius:10px;padding:8px 12px;}' +
+  '.iyp-kap{overflow:auto;max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);border:1px solid var(--cizgi,#e2e8f0);border-radius:12px;background:var(--kart,#fff);-webkit-overflow-scrolling:touch;}' +
+  '.iyp-t{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;}' +
+  '.iyp-t th,.iyp-t td{border-right:1px solid #e3e8ef;border-bottom:1px solid #e3e8ef;text-align:center;padding:0;}' +
+  '.iyp-t thead th{position:sticky;top:0;background:#f3f0ea;font-weight:800;font-size:12px;padding:4px 2px;z-index:2;}' +
+  '.iyp-t thead tr:nth-child(2) th{top:27px;}' +
+  '.iyp-ar{font-size:9.5px;font-weight:600;color:#8a7f70;}' +
+  '.iyp-t .iyp-ad{position:sticky;left:0;background:#fff;text-align:left;padding:6px 8px;min-width:150px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1;font-weight:600;}' +
+  '.iyp-t thead .iyp-ad{z-index:3;background:#f3f0ea;}' +
+  '.iyp-no{color:#868e96;font-weight:700;}' +
+  '.iyp-h{min-width:36px;height:40px;font-weight:800;font-size:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;}' +
+  '.iyp-v0{background:#fff0f0;color:#c92a2a;}.iyp-v1{background:#fff8db;color:#8a6100;}.iyp-v2{background:#ebfbee;color:#2b8a3e;}.iyp-v3{background:#d3f9d8;color:#1b6e2c;}' +
+  '.iyp-top{min-width:66px;font-size:13px;padding:2px 4px !important;}.iyp-mx{color:#868e96;font-size:11px;}.iyp-yz{font-size:10.5px;color:#5b6b80;}' +
+  '.iyp-eksik{color:#c92a2a;font-weight:700;}' +
+  '.iyp-alc{min-width:64px;}.iyp-alc input{width:22px;height:22px;accent-color:#4263eb;}' +
+  '.iyp-ort td{background:#f8f9fa;font-size:11.5px;font-weight:700;color:#495057;height:30px;position:sticky;bottom:0;}' +
+  '.iyp-ort .iyp-ad{background:#f1f3f5;}' +
+  '</style>';
+}
+
+/* ---------- Yazdırma ---------- */
+function iypBaslikHtml(T, sube, r){
+  const ay = state.ayarlar || {};
+  return '<div class="iyp-p-bas"><div class="o"><b>' + escapeHtml(T.baslik) + '</b><span>' + escapeHtml(ay.okulAdi || '') + (sube ? ' · ' + escapeHtml(sube.ad) + ' Sınıfı' : '') + ' · İYEP Tespit Sınavı</span></div><div class="s">Tarih: ' + escapeHtml(iypTarihTR(r.tarih) || '…/…/20…') + '</div></div>';
+}
+function iypPrintCss(){
+  return '.iyp-p{font-family:inherit;color:#000;}' +
+    '.iyp-p-bas{display:flex;align-items:flex-end;gap:4mm;border-bottom:.6mm solid #333;padding-bottom:1.5mm;margin-bottom:2.5mm;}' +
+    '.iyp-p-bas .o{flex:1 1 auto;text-align:center;}.iyp-p-bas .o b{display:block;font-size:13pt;}.iyp-p-bas .o span{font-size:8.5pt;}' +
+    '.iyp-p-bas .s{font-size:9pt;white-space:nowrap;}' +
+    'table.iyp-pt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7.6pt;}' +
+    '.iyp-pt th,.iyp-pt td{border:.25mm solid #222;text-align:center;vertical-align:middle;padding:0;height:5mm;}' +
+    '.iyp-pt thead th{background:#f0f0f0;font-weight:800;}' +
+    '.iyp-pt td.ad{text-align:left;padding:0 1mm;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}' +
+    '.iyp-pt td.x{font-weight:900;font-size:9pt;}' +
+    '.iyp-pt td.t{font-weight:800;}' +
+    '.iyp-p-alt{display:flex;justify-content:flex-end;margin-top:4mm;font-size:9pt;}' +
+    '.iyp-p-alt .imza{text-align:center;min-width:55mm;}.iyp-p-alt .c{border-top:.25mm solid #222;margin-top:10mm;padding-top:1mm;}' +
+    'table.iyp-ol{width:100%;border-collapse:collapse;font-size:9.5pt;}' +
+    '.iyp-ol th,.iyp-ol td{border:.25mm solid #333;padding:1.4mm 2mm;text-align:left;}.iyp-ol th{background:#eee;}' +
+    '.iyp-ol td.c,.iyp-ol th.c{text-align:center;}';
+}
+function iypImza(){
+  const ay = state.ayarlar || {};
+  return '<div class="iyp-p-alt evrak-imza-alani"><div class="imza">Sınıf Öğretmeni<div class="c">' + escapeHtml(ay.ogretmenAdi || 'Adı Soyadı') + '<br>İmza</div></div></div>';
+}
+/* Excel düzeninin aynısı: her madde için puan sütunları, verilen puan X ile işaretli */
+function iypYazdir(){
+  const a = iypAyar(), sube = iypSube(); if(!sube) return;
+  const r = iypKayit(), tid = a.tablo, T = IYP_TABLOLAR[tid], M = iypMaddeler(tid), ogr = iypOgrenciler(sube), maks = iypMaks(tid);
+  const sutun = M.reduce(function(t, m){ return t + m.p.length; }, 0);
+  let cg = '<colgroup><col style="width:7mm"><col style="width:40mm">'; for(let i = 0; i < sutun; i++) cg += '<col>'; cg += '<col style="width:14mm"></colgroup>';
+  let h1 = '<tr><th rowspan="3">SIRA<br>NO</th><th rowspan="3">ÖĞRENCİNİN ADI SOYADI</th>', h2 = '<tr>', h3 = '<tr>';
+  T.sorular.forEach(function(s){
+    const alt = s.alt || [''];
+    h1 += '<th colspan="' + alt.length * s.p.length + '"' + (s.alt ? '' : ' rowspan="2"') + '>' + s.n + '</th>';
+    if(s.alt) alt.forEach(function(h){ h2 += '<th colspan="' + s.p.length + '">' + h + '</th>'; });
+    alt.forEach(function(){ s.p.forEach(function(v){ h3 += '<th>' + v + '</th>'; }); });
+  });
+  h1 += '<th rowspan="3">TOPLAM<br>/' + maks + '</th></tr>'; h2 += '</tr>'; h3 += '</tr>';
+  const satirSay = Math.max(ogr.length, 18);
+  let tb = '';
+  for(let i = 0; i < satirSay; i++){
+    const o = ogr[i];
+    tb += '<tr><td>' + (i + 1) + '</td><td class="ad">' + (o ? escapeHtml(o.adSoyad || '') : '') + '</td>';
+    M.forEach(function(m){ const v = o ? iypDeger(r, o.id, m.k) : null; m.p.forEach(function(p){ tb += '<td class="x">' + (v === p ? 'X' : '') + '</td>'; }); });
+    tb += '<td class="t">' + (o && iypDolu(r, o.id, tid) ? iypToplam(r, o.id, tid) : '') + '</td></tr>';
+  }
+  const tahmin = 22 + 15 + 5 * satirSay + 22;
+  const z = Math.max(0.55, Math.min(1, 186 / tahmin));
+  const ic = iypBaslikHtml(T, sube, r) + '<table class="iyp-pt">' + cg + '<thead>' + h1 + h2 + h3 + '</thead><tbody>' + tb + '</tbody></table>' + iypImza();
+  portalPrint('<style>' + iypPrintCss() + '</style><div class="evrak-sayfa yatay iyp-p">' + (z < 0.999 ? '<div style="zoom:' + z.toFixed(3) + '">' + ic + '</div>' : ic) + '</div>');
+}
+function iypOzetYazdir(){
+  const a = iypAyar(), sube = iypSube(); if(!sube) return;
+  const r = iypKayit(), tid = a.tablo, T = IYP_TABLOLAR[tid], M = iypMaddeler(tid), ogr = iypOgrenciler(sube), maks = iypMaks(tid);
+  const satir = ogr.map(function(o, i){
+    const d = iypDolu(r, o.id, tid), t = iypToplam(r, o.id, tid);
+    return '<tr><td class="c">' + (i + 1) + '</td><td class="c">' + escapeHtml(o.okulNo || '') + '</td><td>' + escapeHtml(o.adSoyad || '') + '</td><td class="c">' + (d ? t + ' / ' + maks : '—') + '</td><td class="c">' + (d ? '%' + iypYuzde(t, maks) : '') + '</td><td class="c">' + (r.al[o.id] ? '✓' : '') + '</td></tr>';
+  }).join('');
+  const al = ogr.filter(function(o){ return r.al[o.id]; });
+  let zayif = M.map(function(m){ const v = iypOrtalama(r, ogr, m.k); return { k:m.k, o:v, mx:Math.max.apply(null, m.p) }; }).filter(function(x){ return x.o != null; });
+  zayif.sort(function(x, y){ return (x.o / x.mx) - (y.o / y.mx); });
+  zayif = zayif.slice(0, 3).map(function(x){ return x.k + ' (ort. ' + x.o.toFixed(1).replace('.', ',') + '/' + x.mx + ')'; });
+  const html = '<style>' + iypPrintCss() + '</style><div class="evrak-sayfa iyp-p">' + iypBaslikHtml(T, sube, r) +
+    '<table class="iyp-ol"><thead><tr><th class="c" style="width:10mm;">S.No</th><th class="c" style="width:16mm;">Okul No</th><th>Adı Soyadı</th><th class="c" style="width:24mm;">Puan</th><th class="c" style="width:16mm;">Yüzde</th><th class="c" style="width:22mm;">İYEP’e alınacak</th></tr></thead><tbody>' + satir + '</tbody></table>' +
+    '<p style="font-size:9pt;margin-top:3mm;line-height:1.5;">' + escapeHtml(iypGenelHtml(r, ogr, tid).replace(/<[^>]+>/g, '')) + (zayif.length ? '<br>En düşük ortalamalı sorular: ' + escapeHtml(zayif.join(', ')) : '') +
+    (al.length ? '<br>İYEP’e alınması önerilen öğrenciler: ' + escapeHtml(al.map(function(o){ return o.adSoyad; }).join(', ')) : '') + '</p>' + iypImza() + '</div>';
+  portalPrint(html);
+}
+function iypExcelIndir(){
+  const a = iypAyar(), sube = iypSube(); if(!sube){ bildirimGoster('Önce şube seçin.', true); return; }
+  const r = iypKayit(), tid = a.tablo, T = IYP_TABLOLAR[tid], M = iypMaddeler(tid), ogr = iypOgrenciler(sube), maks = iypMaks(tid), ay = state.ayarlar || {};
+  const sutun = M.reduce(function(t, m){ return t + m.p.length; }, 0);
+  const IL = 2, SON = IL + sutun;            /* SON: Toplam sütunu (0 tabanlı) */
+  const kol = rhKolAd, bir = [], satir = [];
+  satir.push({ h:22, c:[rhHucre('A1', T.baslik, 1)] }); bir.push('A1:' + kol(SON + 1) + '1');
+  /* 2: soru no, 3: alt madde, 4: puan değerleri */
+  const s2 = [rhHucre('A2', 'SIRA NO', 9), rhHucre('B2', 'ÖĞRENCİNİN ADI SOYADI', 9)], s3 = [], s4 = [];
+  bir.push('A2:A4'); bir.push('B2:B4');
+  let c = IL;
+  T.sorular.forEach(function(s){
+    const alt = s.alt || [''], gen = alt.length * s.p.length;
+    s2.push(rhHucre(kol(c) + '2', s.n, 9)); if(gen > 1) bir.push(kol(c) + '2:' + kol(c + gen - 1) + (s.alt ? '2' : '3'));
+    else if(!s.alt) bir.push(kol(c) + '2:' + kol(c) + '3');
+    alt.forEach(function(h, ai){
+      const b = c + ai * s.p.length;
+      if(s.alt){ s3.push(rhHucre(kol(b) + '3', h, 9)); if(s.p.length > 1) bir.push(kol(b) + '3:' + kol(b + s.p.length - 1) + '3'); }
+      s.p.forEach(function(v, vi){ s4.push(rhHucre(kol(b + vi) + '4', v, 4)); });
+    });
+    c += gen;
+  });
+  s2.push(rhHucre(kol(SON) + '2', 'TOPLAM (/' + maks + ')', 9)); s2.push(rhHucre(kol(SON + 1) + '2', 'İYEP’e alınacak', 9));
+  bir.push(kol(SON) + '2:' + kol(SON) + '4'); bir.push(kol(SON + 1) + '2:' + kol(SON + 1) + '4');
+  satir.push({ h:18, c:s2 }); satir.push({ h:16, c:s3 }); satir.push({ h:16, c:s4 });
+  const ilk = 5, satirSay = Math.max(ogr.length, 18);
+  for(let i = 0; i < satirSay; i++){
+    const o = ogr[i], rr = ilk + i, cc = [rhHucre('A' + rr, i + 1, 4), rhHucre('B' + rr, o ? (o.adSoyad || '') : '', 5)];
+    let k = IL;
+    M.forEach(function(m){ const v = o ? iypDeger(r, o.id, m.k) : null; m.p.forEach(function(p){ cc.push(rhHucre(kol(k) + rr, v === p ? 'X' : '', 7)); k++; }); });
+    const t = o ? iypToplam(r, o.id, tid) : 0;
+    cc.push(rhHucre(kol(SON) + rr, t, 6, 'SUMPRODUCT((' + kol(IL) + rr + ':' + kol(SON - 1) + rr + '="X")*' + kol(IL) + '$4:' + kol(SON - 1) + '$4)'));
+    cc.push(rhHucre(kol(SON + 1) + rr, o && r.al[o.id] ? '✓' : '', 7));
+    satir.push({ h:16, c:cc });
+  }
+  satir.push({ c:[] });
+  satir.push({ h:16, c:[rhHucre('A' + (ilk + satirSay + 1), (ay.okulAdi || '') + ' · ' + (sube.ad || '') + ' · İYEP tespit sınavı · Tarih: ' + (iypTarihTR(r.tarih) || '…/…/20…') + ' · Sınıf öğretmeni: ' + (ay.ogretmenAdi || ''), 0)] });
+  const kolGen = [6, 26]; for(let i = 0; i < sutun; i++) kolGen.push(3.6); kolGen.push(9, 9);
+  const s1 = rhSayfaXml(satir, kolGen, bir, { yatay:true, tekSayfa:true, dondur:[2, 4] });
+  const stiller = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="4"><font><sz val="10"/><name val="Calibri"/></font><font><b/><sz val="14"/><name val="Calibri"/></font><font><b/><sz val="9"/><name val="Calibri"/></font><font><b/><sz val="10"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF3F0EA"/><bgColor indexed="64"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEEEEEE"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+    '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left style="thin"/><right style="thin"/><top style="thin"/><bottom style="thin"/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="10">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="3" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="3" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>' +
+      '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  const sayfaAd = String(T.ad).toLocaleUpperCase('tr').slice(0, 31);
+  const dosyalar = [
+    ['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'],
+    ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+    ['xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="' + rhX(sayfaAd) + '" sheetId="1" r:id="rId1"/></sheets><calcPr calcId="191029" fullCalcOnLoad="1"/></workbook>'],
+    ['xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+    ['xl/styles.xml', stiller],
+    ['xl/worksheets/sheet1.xml', s1]
+  ];
+  const ad = String(sube.ad || 'Sube').replace(/[\/\\:*?"<>|\s]+/g, '-') + '_IYEP_' + T.ad.replace(/[.\s]+/g, '_') + '_Puanlama.xlsx';
+  try{ dosyaIndirBlob(rhZip(dosyalar), dosyaAdiGuvenliGenel(ad)); bildirimGoster('Excel dosyası indirildi.'); }
+  catch(e){ console.error(e); bildirimGoster('Excel dosyası oluşturulamadı.', true); }
+}
+
+/* ==========================================================================
    YAKINDA (henüz eklenmemiş modüller için ortak boş ekran)
    ========================================================================== */
 function renderYakinda(){
@@ -43739,6 +44071,7 @@ function renderIyepPlani(){
   const a = state.ayarlar || {};
   if(p.sekme === 'modulAtlatma') return renderIyepModulAtlatma();
   if(p.sekme === 'devamsizlik') return renderIyepDevamsizlikCikarma();
+  if(p.sekme === 'puanlama') return renderIyepPuanlama();
   const tSaat = p.dersler.turkce ? iyepToplamSaat('turkce', p.basModul.turkce||2) : 0;
   const mSaat = p.dersler.matematik ? iyepToplamSaat('matematik', p.basModul.matematik||1) : 0;
 
@@ -43783,6 +44116,7 @@ function renderIyepPlani(){
         <button type="button" class="btn-vurgu text-[12px]" onclick="iyepState().sekme='plan';kaydet();render();">Plan</button>
         <button type="button" class="btn-secondary text-[12px]" onclick="iyepState().sekme='modulAtlatma';kaydet();render();">Tamamlama tutanağı</button>
         <button type="button" class="btn-secondary text-[12px]" onclick="iyepState().sekme='devamsizlik';kaydet();render();">Devamsızlıktan çıkarma</button>
+      <button type="button" class="btn-secondary text-[12px]" onclick="iyepState().sekme='puanlama';kaydet();render();">Tespit sınavı puanlama</button>
       </div>
       <p class="text-[13px] mt-1" style="color:var(--metin-soft);">
         2026 TYMM İYEP programına göre Türkçe öğrenme alanlarını ve Matematik temalarını, öğrenme çıktılarıyla MEB takvimi ve tatiller dikkate alınarak haftalara dağıtır.
@@ -43934,6 +44268,7 @@ function iyepSekmeBaslik(aktif){
       <button type="button" class="btn-${aktif==='plan'?'vurgu':'secondary'} text-[12px]" onclick="iyepState().sekme='plan';kaydet();render();">Plan</button>
       <button type="button" class="btn-${aktif==='modulAtlatma'?'vurgu':'secondary'} text-[12px]" onclick="iyepState().sekme='modulAtlatma';kaydet();render();">Tamamlama tutanağı</button>
       <button type="button" class="btn-${aktif==='devamsizlik'?'vurgu':'secondary'} text-[12px]" onclick="iyepState().sekme='devamsizlik';kaydet();render();">Devamsızlıktan çıkarma</button>
+      <button type="button" class="btn-${aktif==='puanlama'?'vurgu':'secondary'} text-[12px]" onclick="iyepState().sekme='puanlama';kaydet();render();">Tespit sınavı puanlama</button>
     </div>
   </div>`;
 }
