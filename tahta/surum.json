@@ -1,24 +1,14 @@
 {
-  "surum": "4.9.2",
-  "tarih": "2026-12-07",
+  "surum": "4.9.3",
+  "tarih": "2026-12-09",
   "yenilikler": [
-    "Panelde arama: üstteki Ara düğmesi (ya da Ctrl+K) ile özellik, ayar, tahta ve kılavuz başlıkları aranır; yazım hatasında \"Bunu mu aradınız?\" önerileri; sonuca dokununca ilgili sayfa açılıp bölüm vurgulanır",
-    "Nöbet çizelgesi Excel şablonu: haftalık/aylık nöbeti Excel'e indirip doldurun, \"Excel'den yükle\" ile önizleyip kaydedin (tanınmayan adlar öğretmenlerle eşleştirilir)",
-    "Belirli gün ve haftalar: tarihe göre sorumlu öğretmen(ler), sınıf ve not; tahtada günün adının altında \"Sorumlu: …\" görünür; geçen yıldan kopyalama",
-    "Akıcı mod (Uygulamalar › Başlangıç ve masaüstü): yavaş tahtalarda animasyon, saydamlık ve arka plan dosya taramasını, gereksiz açılış uygulamalarını kapatır; kapatınca eski hâline döner",
-    "Tarayıcı ayarlarında reklam engelleyici: Chrome/Chromium'a uBlock Origin Lite, Firefox'a uBlock Origin zorunlu kurulur",
-    "Yedek önyükleyici: tahta EFI/BOOT/BOOTX64.EFI yoksa kendiliğinden kurar; anakart açılış kaydı silinse de tahta açılır. Durum tahta ayrıntısında görünür",
-    "Açılmayan tahta kılavuzu ve canlı USB'den onarım betiği (acilis-onar.sh, onarım belleğine eklenir): disk denetimi, yarım güncelleme, initrd ve önyükleyici onarımı",
-    "Pardus'ta 7-Zip yerine menüde simgesi olan PeaZip; ayrıca unar. Uygulama kurarken \"Masaüstüne kısayol koy\" seçeneği",
-    "Kırmızı \"Tahtayı Kapat\" düğmesi (Sınıf araçları sekmesi): geri sayım ve Vazgeç, güncelleme sürerken erteleme, uyku seçeneği, tahta/grup seçimi, panelde kapatma kaydı",
-    "Masaüstü düzeni: dağınık dosyalar haftada bir (ya da \"Şimdi düzenle\" ile) Masaüstü arşivi › yıl-ay klasörüne taşınır; okul kısayolları masaüstüne sabitlenir",
-    "Katalogda TahtaPDF; isteğe bağlı \"PDF'ler TahtaPDF ile açılsın\" ayarı",
-    "Kamera: Tanıla, takılı USB kamerayı (Kaan vb.) ve sürücüsünü (uvcvideo) denetler; \"Onar\" sürücüyü açar ve kalıcı yapar. Uzak komutta \"USB kamerayı çalıştır\"",
-    "Düzeltme: telefonda Uygulamalar listesindeki kartlar sıkışık görünüyordu"
+    "Sınıf listeleri e-Okul'dan: sınıf listesi PDF'ini ya da Excel'ini (tek şube ya da bütün okul, her sayfada bir şube) yükleyin; Adı ve Soyadı birleştirilir, her şube adında aynı şube geçen tahtaya kendiliğinden verilir",
+    "Önizlemede öğrenci sayısı denetimi (listedeki toplamla karşılaştırma), eklenecek/çıkacak öğrenciler ve tahta seçimi; cinsiyet ve T.C. kimlik numarası okunmaz",
+    "Tahtada öğrenci adı gösterimi: ad soyad, ad ve soyadın baş harfi ya da yalnız ad"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.9.2/TahtaYonetimAsistani-4.9.2.zip",
-  "sha256": "21a984e124c11107e85cfb6ac0c5878d9401d4ca1e70af239ab1b011eb5e8ba8",
-  "boyut": 16540784,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.9.3/TahtaYonetimAsistani-4.9.3.zip",
+  "sha256": "7cbbf64125bb8e3e41566f6f0785899a93a635fb918331bdfdc4aa1f9696fd14",
+  "boyut": 16635092,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
