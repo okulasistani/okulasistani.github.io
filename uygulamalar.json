@@ -270,7 +270,7 @@
     "kisaAd": "Zil",
     "ico": "🔔",
     "renk": "#b45309",
-    "surum": "1.3",
+    "surum": "1.5",
     "platform": [
       "Windows 10/11",
       "Pardus / ETAP"
@@ -287,6 +287,12 @@
         "ico": "🐧",
         "kod": "pardus",
         "url": "https://drive.usercontent.google.com/download?id=1kWkez5u7CL4XjVjVNdRXRw7Y4yvRNC_6&export=download&confirm=t"
+      },
+      {
+        "ad": "Bluetooth kumanda (telefon)",
+        "ico": "📱",
+        "kod": "bluetooth",
+        "url": "https://okul-asistani.com.tr/zil-bluetooth.html"
       }
     ],
     "aciklama": "Okul zil programı: ders öncesi giriş ve öğretmen zilleri, tekli/ikili eğitim, tören, İstiklal Marşı, anonslar.",
@@ -327,6 +333,14 @@
       {
         "ad": "Bugün ekranı",
         "acik": "Günün tüm zilleri; çalanlar işaretli, sıradaki öne çıkar"
+      },
+      {
+        "ad": "Uzaktan kontrol",
+        "acik": "Telefondan Telegram botu ya da Bluetooth ile zil çalma ve durdurma. Bluetooth kumanda: Android'de Chrome ile açın"
+      },
+      {
+        "ad": "Notlar",
+        "acik": "Program içinde not ekleme ve görüntüleme"
       },
       {
         "ad": "Haftalık plan",
