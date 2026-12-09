@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d4f86">
+<title>Zil Asistanı — Bluetooth Kumanda</title>
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1c2533;--mut:#647084;--line:#e2e7ef;--pri:#1d4f86;--pri2:#e8f0fa;--acc:#0e8f7e;--acc2:#e3f5f2;--warn:#c77b12;--warn2:#fdf3e2;--dan:#c93b3b;--dan2:#fbe9e9}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1d4f86,#0e8f7e);color:#fff;padding:16px 16px 18px}
+header h1{margin:0;font-size:20px}header p{margin:4px 0 0;opacity:.85;font-size:13px}
+main{padding:12px;max-width:520px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 8px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:12px;padding:14px 8px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;min-height:56px}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+.full{grid-column:1/-1}
+.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+.a{background:var(--acc2);color:#0b5c51;border-color:#bfe6df}
+.w{background:var(--warn2);color:#7a4d0b;border-color:#f1d39a}
+.d{background:var(--dan);color:#fff;border-color:var(--dan);font-size:18px}
+.dl{background:var(--dan2);color:#7d2222;border-color:#f0c5c5}
+#durum{font-size:14px;line-height:1.5}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#bbb;margin-right:6px;vertical-align:middle}
+.on .dot{background:#2bb673}
+.mut{color:var(--mut);font-size:13px}
+.note{border-radius:10px;padding:10px;font-size:14px;background:var(--warn2);color:#7a4d0b;margin-bottom:12px}
+.note.r{background:var(--dan2);color:#7d2222}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1c2533;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+#toast.g{opacity:.95}
+#kom[aria-disabled=true]{opacity:.45;pointer-events:none}
+</style>
+</head>
+<body>
+<header><h1>🔔 Zil Asistanı · Bluetooth Kumanda</h1><p>Okulun zil bilgisayarına yakından (≈10 m) bağlanır. İnternet gerekmez.</p></header>
+<main>
+  <div id="uyari" class="note r" hidden></div>
+  <div class="card" id="bagKart">
+    <div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div id="bagDurum"><span class="dot"></span><b>Bağlı değil</b></div>
+      <button class="p" id="bagla" style="min-height:44px;padding:10px 18px">Bağlan</button>
+    </div>
+    <div id="durum" class="mut" style="margin-top:8px">Bilgisayarda Zil Asistanı › Ayarlar › Uzaktan kontrol › <b>Bluetooth</b> açık olmalı. Telefonda Bluetooth ve Konum açık olmalı.</div>
+  </div>
+  <div id="kom" aria-disabled="true">
+    <div class="card"><div class="grid">
+      <button class="d full" data-k="s">🔇 SUSTUR</button>
+      <button class="w" data-k="d">⏸ Durdur</button>
+      <button class="a" data-k="v">▶ Devam</button>
+    </div></div>
+    <div class="card"><h2>Zil çal</h2><div class="grid">
+      <button data-k="z:ogrenci">🔔 Öğrenci zili</button>
+      <button data-k="z:ogretmen">👩‍🏫 Öğretmen zili</button>
+      <button class="full" data-k="z:cikis">🚪 Çıkış zili</button>
+    </div></div>
+    <div class="card"><h2>Tören</h2><div class="grid">
+      <button data-k="o:marsSozlu">🎵 İstiklal Marşı (sözlü)</button>
+      <button data-k="o:marsSozsuz">🎶 İstiklal Marşı (sözsüz)</button>
+      <button data-k="o:saygi">🕯️ Saygı duruşu</button>
+      <button data-k="o:saygiMars">🕯️ Saygı duruşu + Marş</button>
+      <button class="full" data-k="o:toplanma">📣 Toplanma zili</button>
+    </div></div>
+    <div class="card"><h2>Acil</h2><div class="grid">
+      <button class="dl full" data-k="o:siren" data-onay="Siren çalınsın mı?">🚨 Siren</button>
+      <button class="dl" data-k="a:deprem" data-onay="DEPREM acil anonsu yapılsın mı?">🌍 Deprem</button>
+      <button class="dl" data-k="a:yangin" data-onay="YANGIN acil anonsu yapılsın mı?">🔥 Yangın</button>
+      <button class="dl full" data-k="a:tahliye" data-onay="TAHLİYE acil anonsu yapılsın mı?">🏃 Tahliye</button>
+    </div></div>
+    <div class="card"><div class="grid"><button class="full" data-k="5">🔊 Ders içi sessizliği 5 dk kaldır</button></div></div>
+  </div>
+  <p class="mut" style="text-align:center">Android telefonda Chrome ile çalışır. iPhone desteklemez.<br>Zil Asistanı · okul-asistani.com.tr</p>
+</main>
+<div id="toast"></div>
+<script>
+(function () {
+  var SVC = '7a1c0000-5a1b-4c3e-9f00-2b6d1e5a0c01', KOMUT = '7a1c0001-5a1b-4c3e-9f00-2b6d1e5a0c01', DURUM = '7a1c0002-5a1b-4c3e-9f00-2b6d1e5a0c01';
+  var cihaz = null, chK = null, chD = null, zam = null, mesgul = false;
+  var $ = function (s) { return document.querySelector(s); };
+  function toast(t) { var e = $('#toast'); e.textContent = t; e.className = 'g'; clearTimeout(e._t); e._t = setTimeout(function () { e.className = ''; }, 2500); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bagliCiz(on, ad) {
+    $('#bagKart').className = 'card' + (on ? ' on' : '');
+    $('#bagDurum').innerHTML = '<span class="dot"></span><b>' + (on ? 'Bağlı: ' + esc(ad || 'Zil bilgisayarı') : 'Bağlı değil') + '</b>';
+    $('#bagla').textContent = on ? 'Ayrıl' : 'Bağlan';
+    $('#kom').setAttribute('aria-disabled', on ? 'false' : 'true');
+  }
+  if (!navigator.bluetooth) {
+    var u = $('#uyari'); u.hidden = false;
+    u.innerHTML = 'Bu tarayıcı Bluetooth bağlantısını desteklemiyor. Android telefonda <b>Chrome</b> ile açın. (iPhone ve bazı tarayıcılar desteklemez.)' + (location.protocol !== 'https:' ? '<br>Sayfa https:// ile açılmalıdır.' : '');
+    $('#bagla').disabled = true;
+  }
+  function durumOku() {
+    if (!chD || mesgul) return;
+    chD.readValue().then(function (v) {
+      var d = {}; try { d = JSON.parse(new TextDecoder().decode(v)); } catch (e) { }
+      if (d.e) { $('#durum').innerHTML = '⚠️ ' + esc(d.e); return; }
+      var s = '<b>' + esc(d.o || 'Okul') + '</b>' + (d.t ? ' · 🕒 ' + esc(d.t) : '');
+      if (d.s) s += '<br>Şu an: <b>' + esc(d.s) + '</b>' + (d.k != null ? ' (' + d.k + ' dk kaldı)' : '');
+      if (d.n) s += '<br>Sıradaki: ' + esc(d.n);
+      if (d.c) s += '<br>🔊 Çalıyor: <b>' + esc(d.c) + '</b>';
+      $('#durum').innerHTML = s; $('#durum').className = '';
+    }).catch(function () { });
+  }
+  function ayril() { clearInterval(zam); chK = chD = null; if (cihaz && cihaz.gatt.connected) cihaz.gatt.disconnect(); bagliCiz(false); }
+  function baglan() {
+    var sec;
+    navigator.bluetooth.requestDevice({ filters: [{ services: [SVC] }] }).catch(function (e) {
+      if (e && e.name === 'NotFoundError' && /cancel/i.test(e.message || '')) throw e;
+      if (e && e.name === 'NotFoundError') return navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: [SVC] });
+      throw e;
+    }).then(function (d) {
+      cihaz = sec = d;
+      d.addEventListener('gattserverdisconnected', function () { if (cihaz === sec) { bagliCiz(false); clearInterval(zam); toast('Bağlantı koptu. Yeniden "Bağlan"a basın.'); } });
+      $('#durum').textContent = 'Bağlanılıyor…';
+      return d.gatt.connect();
+    }).then(function (g) { return g.getPrimaryService(SVC); })
+      .then(function (s) { return Promise.all([s.getCharacteristic(KOMUT), s.getCharacteristic(DURUM)]); })
+      .then(function (c) {
+        chK = c[0]; chD = c[1]; bagliCiz(true, sec.name); toast('Bağlandı ✓'); durumOku();
+        clearInterval(zam); zam = setInterval(durumOku, 4000);
+      }).catch(function (e) {
+        if (e && e.name === 'NotFoundError') { $('#durum').textContent = 'Cihaz seçilmedi.'; return; }
+        $('#durum').innerHTML = '❌ Bağlanılamadı: ' + esc(e && e.message || e) + '<br>Bilgisayarda Bluetooth anahtarının açık ve “Bluetooth hazır” yazdığını kontrol edin.';
+        if (sec && sec.gatt.connected) sec.gatt.disconnect();
+      });
+  }
+  $('#bagla').onclick = function () { if (chK) ayril(); else baglan(); };
+  document.querySelectorAll('[data-k]').forEach(function (b) {
+    b.onclick = function () {
+      if (!chK) return toast('Önce bağlanın.');
+      if (b.dataset.onay && !confirm(b.dataset.onay + '\n\nEmin misiniz?')) return;
+      var veri = new TextEncoder().encode(b.dataset.k);
+      mesgul = true;
+      var yaz = chK.writeValueWithResponse ? chK.writeValueWithResponse(veri) : chK.writeValue(veri);
+      yaz.then(function () { toast('✓ Gönderildi: ' + b.textContent.trim()); if (navigator.vibrate) navigator.vibrate(40); })
+        .catch(function (e) { toast('Gönderilemedi: ' + (e && e.message || e)); })
+        .then(function () { mesgul = false; setTimeout(durumOku, 1200); });
+    };
+  });
+})();
+</script>
+</body>
+</html>
