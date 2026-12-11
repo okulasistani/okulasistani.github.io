@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.5.3 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.5.4 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1134,7 +1134,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.5.3</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.5.4</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -3367,7 +3367,7 @@ function portalSayfaKaynaklari(){
   };
   return [
    { icon:'🎭', baslik:'Kulüplerimiz', aciklama: kl.length+' kulüp ve danışman öğretmenleri', adet: kl.length, sayfalar: function(){
-       return yap('Kulüplerimiz','SOSYAL ETKİNLİKLER', kl.map(function(k){ var d=staffAdi(k.danismanId); var t=(k.kulupAdi||'')+(d?' — Danışman: '+d:'');
+       return yap('Kulüplerimiz','SOSYAL ETKİNLİKLER', kl.map(function(k){ var d=[staffAdi(k.danismanId), k.danisman2Id!=null?staffAdi(k.danisman2Id):''].filter(Boolean).join(', '); var t=(k.kulupAdi||'')+(d?' — Danışman: '+d:'');
          return { html:'<p><b>'+dgEsc(k.kulupAdi)+'</b>'+(d?' — Danışman: '+dgEsc(d):'')+'</p>', w:dgAgirlik(t) }; })); } },
    { icon:'📅', baslik:'Yıl Boyu Etkinliklerimiz', aciklama: plan.length+' etkinlik (Okul Temelli Eylem Planı)', adet: plan.length, sayfalar: function(){
        var items=[], son=null;
@@ -9616,7 +9616,7 @@ window.boardSetKademe = function(kademe) {
                            : (Array.isArray(state.ogrenciKulupleri) ? state.ogrenciKulupleri : []);
             kulupler.forEach(k => {
                 const dId = (k.danismanId != null) ? k.danismanId : (k.teacherId != null ? k.teacherId : k.ogretmenId);
-                const esles = (dId != null && dId === sid) || (k.danisman && k.danisman === ad) || (k.ogretmen && k.ogretmen === ad);
+                const esles = (dId != null && dId === sid) || (k.danisman2Id != null && String(k.danisman2Id) === String(sid)) || (k.danisman && k.danisman === ad) || (k.ogretmen && k.ogretmen === ad);
                 if (!esles) return;
                 const kAd = k.ad || k.isim || k.name || k.kulupAdi || 'Öğrenci kulübü';
                 ekle('Öğrenci Kulüpleri', kAd, 'Danışman öğretmen');
@@ -13416,7 +13416,7 @@ window.okUpdateKulupAdi = function(idx, value) {
             updateUI();
         };
         window.okPrintOgrenciListesi = function() {
-            const kulupler = (state.ogrenciKulupleri || []).filter(k => k.danismanId && (state.staff||[]).some(s => s.id === k.danismanId));
+            const kulupler = (state.ogrenciKulupleri || []).filter(k => okDanismanlar(k).length);
             const okul = state.schoolName || '……………… Okulu';
             const sinif = '……… / ………';
             // Tek A4'e sığdırmak için satır yüksekliği kulüp sayısına göre
@@ -13426,7 +13426,7 @@ window.okUpdateKulupAdi = function(idx, value) {
             let rows = '';
             kulupler.forEach((k, i) => {
                 const dan = (state.staff||[]).find(s => s.id === k.danismanId);
-                const danAd = dan ? (dan.name || '') : '………………';
+                const danAd = okDanismanAdlari(k) || '………………';
                 const kulupAd = k.kulupAdi || '';
                 rows += `<tr>
                   <td style="border:0.4mm solid #000;padding:${rowPad};text-align:center">${i+1}</td>
@@ -13455,7 +13455,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                   <thead>
                     <tr>
                       <th style="border:0.4mm solid #000;padding:1.5mm;text-align:center">Sıra</th>
-                      <th style="border:0.4mm solid #000;padding:1.5mm;text-align:left">Kulüp danışman öğretmeni</th>
+                      <th style="border:0.4mm solid #000;padding:1.5mm;text-align:left">Kulüp danışman öğretmen(ler)i</th>
                       <th style="border:0.4mm solid #000;padding:1.5mm;text-align:left">Kulüp ismi</th>
                       <th style="border:0.4mm solid #000;padding:1.5mm;text-align:center">1. Öğrenci</th>
                       <th style="border:0.4mm solid #000;padding:1.5mm;text-align:center">2. Öğrenci<br><span style="font-weight:400;font-size:7.5pt">(gerek duyulursa)</span></th>
@@ -13491,7 +13491,7 @@ window.okUpdateKulupAdi = function(idx, value) {
             const kulupler = state.ogrenciKulupleri;
             const director = state.staff.find(s => s.title.toLowerCase().includes('müdür') && !s.title.toLowerCase().includes('yardımcısı')) || { name: "................", title: "Okul Müdürü" };
             /* Danışmanı silinmiş kulüpler çıktıya girmemeli (geçersiz ID'ye karşı koruma) */
-            const atanmisKulupler = kulupler.filter(k => k.danismanId && state.staff.some(s => s.id === k.danismanId));
+            const atanmisKulupler = kulupler.filter(k => okDanismanlar(k).length);
             const eksikZorunlu = (typeof okEksikZorunluKulupler === 'function') ? okEksikZorunluKulupler() : [];
             const zorunluUyari = eksikZorunlu.length ? (
                 '<div class="no-print mb-4 p-3 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 shadow-sm">' +
@@ -13538,7 +13538,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                             <thead>
                                 <tr class="bg-slate-100">
                                     <th class="border border-slate-300 px-2 py-1.5 w-10">Sıra</th>
-                                    <th class="border border-slate-300 px-2 py-1.5 text-left">Kulüp danışman öğretmeni</th>
+                                    <th class="border border-slate-300 px-2 py-1.5 text-left">Kulüp danışman öğretmen(ler)i</th>
                                     <th class="border border-slate-300 px-2 py-1.5 text-left">Kulüp ismi</th>
                                     <th class="border border-slate-300 px-2 py-1.5">1. Öğrenci</th>
                                     <th class="border border-slate-300 px-2 py-1.5">2. Öğrenci</th>
@@ -13549,7 +13549,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                                     const dan = state.staff.find(s => s.id === k.danismanId);
                                     return `<tr>
                                         <td class="border border-slate-300 px-2 py-1 text-center">${i+1}</td>
-                                        <td class="border border-slate-300 px-2 py-1 font-medium">${escHtml(dan ? dan.name : '')}</td>
+                                        <td class="border border-slate-300 px-2 py-1 font-medium">${escHtml(okDanismanAdlari(k))}</td>
                                         <td class="border border-slate-300 px-2 py-1">${escHtml(k.kulupAdi||'')}</td>
                                         <td class="border border-slate-300 px-2 py-1 h-7"></td>
                                         <td class="border border-slate-300 px-2 py-1 h-7"></td>
@@ -13579,16 +13579,19 @@ window.okUpdateKulupAdi = function(idx, value) {
 
                 <div class="no-print space-y-2 mb-8">
                     ${kulupler.map((k, idx) => {
-                        const danisman = state.staff.find(s => s.id === k.danismanId);
+                        const danisman = okDanismanlar(k)[0];
                         return `
                             <div class="bg-white border ${danisman ? 'border-emerald-200' : 'border-slate-200'} rounded-lg p-3 flex flex-wrap items-center gap-2">
                                 <input value="${k.kulupAdi.replace(/"/g, '&quot;')}" oninput="okUpdateKulupAdi(${idx}, this.value)" class="flex-1 min-w-[180px] border border-slate-200 rounded p-2 text-sm font-semibold">
                                 ${(typeof MEB_OGRENCI_KULUPLERI_LISTESI !== 'undefined' && MEB_OGRENCI_KULUPLERI_LISTESI.indexOf(String(k.kulupAdi || '').trim()) < 0) ? '<span class="no-print shrink-0 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200" title="Bu ad e-Okul Öğrenci Kulübü Ekle listesinde yok">e-Okul listesinde yok</span>' : ''}
                                 ${isZorunluOgrenciKulubu(k.kulupAdi) ? '<span class="no-print shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-300" title="MEB Okul Temelli Sosyal Etkinlikler Eylem Planı Kılavuzu">Zorunlu kulüp</span>' : ''}
-                                <select onchange="okSetDanisman(${idx}, this.value)" class="flex-1 min-w-[220px] border border-slate-200 rounded p-2 text-sm">
-                                    <option value="">-- Danışman Öğretmen Seç (Havuzdan) --</option>
-                                    ${state.staff.map(s => `<option value="${s.id}" ${k.danismanId === s.id ? 'selected' : ''}>${s.name} — ${s.title}</option>`).join('')}
+                                <select onchange="okSetDanisman(${idx}, this.value)" class="flex-1 min-w-[200px] border border-slate-200 rounded p-2 text-sm">
+                                    ${okDanismanSecenek(idx, 1)}
                                 </select>
+                                <select onchange="okSetDanisman2(${idx}, this.value)" class="flex-1 min-w-[200px] border border-slate-200 rounded p-2 text-sm ${k.danisman2Id ? '' : 'text-slate-400'}">
+                                    ${okDanismanSecenek(idx, 2)}
+                                </select>
+                                ${okCiftAtama(idx) ? '<span class="no-print shrink-0 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200">Danışman başka kulüpte de görevli</span>' : ''}
                                 <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${danisman ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-400'}">${danisman ? '✓ Yazdırılacak' : 'Danışman yok — yazdırılmayacak'}</span>
                                 <button onclick="okDeleteKulup(${idx})" class="p-2 text-rose-600 hover:bg-rose-50 rounded"><i class="fa-solid fa-trash-can"></i></button>
                             </div>
@@ -13608,13 +13611,13 @@ window.okUpdateKulupAdi = function(idx, value) {
                             <tr class="bg-gray-100">
                                 <th class="border border-black p-2 w-10">No</th>
                                 <th class="border border-black p-2">Kulüp Adı</th>
-                                <th class="border border-black p-2">Danışman Öğretmen</th>
+                                <th class="border border-black p-2">Danışman Öğretmen(ler)</th>
                             </tr>
                         </thead>
                         <tbody>
                             ${atanmisKulupler.map((k, i) => {
                                 const danisman = state.staff.find(s => s.id === k.danismanId) || { name: '—', title: '' };
-                                return `<tr><td class="border border-black p-2 text-center">${i + 1}</td><td class="border border-black p-2 font-semibold">${k.kulupAdi}</td><td class="border border-black p-2">${danisman.name} <span class="text-slate-500">(${danisman.title})</span></td></tr>`;
+                                return `<tr><td class="border border-black p-2 text-center">${i + 1}</td><td class="border border-black p-2 font-semibold">${k.kulupAdi}</td><td class="border border-black p-2">${okDanismanlar(k).map(d => escHtml(d.name) + ' <span class="text-slate-500">(' + escHtml(d.title || '') + ')</span>').join('<br>') || '—'}</td></tr>`;
                             }).join('') || `<tr><td colspan="3" class="border border-black p-3 text-center text-slate-400">Henüz danışman ataması yapılmış kulüp yok.</td></tr>`}
                         </tbody>
                     </table>
@@ -39770,7 +39773,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.5.3';
+        window.PORTAL_SURUM = '7.5.4';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -40050,6 +40053,7 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Öğrenci kulüpleri: danışman listesinde artık yalnız idareci ve öğretmenler görünür; bir kulübe atanan kişi diğer kulüplerin listesinden düşer, yalnız kulübü olmayanlar seçilebilir (danışmanı değiştirirseniz önceki kişi listelere geri döner). Her kulübe isteğe bağlı 2. danışman seçilebilir; iki danışmanın adı kulüp öğrenci listesi, danışman öğretmen çizelgesi, görev dağılımı ve tanıtım/rapor sayfalarında birlikte yazılır. Eskiden aynı kişi iki kulübe atandıysa satırda “Danışman başka kulüpte de görevli” uyarısı çıkar.',
             'Öğrenci kulüpleri kütüphanesi e-Okul “Öğrenci Kulübü Ekle” listesiyle birebir eşitlendi (48 kulüp, 8’i zorunlu): “Spor Kulübü (Bireysel Sporlar - Takım Sporları)” ve “Dijital Vatandaşlık Güvenli İnternet ve Sosyal Medya Kulübü” adları e-Okul yazımına çevrildi; kayıtlı kulüplerinizdeki eski adlar da kendiliğinden düzeltildi. Listede olmayan bir ad yazılırsa satırda “e-Okul listesinde yok” uyarısı çıkar; SE planı örneklerindeki listede olmayan kulüpler (Enerji Verimliliği, eTwinning) listedeki karşılıklarıyla değiştirildi.',
             'Yeni: Öğretmenler Kurulu → 🏫 Şube Öğretmenler Kurulu: her şube için ayrı toplantı ve tutanak (1. dönem, 2. dönem, ders yılı sonu). Şubeler öğrenci listesinden ve şube eşleşmesinden gelir; üyeler (şubede ders okutan öğretmenler, şube rehber öğretmeni ve okul rehberlik öğretmeni) personel havuzundan seçilir, katılmayanlar işaretlenir, “diğer şubelere de ekle” ile hızlı doldurulur. Döneme göre hazır gündem (başarı, davranış, özel eğitim/BEP, sağlık-beslenme, devamsızlık, veli iş birliği, ödev-sınav koordinasyonu, DYK, rehberlik; yıl sonunda sınıf geçme ve 20 gün devamsızlık-belge kuralı), şubeye özel notlar, düzenlenebilir uzun tutanak ve tüm şubeleri tek belgede toplu yazdırma. Dayanak OÖKY md. 36 (28.07.2026 değişikliği: kararlar tutanak altına alınır ve dosyalanır) ve OKY md. 110; ilkokullarda bu kurul oluşturulmaz, uyarı gösterilir. Hatırlatmalar kademeye göre düzeltildi; Kurullar’daki Şube Öğretmenler Kurulu bu bölüme bağlandı.',
             'Kütüphane güncellemesi — 2026-2027 Açıklamalı İYEP Uygulama Takvimi (2. ve 3. sınıf): İYEP Planlama → İYEP Dosyası takvimi Bakanlık tarihleriyle kendiliğinden doluyor (3. sınıf ÖBA 07-11 Aralık 2026, cevaplar en geç 14 Aralık, katılım/görevlendirme/gruplar/çizelge 14-18 Aralık, program 21 Aralık 2026; 2. sınıf ÖBA 04-08 Ocak 2027, cevaplar en geç 11 Ocak, 11-15 Ocak, program 08 Şubat 2027); komisyon tutanaklarındaki tarihler de buna göre. Elle girdiğiniz tarih varsa o geçerli kalır.',
@@ -40371,7 +40375,7 @@ function isgPrint(kind){
             ogr.forEach(function(o) { var k = String(o.sinif || '').trim() || 'Belirtilmemiş'; siniflar[k] = (siniflar[k] || 0) + 1; });
             var sinifSirali = Object.keys(siniflar).sort(function(a, b) { return a.localeCompare(b, 'tr', { numeric: true }); });
             var kulupler = (Array.isArray(state.ogrenciKulupleri) ? state.ogrenciKulupleri : ((state.ogrenciKulupleri && Array.isArray(state.ogrenciKulupleri.kulupler)) ? state.ogrenciKulupleri.kulupler : [])).map(function(k) {
-                return { ad: k.kulupAdi, danisman: staffAdi(k.danismanId), zorunlu: (typeof isZorunluOgrenciKulubu === 'function') && isZorunluOgrenciKulubu(k.kulupAdi) };
+                return { ad: k.kulupAdi, danisman: [staffAdi(k.danismanId), k.danisman2Id != null ? staffAdi(k.danisman2Id) : ''].filter(Boolean).join(', '), zorunlu: (typeof isZorunluOgrenciKulubu === 'function') && isZorunluOgrenciKulubu(k.kulupAdi) };
             });
             var komisyonlar = (state.commissions || []).filter(function(c) { return !c.hidden && (c.assigned || []).some(Boolean); }).map(function(c) {
                 var bas = (c.assigned || [])[0];
@@ -49792,6 +49796,56 @@ window.bilsemGoster = function () {
     if (typeof window.updateUI === 'function') { var eski = window.updateUI; window.updateUI = function () { calis(); return eski.apply(this, arguments); }; }
     calis();
 })();
+</script>
+<script>
+/* ==================== v7.5.4: ÖĞRENCİ KULÜBÜ DANIŞMANLARI ====================
+   Yalnız idareci ve öğretmenler; atanmış kişi diğer seçimlerde görünmez; kulüp başına en fazla iki danışman. */
+(function () {
+    var E = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var kisi = function (id) { if (id == null || id === '') return null; return (state.staff || []).find(function (s) { return String(s.id) === String(id); }) || null; };
+    window.okDanismanAday = function (s) {
+        var t = String(s && s.title || '').toLocaleLowerCase('tr-TR');
+        if (!s || !s.name) return false;
+        if (/memur|hizmetli|işçi|isci|temizlik|güvenlik|aşçı|şoför|bekçi|teknisyen|kaloriferci|sekreter|veri hazırlama/.test(t)) return false;
+        return /müdür|öğretmen|ogretmen|psikolojik danışman|rehber|uzman öğretici|usta öğretici/.test(t) || (s.pool || '') === 'ogretmen';
+    };
+    window.okDanismanlar = function (k) { return [k && k.danismanId, k && k.danisman2Id].map(kisi).filter(Boolean).filter(function (s, i, L) { return L.findIndex(function (x) { return String(x.id) === String(s.id); }) === i; }); };
+    window.okDanismanAdlari = function (k) { return okDanismanlar(k).map(function (s) { return s.name; }).join(', '); };
+    var kullanilan = function (haricIdx) {
+        var u = {};
+        (state.ogrenciKulupleri || []).forEach(function (k, i) { if (i === haricIdx) return; [k.danismanId, k.danisman2Id].forEach(function (id) { if (id != null && id !== '') u[String(id)] = 1; }); });
+        return u;
+    };
+    window.okDanismanSecenek = function (idx, slot) {
+        var k = (state.ogrenciKulupleri || [])[idx] || {}, secili = slot === 2 ? k.danisman2Id : k.danismanId, diger = slot === 2 ? k.danismanId : k.danisman2Id;
+        var u = kullanilan(idx);
+        var aday = (state.staff || []).filter(function (s) {
+            if (String(s.id) === String(secili)) return true;
+            if (!okDanismanAday(s)) return false;
+            if (u[String(s.id)]) return false;
+            if (diger != null && String(s.id) === String(diger)) return false;
+            return true;
+        });
+        var bos = '<option value="">' + (slot === 2 ? '-- 2. Danışman (isteğe bağlı) --' : '-- Danışman Öğretmen Seç --') + '</option>';
+        if (!aday.length) return bos + '<option value="" disabled>Kulübü olmayan idareci/öğretmen kalmadı</option>';
+        return bos + aday.map(function (s) { return '<option value="' + E(s.id) + '"' + (String(s.id) === String(secili) ? ' selected' : '') + '>' + E(s.name) + ' — ' + E(s.title || '') + '</option>'; }).join('');
+    };
+    window.okCiftAtama = function (idx) {
+        var k = (state.ogrenciKulupleri || [])[idx] || {}, u = kullanilan(idx);
+        return [k.danismanId, k.danisman2Id].some(function (id) { return id != null && id !== '' && u[String(id)]; });
+    };
+    var set = function (idx, alan, v) {
+        var k = (state.ogrenciKulupleri || [])[idx]; if (!k) return;
+        var s = kisi(v); k[alan] = s ? s.id : null;
+        if (alan === 'danismanId' && !k.danismanId && k.danisman2Id) { k.danismanId = k.danisman2Id; k.danisman2Id = null; }
+        if (k.danisman2Id != null && String(k.danisman2Id) === String(k.danismanId)) k.danisman2Id = null;
+        try { saveAllData(); } catch (e) {} updateUI();
+    };
+    window.okSetDanisman = function (idx, v) { set(idx, 'danismanId', v); };
+    window.okSetDanisman2 = function (idx, v) { set(idx, 'danisman2Id', v); };
+})();
+/* ==================== /v7.5.4 ==================== */
+
 </script>
 </body>
 </html>
