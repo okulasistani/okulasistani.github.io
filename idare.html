@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.5.2 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.5.3 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1134,7 +1134,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.5.2</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.5.3</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -5663,8 +5663,8 @@ window.DERGI = {
                 { id: 1006, kulupAdi: "Sağlıklı Yaşam ve Fiziksel Aktivite Kulübü", danismanId: null },
                 { id: 1007, kulupAdi: "Yaşam Becerileri Kulübü", danismanId: 5 },
                 { id: 1008, kulupAdi: "Yeşilay Kulübü", danismanId: null },
-                { id: 1009, kulupAdi: "Tiyatro Kulübü", danismanId: null },
-                { id: 1010, kulupAdi: "Kütüphane ve Okuma Kulübü", danismanId: null },
+                { id: 1009, kulupAdi: "Sahne Sanatları Kulübü", danismanId: null },
+                { id: 1010, kulupAdi: "Kültür ve Yayıncılık Kulübü", danismanId: null },
                 { id: 1011, kulupAdi: "Bilim ve Teknoloji Kulübü", danismanId: null },
                 { id: 1012, kulupAdi: "Görsel Sanatlar Kulübü", danismanId: null }
             ],
@@ -13293,7 +13293,8 @@ window.staffTcTemizle = function(v) { return String(v == null ? '' : v).replace(
            Yönetmeliğin 8. maddesi bu çizelge dışında da kulüp kurulabileceğini
            belirtir; bu yüzden "Kulüp Ekle" ile serbest metin girişi de korunur. */
         /* TYMM Sosyal Etkinlikler Politika Belgesi (Ekim 2026) — 48 öğrenci kulübü
-           8 zorunlu (tüm okullarda) + 40 seçmeli; seçmeliler 5 temaya göre gruplanmıştır. */
+           8 zorunlu (tüm okullarda) + 40 seçmeli; seçmeliler 5 temaya göre gruplanmıştır.
+           v7.5.3: adlar e-Okul "Öğrenci Kulübü Ekle" listesiyle birebir aynıdır (yazımlar dahil); kütüphanede yalnız bu 48 ad bulunur. */
         const MEB_OGRENCI_KULUPLERI_LISTESI = [
             /* ZORUNLU (8) */
             "Kızılay Kulübü", "Yeşilay Kulübü", "Beyazay Kulübü", "Siberay Kulübü",
@@ -13308,10 +13309,10 @@ window.staffTcTemizle = function(v) { return String(v == null ? '' : v).replace(
             "Müzik Kulübü", "Sahne Sanatları Kulübü", "Gelenekli Sanatlar Kulübü",
             "Edebiyat ve Yazarlık Kulübü",
             /* SPOR */
-            "Spor Kulübü", "Ata Sporları Kulübü", "Halk Oyunları Kulübü",
+            "Spor Kulübü (Bireysel Sporlar - Takım Sporları)", "Ata Sporları Kulübü", "Halk Oyunları Kulübü",
             "İzcilik ve Doğa Sporları Kulübü", "Akıl ve Zekâ Oyunları Kulübü", "Çocuk Oyunları Kulübü",
             /* BİLİM */
-            "Medya ve Bilgi Okuryazarlığı Kulübü", "Dijital Vatandaşlık, Güvenli İnternet ve Sosyal Medya Kulübü",
+            "Medya ve Bilgi Okuryazarlığı Kulübü", "Dijital Vatandaşlık Güvenli İnternet ve Sosyal Medya Kulübü",
             "Bilim ve Teknoloji Kulübü", "Analoji ve Tasarım Kulübü", "Sosyal Bilimler Kulübü",
             "Matematik Kulübü", "Proje ve Araştırma Kulübü", "Yapay Zekâ Kulübü", "Dijital Beceriler Kulübü",
             "Girişimcilik ve Üretkenlik Kulübü", "Havacılık ve Uzay Kulübü", "Tasarım ve Mühendislik Kulübü",
@@ -13582,6 +13583,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                         return `
                             <div class="bg-white border ${danisman ? 'border-emerald-200' : 'border-slate-200'} rounded-lg p-3 flex flex-wrap items-center gap-2">
                                 <input value="${k.kulupAdi.replace(/"/g, '&quot;')}" oninput="okUpdateKulupAdi(${idx}, this.value)" class="flex-1 min-w-[180px] border border-slate-200 rounded p-2 text-sm font-semibold">
+                                ${(typeof MEB_OGRENCI_KULUPLERI_LISTESI !== 'undefined' && MEB_OGRENCI_KULUPLERI_LISTESI.indexOf(String(k.kulupAdi || '').trim()) < 0) ? '<span class="no-print shrink-0 px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200" title="Bu ad e-Okul Öğrenci Kulübü Ekle listesinde yok">e-Okul listesinde yok</span>' : ''}
                                 ${isZorunluOgrenciKulubu(k.kulupAdi) ? '<span class="no-print shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold border border-amber-300" title="MEB Okul Temelli Sosyal Etkinlikler Eylem Planı Kılavuzu">Zorunlu kulüp</span>' : ''}
                                 <select onchange="okSetDanisman(${idx}, this.value)" class="flex-1 min-w-[220px] border border-slate-200 rounded p-2 text-sm">
                                     <option value="">-- Danışman Öğretmen Seç (Havuzdan) --</option>
@@ -21177,18 +21179,18 @@ window.okUpdateKulupAdi = function(idx, value) {
                     { ay: 'Eylül', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: '1. sınıf uyum haftası: okulu, sınıfı ve arkadaşlarını tanıma; aile katılımı; güvenli okul kuralları; oyun temelli tanışma etkinlikleri.', planlayici: 'SE Kurulu / Sınıf öğretmenleri (1. sınıflar) / Rehberlik', izleme: 'Katılım' },
                     { ay: 'Eylül', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'İlköğretim Haftası: resim, şiir ve okul içi sunumlar.', planlayici: 'SE Kurulu / Tarih ve Kültürel Miras Kulübü, Yaşam Becerileri Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Eylül', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: '15 Temmuz Demokrasi ve Millî Birlik Günü temalı öğrenci resimleri, şiirleri ve okul içi sunumlar.', planlayici: 'SE Kurulu / Afet Farkındalığı Kulübü', izleme: 'Katılım / ürün' },
-                    { ay: 'Ekim', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.1', etkinlik: 'Hayvanları Koruma Günü etkinlikleri.', planlayici: 'SE Kurulu / Enerji Verimliliği Kulübü, Akıl ve Zekâ Oyunları Kulübü', izleme: 'Katılım' },
+                    { ay: 'Ekim', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.1', etkinlik: 'Hayvanları Koruma Günü etkinlikleri.', planlayici: 'SE Kurulu / Sıfır Atık Kulübü, Akıl ve Zekâ Oyunları Kulübü', izleme: 'Katılım' },
                     { ay: 'Ekim', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.5', etkinlik: 'Risk azaltma çalışmaları; afet anında bilgi ve habere erişim imkânlarının artırılması.', planlayici: 'SE Kurulu / Gezi ve Turizm Kulübü', izleme: 'Katılım / ürün' },
-                    { ay: 'Ekim', tema: 'Kültür Dünyamız', kod: 'KD.5', etkinlik: '29 Ekim Cumhuriyet Bayramı temalı öğrenci resimleri, şiirleri ve okul içi sunumlar.', planlayici: 'SE Kurulu / Gezi ve Turizm Kulübü, Enerji Verimliliği Kulübü, Tabiat ve Yaşanabilir Çevre Kulübü, Siberay Kulübü', izleme: 'Katılım / ürün' },
+                    { ay: 'Ekim', tema: 'Kültür Dünyamız', kod: 'KD.5', etkinlik: '29 Ekim Cumhuriyet Bayramı temalı öğrenci resimleri, şiirleri ve okul içi sunumlar.', planlayici: 'SE Kurulu / Gezi ve Turizm Kulübü, Sıfır Atık Kulübü, Tabiat ve Yaşanabilir Çevre Kulübü, Siberay Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Ekim', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.4', etkinlik: 'Kızılay Haftası temalı öğrenci resimleri, şiirleri ve okul içi sunumlar.', planlayici: 'SE Kurulu / Afet Farkındalığı Kulübü, Siberay Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Kasım', tema: 'Kültür Dünyamız', kod: 'KD.3', etkinlik: '10 Kasım Atatürk\’ü Anma ve tarihî miras farkındalık etkinliği: şiir, resim, kısa sunum ve sınıf çalışmaları.', planlayici: 'SE Kurulu / Tarih ve Kültürel Miras Kulübü, Müzik Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Kasım', tema: 'Spor', kod: 'SP.1', etkinlik: 'Dünya Diyabet Günü farkındalık etkinliği.', planlayici: 'SE Kurulu / Kızılay Kulübü, Yaşam Becerileri Kulübü', izleme: 'Katılım / gözlem' },
                     { ay: 'Kasım', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'Dünya Çocuk Hakları Günü etkinlikleri.', planlayici: 'SE Kurulu / Tarih ve Kültürel Miras Kulübü, Yaşam Becerileri Kulübü', izleme: 'Katılım / ürün' },
-                    { ay: 'Kasım', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'Öğretmenler Günü etkinlikleri.', planlayici: 'SE Kurulu / eTwinning Kulübü', izleme: 'Katılım' },
+                    { ay: 'Kasım', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'Öğretmenler Günü etkinlikleri.', planlayici: 'SE Kurulu / Proje ve Araştırma Kulübü', izleme: 'Katılım' },
                     { ay: 'Aralık', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.6', etkinlik: 'Dünya Engelliler Günü etkinlikleri.', planlayici: 'SE Kurulu / Beyazay Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Aralık', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'İnsan Hakları ve Demokrasi Haftası etkinlikleri.', planlayici: 'SE Kurulu / Yaşam Becerileri Kulübü, Tarih ve Kültürel Miras Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Aralık', tema: 'Kültür Dünyamız', kod: 'KD.2', etkinlik: 'Tutum, Yatırım ve Türk Malları Haftası etkinlikleri.', planlayici: 'SE Kurulu / Yaşam Becerileri Kulübü, Tabiat ve Yaşanabilir Çevre Kulübü', izleme: 'Katılım / sunum' },
-                    { ay: 'Ocak', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.3', etkinlik: 'Enerji Tasarrufu Haftası etkinlikleri.', planlayici: 'SE Kurulu / Enerji Verimliliği Kulübü, eTwinning Kulübü', izleme: 'Katılım' },
+                    { ay: 'Ocak', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.3', etkinlik: 'Enerji Tasarrufu Haftası etkinlikleri.', planlayici: 'SE Kurulu / Sıfır Atık Kulübü, Proje ve Araştırma Kulübü', izleme: 'Katılım' },
                     { ay: 'Mart', tema: 'Doğa-Çevre-Toplum', kod: 'DÇT.6', etkinlik: 'Yeşilay Haftası etkinlikleri.', planlayici: 'SE Kurulu / Yeşilay Kulübü, Sağlıklı Yaşam ve Fiziksel Aktivite Kulübü', izleme: 'Katılım / ürün' },
                     { ay: 'Mart', tema: 'Bilim', kod: 'B.2', etkinlik: 'Bilim ve Teknoloji Haftası etkinlikleri.', planlayici: 'SE Kurulu / Yapay Zekâ Kulübü, Akıl ve Zekâ Oyunları Kulübü', izleme: 'Katılım / gözlem' },
                     { ay: 'Mart', tema: 'Kültür Dünyamız', kod: 'KD.1', etkinlik: 'İstiklal Marşı\’nın Kabulü ve Mehmet Âkif Ersoy\’u Anma Günü etkinlikleri.', planlayici: 'SE Kurulu / Yapay Zekâ Kulübü, Tarih ve Kültürel Miras Kulübü', izleme: 'Katılım / gözlem' },
@@ -39768,7 +39770,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.5.2';
+        window.PORTAL_SURUM = '7.5.3';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -40048,6 +40050,7 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Öğrenci kulüpleri kütüphanesi e-Okul “Öğrenci Kulübü Ekle” listesiyle birebir eşitlendi (48 kulüp, 8’i zorunlu): “Spor Kulübü (Bireysel Sporlar - Takım Sporları)” ve “Dijital Vatandaşlık Güvenli İnternet ve Sosyal Medya Kulübü” adları e-Okul yazımına çevrildi; kayıtlı kulüplerinizdeki eski adlar da kendiliğinden düzeltildi. Listede olmayan bir ad yazılırsa satırda “e-Okul listesinde yok” uyarısı çıkar; SE planı örneklerindeki listede olmayan kulüpler (Enerji Verimliliği, eTwinning) listedeki karşılıklarıyla değiştirildi.',
             'Yeni: Öğretmenler Kurulu → 🏫 Şube Öğretmenler Kurulu: her şube için ayrı toplantı ve tutanak (1. dönem, 2. dönem, ders yılı sonu). Şubeler öğrenci listesinden ve şube eşleşmesinden gelir; üyeler (şubede ders okutan öğretmenler, şube rehber öğretmeni ve okul rehberlik öğretmeni) personel havuzundan seçilir, katılmayanlar işaretlenir, “diğer şubelere de ekle” ile hızlı doldurulur. Döneme göre hazır gündem (başarı, davranış, özel eğitim/BEP, sağlık-beslenme, devamsızlık, veli iş birliği, ödev-sınav koordinasyonu, DYK, rehberlik; yıl sonunda sınıf geçme ve 20 gün devamsızlık-belge kuralı), şubeye özel notlar, düzenlenebilir uzun tutanak ve tüm şubeleri tek belgede toplu yazdırma. Dayanak OÖKY md. 36 (28.07.2026 değişikliği: kararlar tutanak altına alınır ve dosyalanır) ve OKY md. 110; ilkokullarda bu kurul oluşturulmaz, uyarı gösterilir. Hatırlatmalar kademeye göre düzeltildi; Kurullar’daki Şube Öğretmenler Kurulu bu bölüme bağlandı.',
             'Kütüphane güncellemesi — 2026-2027 Açıklamalı İYEP Uygulama Takvimi (2. ve 3. sınıf): İYEP Planlama → İYEP Dosyası takvimi Bakanlık tarihleriyle kendiliğinden doluyor (3. sınıf ÖBA 07-11 Aralık 2026, cevaplar en geç 14 Aralık, katılım/görevlendirme/gruplar/çizelge 14-18 Aralık, program 21 Aralık 2026; 2. sınıf ÖBA 04-08 Ocak 2027, cevaplar en geç 11 Ocak, 11-15 Ocak, program 08 Şubat 2027); komisyon tutanaklarındaki tarihler de buna göre. Elle girdiğiniz tarih varsa o geçerli kalır.',
             'Öğretmenler Kurulu “📝 Tam Tutanak” İYEP gündem maddesini artık ayrı tanıyor (önceden DYK metni çıkıyordu): ÖBA/ÖDA süreleri, 3. sınıfa iki ÖBA’nın birlikte uygulanması, form gizliliği ve bir yıl saklama, özel eğitim tanılı öğrenciler, T.C. kimlik no kısıtlaması kontrolü ve veli izin belgesi. Tutanak kütüphanesi sürümü 2026.12.2.',
@@ -49773,6 +49776,22 @@ window.bilsemGoster = function () {
 })();
 /* ==================== /v7.5.2 ŞÖK ==================== */
 
+</script>
+<script>
+/* v7.5.3: kayıtlı kulüplerde eski adları e-Okul yazımına çevir (bir kez) */
+(function () {
+    var MAP = { 'Spor Kulübü': 'Spor Kulübü (Bireysel Sporlar - Takım Sporları)', 'Dijital Vatandaşlık, Güvenli İnternet ve Sosyal Medya Kulübü': 'Dijital Vatandaşlık Güvenli İnternet ve Sosyal Medya Kulübü' };
+    var calis = function () {
+        try {
+            if (typeof state === 'undefined' || !state || state._kulup753) return;
+            state._kulup753 = true; var d = false;
+            (state.ogrenciKulupleri || []).forEach(function (k) { var a = String(k.kulupAdi || '').trim(); if (MAP[a]) { k.kulupAdi = MAP[a]; d = true; } });
+            if (d) { try { saveAllData(); } catch (e) {} }
+        } catch (e) {}
+    };
+    if (typeof window.updateUI === 'function') { var eski = window.updateUI; window.updateUI = function () { calis(); return eski.apply(this, arguments); }; }
+    calis();
+})();
 </script>
 </body>
 </html>
