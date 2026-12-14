@@ -1,14 +1,20 @@
 {
-  "surum": "4.9.3",
-  "tarih": "2026-12-09",
+  "surum": "4.11",
+  "tarih": "2026-12-14",
   "yenilikler": [
-    "Sınıf listeleri e-Okul'dan: sınıf listesi PDF'ini ya da Excel'ini (tek şube ya da bütün okul, her sayfada bir şube) yükleyin; Adı ve Soyadı birleştirilir, her şube adında aynı şube geçen tahtaya kendiliğinden verilir",
-    "Önizlemede öğrenci sayısı denetimi (listedeki toplamla karşılaştırma), eklenecek/çıkacak öğrenciler ve tahta seçimi; cinsiyet ve T.C. kimlik numarası okunmaz",
-    "Tahtada öğrenci adı gösterimi: ad soyad, ad ve soyadın baş harfi ya da yalnız ad"
+    "Yıldız tablosu yenilendi: Ödev, Okuma, Davranış gibi kategoriler (öğretmen belirler), toplam yıldız, hedef ve hedefe ulaşan öğrenci için kısa kutlama; kart rengi, sade ya da ayrıntılı görünüm; bütün öğrenciler tam ekrana kaydırmadan sığar",
+    "Yıldız tablosunda isteğe bağlı öğretmen pini: öğretmen bir kez adını ve pinini belirler, sonra hangi tahtada pinini girerse o tahtadaki sınıfın listesi kendi tablosuyla açılır. Yıldız vermek, ayarlar ve sıfırlama pinle; bakmak serbest. Pinler yönetim bilgisayarında saklanır, unutan öğretmen idareden öğrenir. Panelden pin zorunlu yapılabilir",
+    "Yıldız tabloları yönetim bilgisayarında yedeklenir; tahta çevrimdışıyken de çalışır, bağlantı gelince gönderir. Hafta ya da ay kapatılınca arşive alınır, arşivden geri yüklenebilir. İsteğe bağlı öğrenci fotoğrafı yalnızca tahtada saklanır",
+    "Panelde Yıldız tablosu değerlendirme: okul özeti, sınıf ve öğrenci görünümü (öğretmenlere göre, haftalık gidiş), tarih / kategori / öğretmen / kademe süzgeçleri, dikkat listesi, Excel ve yazdırma",
+    "Bağlantı Sihirbazı (Ayarlar): tahtaların yönetim bilgisayarına neden bağlanamadığını adım adım denetler (adres değişikliği, güvenlik duvarı, ağ türü, sabit adres, diğer yönetim bilgisayarları, tek tek tahtalar) ve düzeltilebilenleri tek dokunuşla düzeltir",
+    "Okul saatinde hiçbir tahta bağlanmadıysa Tahtalar sayfasında uyarı ve olası nedenler",
+    "Tanı raporunda bu bilgisayarın adres geçmişi, bugün bağlanan tahta sayısı ve her tahtanın son bağlandığı adres",
+    "Tahtalar yönetim bilgisayarının adresi değişince onu adıyla ve kendi ağlarında tarayarak kendiliğinden bulur; tanı komutu da kayıtlı adresi düzeltir",
+    "Tahtayı Kapat düğmesi taşınabilir: öğretmen düğmeye bir saniye basılı tutup istediği yere bırakır, yer o tahtada kalır. İlk yeri Sınıf araçları tutamağının hemen altıdır. Panelden taşıma kapatılabilir, konum bütün tahtalarda sıfırlanabilir"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.9.3/TahtaYonetimAsistani-4.9.3.zip",
-  "sha256": "7cbbf64125bb8e3e41566f6f0785899a93a635fb918331bdfdc4aa1f9696fd14",
-  "boyut": 16635092,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11/TahtaYonetimAsistani-4.11.zip",
+  "sha256": "258c1f004dab04f4e76d598fc878e09410413bba050adc1be3d2c5fba7faff40",
+  "boyut": 17608476,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
