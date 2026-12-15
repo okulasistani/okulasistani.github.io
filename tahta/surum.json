@@ -1,16 +1,16 @@
 {
-  "surum": "4.11.1",
+  "surum": "4.11.2",
   "tarih": "2026-12-15",
   "yenilikler": [
-    "Sınıf araçları yan paneli taşınabilir: üstteki şeride bir saniye basılı tutup sürükleyin; kenara bırakınca yapışır, ortada bırakınca yüzen pencere olur ve köşesinden büyütülüp küçültülür. Yer her tahtada saklanır",
-    "Yan panel saydam yapılabilir (Saydam düğmesi, görünürlük %40–100): panele dokunulmadığında arkadaki ders içeriği görünür, dokununca netleşir. Panelden varsayılan saydamlık, taşımayı kapatma ve bütün tahtalarda panelin yerini sıfırlama",
-    "Tahtada araçların üstünde çıkan 'Desteklenmeyen bir komut satırı işareti' uyarı şeridi kaldırıldı; kamera ve mikrofon izni yalnızca araç sayfalarına tarayıcı politikasıyla verilir",
-    "Harita yeni Sosyal sekmesinde; dar yan panelde düğmelerin ve kalem çubuğunun altında kalmadan ekrana sığar",
-    "Bağlantı Sihirbazı program yeni açıldıysa tahta sonuçlarının henüz kesin olmadığını söyler; tahtalar diğer yönetim bilgisayarına bağlı olabilirse bunu da belirtir"
+    "Kurulum ve Onarım Belleği (eski adı Tahta Onarım Belleği): SSH'si kapalı tahtalara tek dokunuşla kurulum. Bellek takılınca Pardus 'çalıştırılsın mı?' diye sorar (ya da TahtaKur simgesi); etapadmin şifresi girilince program kurulur, bilinen sorunlar sormadan onarılır, sonunda 'KURULDU ✓ ad · adres' yazar. Windows'ta TahtaKur.bat",
+    "Program kurulu bir tahtaya bellek takılınca soru ve şifre olmadan: tahta tanılanır, rapor belleğe yazılır, tahtada kısa bildirim çıkar; yönetim bilgisayarına ulaşılamıyorsa bellekteki adres denenir (yalnızca aynı okulun yönetim bilgisayarına geçilir)",
+    "Ağdan toplu kurulum taraması SSH'si kapalı ama ağda açık cihazları da sayar ve Kurulum ve Onarım Belleği'ne yönlendirir; hiç cihaz bulunamazsa tahtaların başka bir ağda olabileceğini söyler",
+    "Bellek hazırlanınca 'şimdi ne yapacaksınız' adımları gösterilir; belleğe NASIL-KULLANILIR.html rehberi yazılır, rehber panelden yazdırılabilir",
+    "Bağlantı Sihirbazı ve tanı raporu Ayarlar'dan Tahta Ekle sayfasına, kurulumun altına taşındı; Tahta Ekle sayfasındaki bölümler renklendirildi"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.1/TahtaYonetimAsistani-4.11.1.zip",
-  "sha256": "4f6652331796ddb44e6abe6adab7ff5e58a620cce7de4641597db50391bba890",
-  "boyut": 17613001,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.2/TahtaYonetimAsistani-4.11.2.zip",
+  "sha256": "56e09962642e00f2a14c7b8b56a533e2358657a5058cbc2af77b51deb29ef4fa",
+  "boyut": 17631812,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
