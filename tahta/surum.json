@@ -1,20 +1,16 @@
 {
-  "surum": "4.11",
-  "tarih": "2026-12-14",
+  "surum": "4.11.1",
+  "tarih": "2026-12-15",
   "yenilikler": [
-    "Yıldız tablosu yenilendi: Ödev, Okuma, Davranış gibi kategoriler (öğretmen belirler), toplam yıldız, hedef ve hedefe ulaşan öğrenci için kısa kutlama; kart rengi, sade ya da ayrıntılı görünüm; bütün öğrenciler tam ekrana kaydırmadan sığar",
-    "Yıldız tablosunda isteğe bağlı öğretmen pini: öğretmen bir kez adını ve pinini belirler, sonra hangi tahtada pinini girerse o tahtadaki sınıfın listesi kendi tablosuyla açılır. Yıldız vermek, ayarlar ve sıfırlama pinle; bakmak serbest. Pinler yönetim bilgisayarında saklanır, unutan öğretmen idareden öğrenir. Panelden pin zorunlu yapılabilir",
-    "Yıldız tabloları yönetim bilgisayarında yedeklenir; tahta çevrimdışıyken de çalışır, bağlantı gelince gönderir. Hafta ya da ay kapatılınca arşive alınır, arşivden geri yüklenebilir. İsteğe bağlı öğrenci fotoğrafı yalnızca tahtada saklanır",
-    "Panelde Yıldız tablosu değerlendirme: okul özeti, sınıf ve öğrenci görünümü (öğretmenlere göre, haftalık gidiş), tarih / kategori / öğretmen / kademe süzgeçleri, dikkat listesi, Excel ve yazdırma",
-    "Bağlantı Sihirbazı (Ayarlar): tahtaların yönetim bilgisayarına neden bağlanamadığını adım adım denetler (adres değişikliği, güvenlik duvarı, ağ türü, sabit adres, diğer yönetim bilgisayarları, tek tek tahtalar) ve düzeltilebilenleri tek dokunuşla düzeltir",
-    "Okul saatinde hiçbir tahta bağlanmadıysa Tahtalar sayfasında uyarı ve olası nedenler",
-    "Tanı raporunda bu bilgisayarın adres geçmişi, bugün bağlanan tahta sayısı ve her tahtanın son bağlandığı adres",
-    "Tahtalar yönetim bilgisayarının adresi değişince onu adıyla ve kendi ağlarında tarayarak kendiliğinden bulur; tanı komutu da kayıtlı adresi düzeltir",
-    "Tahtayı Kapat düğmesi taşınabilir: öğretmen düğmeye bir saniye basılı tutup istediği yere bırakır, yer o tahtada kalır. İlk yeri Sınıf araçları tutamağının hemen altıdır. Panelden taşıma kapatılabilir, konum bütün tahtalarda sıfırlanabilir"
+    "Sınıf araçları yan paneli taşınabilir: üstteki şeride bir saniye basılı tutup sürükleyin; kenara bırakınca yapışır, ortada bırakınca yüzen pencere olur ve köşesinden büyütülüp küçültülür. Yer her tahtada saklanır",
+    "Yan panel saydam yapılabilir (Saydam düğmesi, görünürlük %40–100): panele dokunulmadığında arkadaki ders içeriği görünür, dokununca netleşir. Panelden varsayılan saydamlık, taşımayı kapatma ve bütün tahtalarda panelin yerini sıfırlama",
+    "Tahtada araçların üstünde çıkan 'Desteklenmeyen bir komut satırı işareti' uyarı şeridi kaldırıldı; kamera ve mikrofon izni yalnızca araç sayfalarına tarayıcı politikasıyla verilir",
+    "Harita yeni Sosyal sekmesinde; dar yan panelde düğmelerin ve kalem çubuğunun altında kalmadan ekrana sığar",
+    "Bağlantı Sihirbazı program yeni açıldıysa tahta sonuçlarının henüz kesin olmadığını söyler; tahtalar diğer yönetim bilgisayarına bağlı olabilirse bunu da belirtir"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11/TahtaYonetimAsistani-4.11.zip",
-  "sha256": "258c1f004dab04f4e76d598fc878e09410413bba050adc1be3d2c5fba7faff40",
-  "boyut": 17608476,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.1/TahtaYonetimAsistani-4.11.1.zip",
+  "sha256": "4f6652331796ddb44e6abe6adab7ff5e58a620cce7de4641597db50391bba890",
+  "boyut": 17613001,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
