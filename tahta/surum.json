@@ -1,16 +1,15 @@
 {
-  "surum": "4.11.2",
-  "tarih": "2026-12-15",
+  "surum": "4.11.3",
+  "tarih": "2026-12-16",
   "yenilikler": [
-    "Kurulum ve Onarım Belleği (eski adı Tahta Onarım Belleği): SSH'si kapalı tahtalara tek dokunuşla kurulum. Bellek takılınca Pardus 'çalıştırılsın mı?' diye sorar (ya da TahtaKur simgesi); etapadmin şifresi girilince program kurulur, bilinen sorunlar sormadan onarılır, sonunda 'KURULDU ✓ ad · adres' yazar. Windows'ta TahtaKur.bat",
-    "Program kurulu bir tahtaya bellek takılınca soru ve şifre olmadan: tahta tanılanır, rapor belleğe yazılır, tahtada kısa bildirim çıkar; yönetim bilgisayarına ulaşılamıyorsa bellekteki adres denenir (yalnızca aynı okulun yönetim bilgisayarına geçilir)",
-    "Ağdan toplu kurulum taraması SSH'si kapalı ama ağda açık cihazları da sayar ve Kurulum ve Onarım Belleği'ne yönlendirir; hiç cihaz bulunamazsa tahtaların başka bir ağda olabileceğini söyler",
-    "Bellek hazırlanınca 'şimdi ne yapacaksınız' adımları gösterilir; belleğe NASIL-KULLANILIR.html rehberi yazılır, rehber panelden yazdırılabilir",
-    "Bağlantı Sihirbazı ve tanı raporu Ayarlar'dan Tahta Ekle sayfasına, kurulumun altına taşındı; Tahta Ekle sayfasındaki bölümler renklendirildi"
+    "Sınıf araçları yan paneli Pardus'ta ortada açılıp kitabı sola itiyor, sağda siyah boşluk bırakıyordu: panel artık sağ kenara tam oturur; pencere yöneticisi yine de kaydırırsa panel yer ayırmadan içeriğin üstünde açılır",
+    "Araçlar varsayılan olarak sağda daha ince açılır",
+    "Paneli basılı tutup taşıma dokunmatik tahtada çalışmıyordu (basılı tutunca tarayıcı menüsü sürüklemeyi kesiyordu); düzeltildi, basılı tutma süresi kısaldı",
+    "Tanı raporuna panelin yerleştirme kayıtları eklendi"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.2/TahtaYonetimAsistani-4.11.2.zip",
-  "sha256": "56e09962642e00f2a14c7b8b56a533e2358657a5058cbc2af77b51deb29ef4fa",
-  "boyut": 17631812,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.3/TahtaYonetimAsistani-4.11.3.zip",
+  "sha256": "212f03ed2b6e2aece3257b85e7d45e6fe9d67cb0f32e8a812c928f326ad1808b",
+  "boyut": 17633245,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
