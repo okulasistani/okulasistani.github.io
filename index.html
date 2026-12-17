@@ -353,6 +353,78 @@ body.kurulu #kisayol-btn{display:none}
   #g-ana #bolum-sohbet .msj{max-width:92%}
 }
 #ana-icerik.arama > :not(#bolum-sohbet){display:none}
+
+/* ===== NOTLARIM ===== */
+.nt{--renk:var(--lacivert);--acik:#e9ecf3;background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;box-shadow:var(--golge);padding:12px 14px;margin-top:18px;margin-bottom:6px}
+.nt-bas{display:flex;align-items:center;gap:8px}
+.nt-baslik{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;cursor:pointer;text-align:left;color:var(--metin);font:inherit}
+.nt-baslik h3{margin:0;font-size:16px;font-weight:800;white-space:nowrap}
+.nt-ozet{font-size:12.5px;color:var(--soluk);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.nt-ozet .gec{color:#b42318;font-weight:700}
+.nt-ok{margin-left:auto;color:var(--soluk);transition:transform .2s}
+.nt.kapali .nt-ok{transform:rotate(-90deg)}
+.nt.kapali .nt-govde{display:none}
+.nt-araclar{display:flex;gap:4px}
+.nt-ikon{width:34px;height:34px;border-radius:10px;border:1px solid var(--cizgi);background:var(--panel);cursor:pointer;font-size:15px;line-height:1;display:grid;place-items:center;color:var(--metin)}
+.nt-ikon:hover{border-color:var(--lacivert)}
+.nt-ikon[aria-pressed="true"]{background:var(--lacivert);border-color:var(--lacivert)}
+.nt-govde{margin-top:10px}
+.nt-editor{border:1px solid var(--cizgi2);border-radius:12px;padding:10px;margin-bottom:10px;background:var(--zemin);position:relative}
+.nt-yaz{min-height:64px;max-height:220px;overflow:auto;background:var(--panel);border:1px solid var(--cizgi);border-radius:10px;padding:9px 11px;font-size:14.5px;line-height:1.7;outline:none;white-space:pre-wrap;word-break:break-word}
+.nt-yaz:focus{border-color:var(--lacivert);box-shadow:0 0 0 3px rgba(20,33,61,.12)}
+.nt-yaz:empty::before{content:attr(data-ph);color:var(--soluk)}
+.nt-oneri{margin-top:6px;background:var(--panel);border:1px solid var(--cizgi2);border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(20,33,61,.12)}
+.nt-oneri button{display:flex;width:100%;align-items:center;gap:9px;padding:9px 11px;border:0;border-top:1px solid var(--cizgi);background:none;cursor:pointer;font:inherit;font-size:13.5px;text-align:left;color:var(--metin)}
+.nt-oneri button:first-child{border-top:0}
+.nt-oneri button.secili,.nt-oneri button:hover{background:var(--acik)}
+.nt-oneri small{margin-left:auto;color:var(--soluk);font-size:11.5px;white-space:nowrap;padding-left:8px}
+.nt-ed-alt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.nt-ed-alt .btn{padding:8px 14px;font-size:13.5px}
+.nt-tarih{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soluk)}
+.nt-tarih input{height:34px;border:1px solid var(--cizgi2);border-radius:9px;padding:0 8px;font:inherit;font-size:13px;background:var(--panel);color:var(--metin)}
+.nt-bosluk{flex:1}
+.nt-hata{margin-top:6px;font-size:12.5px;color:#b42318}
+.nt-bag{display:inline-flex;align-items:center;gap:3px;background:#e8ecfb;color:#1d3291;border:0;border-radius:7px;padding:0 7px;margin:0 1px;font:inherit;font-size:.92em;font-weight:600;line-height:1.6;cursor:pointer;vertical-align:baseline;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.nt-bag::before{content:"🔗";font-size:.85em}
+.nt-bag:hover{background:#d7defa}
+.nt-yaz .nt-bag{cursor:default;user-select:all}
+.nt-liste{display:flex;flex-direction:column;gap:8px}
+.nt-not{display:flex;gap:10px;align-items:flex-start;background:var(--zemin);border-radius:12px;padding:10px 12px;border-left:4px solid transparent}
+.nt-not.gecti{border-left-color:#b42318;border-radius:0 12px 12px 0}
+.nt-not.bugun{border-left-color:#b07a00;border-radius:0 12px 12px 0}
+.nt-not.tamam .nt-metin{color:var(--soluk);text-decoration:line-through}
+.nt-onay{flex-shrink:0;width:22px;height:22px;margin-top:2px;border-radius:50%;border:2px solid var(--cizgi2);background:var(--panel);cursor:pointer;display:grid;place-items:center;font-size:12px;color:#fff;padding:0}
+.nt-onay:hover{border-color:#1e7a4c}
+.nt-not.tamam .nt-onay{background:#1e7a4c;border-color:#1e7a4c}
+.nt-ic{flex:1;min-width:0}
+.nt-metin{font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word;color:var(--metin)}
+.nt-alt{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}
+.nt-zaman{font-size:12px;color:var(--soluk);font-weight:600}
+.nt-not.gecti .nt-zaman{color:#b42318}
+.nt-not.bugun .nt-zaman{color:#8a5a00}
+.nt-kucuk{border:0;background:none;color:var(--soluk);font:inherit;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:6px}
+.nt-kucuk:hover{background:var(--panel);color:var(--metin)}
+.nt-alt .nt-kucuk:first-of-type{margin-left:auto}
+.nt-bos{font-size:13.5px;color:var(--soluk);padding:6px 2px 4px}
+.nt-bos button{margin-left:6px}
+.nt-tamamlanan{margin-top:8px}
+.nt-tamamlanan > summary{cursor:pointer;font-size:12.5px;color:var(--soluk);padding:4px 2px;list-style:none}
+.nt-tamamlanan > summary::-webkit-details-marker{display:none}
+.nt-tamamlanan[open] > summary{margin-bottom:6px}
+.nt-hat{position:fixed;inset:0;z-index:95;background:rgba(20,33,61,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.nt-hat[hidden]{display:none}
+.nt-hat-kutu{--renk:var(--lacivert);--acik:#e9ecf3;background:var(--panel);border-radius:18px;max-width:420px;width:100%;max-height:80vh;overflow:auto;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.3);border-top:5px solid #b07a00}
+.nt-hat-bas{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.nt-hat-bas h3{margin:0;font-size:17px}
+.nt-hat-alt{display:flex;justify-content:flex-end;margin-top:14px}
+.nt-hat .nt-not{background:var(--zemin);margin-top:8px}
+@media (min-width:1200px){
+  #g-ana #bolum-notlar{position:fixed;top:var(--ust);right:0;width:var(--sohbet-gen);margin:0;z-index:41;border:0;border-left:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi);border-radius:0;box-shadow:none;max-height:48vh;display:flex;flex-direction:column;padding:12px 14px}
+  #g-ana #bolum-notlar .nt-govde{overflow:auto;min-height:0;margin-right:-6px;padding-right:6px}
+  #g-ana #bolum-sohbet{top:calc(var(--ust) + var(--not-yuk, 0px))}
+  #ana-icerik.arama #bolum-notlar{display:flex}
+}
+@media (max-width:760px){ .nt{padding:10px 12px;border-radius:14px} .nt-ozet{font-size:12px} }
 @media (max-width:1199px){ #ana-icerik.arama #bolum-sohbet{display:none} }
 .modal-govde input[type=password]{width:100%;height:44px;border:1px solid var(--cizgi2);border-radius:10px;padding:0 12px;font-size:15px;margin-top:6px}
 
@@ -466,6 +538,34 @@ body.kurulu #kisayol-btn{display:none}
     <div id="ana-sonuclar"></div>
 
     <div id="ana-icerik">
+      <div class="bolum nt" id="bolum-notlar">
+        <div class="nt-bas">
+          <button type="button" class="nt-baslik" id="nt-baslik" onclick="notAcKapa()" aria-expanded="true" aria-controls="nt-govde">
+            <h3>📝 Notlarım</h3><span class="nt-ozet" id="nt-ozet"></span><span class="nt-ok" aria-hidden="true">▾</span>
+          </button>
+          <div class="nt-araclar">
+            <button type="button" class="nt-ikon" onclick="notYeni()" title="Yeni not" aria-label="Yeni not">＋</button>
+            <button type="button" class="nt-ikon" id="nt-sabit" onclick="notSabitDegis()" title="Notları sabitle" aria-label="Notları sabitle" aria-pressed="false">📌</button>
+          </div>
+        </div>
+        <div class="nt-govde" id="nt-govde">
+          <div class="nt-editor" id="nt-editor" hidden>
+            <div class="nt-yaz" id="nt-yaz" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Not metni" spellcheck="true"
+              data-ph="Notunuzu yazın. Modül adını yazınca öneri çıkar, dokununca bağlantı olarak eklenir."
+              oninput="notOneriGuncelle()" onkeydown="notTus(event)" onblur="setTimeout(notOneriKapat, 150)" onpaste="notYapistir(event)"></div>
+            <div class="nt-oneri" id="nt-oneri" role="listbox" aria-label="Modül önerileri" hidden></div>
+            <div class="nt-ed-alt">
+              <label class="nt-tarih" title="Hatırlatma tarihi (isteğe bağlı)">⏰ <input type="datetime-local" id="nt-tarih" aria-label="Hatırlatma tarihi"></label>
+              <span class="nt-bosluk"></span>
+              <button type="button" class="btn btn-hayalet" onclick="notVazgec()">Vazgeç</button>
+              <button type="button" class="btn btn-dolu" onclick="notKaydet()">Kaydet</button>
+            </div>
+            <div class="nt-hata" id="nt-hata" hidden></div>
+          </div>
+          <div id="nt-liste"></div>
+        </div>
+      </div>
+
       <div class="giris-izgara" id="giris-izgara"></div>
 
       <div class="bolum" id="bolum-indir" style="display:none">
@@ -543,6 +643,13 @@ body.kurulu #kisayol-btn{display:none}
 <nav class="alt-cubuk" id="alt-cubuk" aria-label="Alt menü"></nav>
 
 <div class="bildirim" id="bildirim"></div>
+<div class="nt-hat" id="nt-hat" hidden role="dialog" aria-modal="true" aria-labelledby="nt-hat-baslik" onclick="if(event.target===this)notHatirlatKapat()">
+  <div class="nt-hat-kutu">
+    <div class="nt-hat-bas"><h3 id="nt-hat-baslik">⏰ Hatırlatma</h3><button type="button" class="nt-ikon" onclick="notHatirlatKapat()" aria-label="Kapat">✕</button></div>
+    <div id="nt-hat-liste"></div>
+    <div class="nt-hat-alt"><button type="button" class="btn btn-dolu" onclick="notHatirlatKapat()">Tamam</button></div>
+  </div>
+</div>
 <div class="modal" id="modal" onclick="if(event.target===this)modalKapat()"><div class="modal-kutu"><h3 id="modal-baslik"></h3><div class="modal-govde" id="modal-govde"></div><div class="modal-btn" id="modal-btn"></div></div></div>
 
 <script>
@@ -913,6 +1020,8 @@ function anaCiz() {
   $('son-listesi').innerHTML = sl.length ? `<div class="izgara">${sl.map(m => kartHtml(m, { etiket: true })).join('')}</div>`
     : `<div class="bos">Açtığınız modüller burada listelenir.</div>`;
   yedekBolumCiz();
+  notlarCiz();
+  notHatirlatKontrol();
   anaAra($('ana-arama').value);
 }
 function anaAra(v) {
@@ -2489,6 +2598,322 @@ function indirSayfaCiz(id) {
         <div style="display:flex;flex-direction:column;gap:16px">${lisans}${gerek}${uyari}${not}</div>
       </div></div>`;
 }
+
+/* =====================================================================
+   NOTLARIM — yalnızca ana sayfada; veriler bu cihazda (localStorage).
+   Anahtar okulAsistani_ ile başladığı için toplu yedeğe ve Drive'a girer.
+   Not = { id, p:[{t:metin}|{h:hedef, a:ad}], tarih:'YYYY-MM-DDTHH:MM'|'', tamam, o:oluşturma }
+   Hedef: m:<app>:<modül>  u:<uygulama>  i:<indirme>
+   ===================================================================== */
+const K_NOT = 'okulAsistani_notlar', K_NOT_AYAR = 'okulAsistani_notAyar', K_NOT_GOSTERILDI = 'okulAsistani_notHatirlatildi';
+const NOT_HEDEF_RE = /^(m:[A-Za-z0-9_\-]+:[A-Za-z0-9_\-]+|[ui]:[A-Za-z0-9_\-]+)$/;
+const NOT_MAKS_KARAKTER = 2000, NOT_MAKS_ADET = 300;
+let notlar = notTemizle(DEPO.oku(K_NOT, []));
+let notAyar = Object.assign({ sabit: true }, DEPO.oku(K_NOT_AYAR, {}));
+let notGeciciAcik = false, notDuzenlenen = null, notOneriler = [], notOneriSecili = 0, notOneriAralik = null, notTamamAcik = false;
+
+function notTemizle(liste) {
+  if (!Array.isArray(liste)) return [];
+  return liste.filter(n => n && typeof n.id === 'string' && Array.isArray(n.p)).slice(0, NOT_MAKS_ADET).map(n => ({
+    id: n.id.slice(0, 40),
+    p: n.p.map(x => x && typeof x.h === 'string' && NOT_HEDEF_RE.test(x.h) ? { h: x.h, a: String(x.a || '').slice(0, 120) }
+      : { t: String(x && x.t != null ? x.t : '').slice(0, NOT_MAKS_KARAKTER) }).filter(x => x.h || x.t),
+    tarih: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(n.tarih || '') ? n.tarih : '',
+    tamam: !!n.tamam, o: Number(n.o) || 0
+  })).filter(n => n.p.length);
+}
+function notKaydetDepo() {
+  DEPO.yaz(K_NOT, notlar);
+  if (typeof driveDegisiklik === 'function') { try { driveDegisiklik(); } catch (e) {} }
+}
+window.addEventListener('storage', e => {   /* başka sekmede değişirse */
+  if (e.key === K_NOT) { notlar = notTemizle(DEPO.oku(K_NOT, [])); if (aktifGorunum === 'ana') notlarCiz(); }
+});
+
+/* ---------- hedefler: tüm uygulamalar, modüller ve indirme sayfaları ---------- */
+const notSik = s => norm(s).replace(/[^a-z0-9]+/g, '');
+function notHedefler() {
+  const l = [];
+  DIZIN.forEach(m => l.push({ h: 'm:' + m.app + ':' + m.id, ad: m.ad, ust: UYG[m.app] ? UYG[m.app].ad : '', ico: m.ico || '📄' }));
+  UYGULAMALAR.forEach(u => l.push({ h: 'u:' + u.id, ad: u.ad, ust: 'Uygulama', ico: u.ico || '🧩' }));
+  INDIRMELER.forEach(u => l.push({ h: 'i:' + u.id, ad: u.ad, ust: 'İndirilebilir program', ico: u.ico || '⬇️' }));
+  l.forEach(x => {   /* "E-Okul" hem "eokul" hem "e","okul" olarak aranabilsin */
+    x.sik = notSik(x.ad);
+    x.kel = [...new Set(norm(x.ad).split(/\s+/).map(notSik).concat(norm(x.ad).split(/[^a-z0-9]+/)).filter(Boolean))];
+  });
+  return l;
+}
+function notHedefBul(h) {
+  const p = String(h || '').split(':');
+  if (p[0] === 'm') return DIZIN_MAP[p[1] + ':' + p[2]] ? { git: () => modulAc(p[1], p[2]) } : null;
+  if (p[0] === 'u') return UYG[p[1]] ? { git: () => git('#/' + p[1] + '/ac') } : null;
+  if (p[0] === 'i') return INDIR[p[1]] ? { git: () => git('#/indir/' + p[1]) } : null;
+  return null;
+}
+function notBagGit(h) {
+  const hd = NOT_HEDEF_RE.test(h) ? notHedefBul(h) : null;
+  if (!hd) { bildir('Bu modül artık bulunamadı. Adı değişmiş ya da kaldırılmış olabilir.'); return; }
+  notHatirlatKapat();
+  hd.git();
+}
+/* Yazılan son kelimelere göre eşleşen hedefler */
+function notEslestir(kelimeler) {
+  const q = kelimeler.map(notSik).filter(Boolean);
+  if (!q.length) return [];
+  const qs = q.join('');
+  if (qs.length < 3 || q[q.length - 1].length < (q.length > 1 ? 2 : 3)) return [];
+  const sonuc = [];
+  notHedefler().forEach(x => {
+    let puan = 0;
+    for (const w of q) {   /* yalnız kelime başından eşleşir; kelime içinden eşleşme gürültü yapar */
+      if (!x.kel.some(k => k.startsWith(w))) return;
+      puan += 30;
+    }
+    if (x.sik.startsWith(qs)) puan += 60;
+    sonuc.push({ x, puan });
+  });
+  return sonuc.sort((a, b) => b.puan - a.puan || a.x.ad.length - b.x.ad.length).slice(0, 6).map(s => s.x);
+}
+
+/* ---------- çizim ---------- */
+function notTarihNesne(s) { const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(s || ''); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null; }
+function notDurum(n) {
+  const d = notTarihNesne(n.tarih); if (!d || n.tamam) return '';
+  const simdi = new Date(), gunSonu = new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate(), 23, 59, 59);
+  return d <= simdi ? 'gecti' : d <= gunSonu ? 'bugun' : '';
+}
+function notTarihYazi(s) {
+  const d = notTarihNesne(s); if (!d) return '';
+  const b = new Date(), bugun = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  const gun = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - bugun) / 864e5);
+  const saat = d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  if (gun === 0) return 'Bugün ' + saat;
+  if (gun === 1) return 'Yarın ' + saat;
+  if (gun === -1) return 'Dün ' + saat;
+  return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short', year: d.getFullYear() !== b.getFullYear() ? 'numeric' : undefined }) + ' ' + saat;
+}
+function notMetinHtml(n) {
+  return n.p.map(x => x.h ? `<button type="button" class="nt-bag" data-h="${kacis(x.h)}" title="${kacis(x.a)} modülüne git">${kacis(x.a)}</button>` : kacis(x.t)).join('');
+}
+function notSirala(a, b) {
+  const da = notTarihNesne(a.tarih), db = notTarihNesne(b.tarih);
+  if (da && db) return da - db;
+  if (da) return -1; if (db) return 1;
+  return b.o - a.o;
+}
+function notKartHtml(n) {
+  const d = notDurum(n), z = notTarihYazi(n.tarih);
+  return `<div class="nt-not ${d} ${n.tamam ? 'tamam' : ''}" data-id="${kacis(n.id)}">
+    <button type="button" class="nt-onay" data-is="tamam" title="${n.tamam ? 'Geri al' : 'Tamamlandı olarak işaretle'}" aria-label="${n.tamam ? 'Geri al' : 'Tamamlandı'}">${n.tamam ? '✓' : ''}</button>
+    <div class="nt-ic"><div class="nt-metin">${notMetinHtml(n)}</div>
+      <div class="nt-alt">${z ? `<span class="nt-zaman">${d === 'gecti' ? '⚠ ' : '⏰ '}${kacis(z)}</span>` : ''}
+        ${n.tamam ? '' : '<button type="button" class="nt-kucuk" data-is="duzenle">Düzenle</button>'}
+        <button type="button" class="nt-kucuk" data-is="sil">Sil</button></div></div>
+  </div>`;
+}
+function notlarCiz() {
+  const kutu = $('bolum-notlar'); if (!kutu) return;
+  const acik = notAyar.sabit || notGeciciAcik || !!notDuzenlenen;
+  kutu.classList.toggle('kapali', !acik);
+  $('nt-baslik').setAttribute('aria-expanded', acik ? 'true' : 'false');
+  const sb = $('nt-sabit');
+  sb.setAttribute('aria-pressed', notAyar.sabit ? 'true' : 'false');
+  sb.title = notAyar.sabit ? 'Sabitlemeyi kaldır (bölüm kapalı başlık olur)' : 'Notları sabitle (bölüm hep açık kalır)';
+  const aktif = notlar.filter(n => !n.tamam).sort(notSirala), biten = notlar.filter(n => n.tamam).sort((a, b) => b.o - a.o);
+  const gec = aktif.filter(n => notDurum(n) === 'gecti').length, bug = aktif.filter(n => notDurum(n) === 'bugun').length;
+  const ilk = aktif.find(n => n.tarih);
+  $('nt-ozet').innerHTML = !aktif.length ? (biten.length ? 'Açık not yok' : '')
+    : `${aktif.length} not` + (gec ? ` · <span class="gec">${gec} gecikmiş</span>` : bug ? ` · ${bug} bugün` : ilk ? ` · sonraki ${kacis(notTarihYazi(ilk.tarih))}` : '');
+  let h = '';
+  if (!aktif.length && !notDuzenlenen) h += `<div class="nt-bos">Hatırlamak istediğiniz işleri buraya yazın; modül adı ekleyince tek dokunuşla o modüle gidersiniz.<button type="button" class="btn btn-hayalet" style="padding:6px 12px;font-size:13px" onclick="notYeni()">＋ Not ekle</button></div>`;
+  if (aktif.length) h += `<div class="nt-liste">${aktif.map(notKartHtml).join('')}</div>`;
+  if (biten.length) h += `<details class="nt-tamamlanan" ${notTamamAcik ? 'open' : ''} ontoggle="notTamamAcik=this.open"><summary>✓ Tamamlananlar (${biten.length}) · <span role="button" tabindex="0" onclick="event.preventDefault();notTamamlananlariSil()" style="text-decoration:underline">temizle</span></summary><div class="nt-liste">${biten.map(notKartHtml).join('')}</div></details>`;
+  $('nt-liste').innerHTML = h;
+  notYukseklikBildir();
+}
+function notAcKapa() { if (notAyar.sabit) { notSabitDegis(); return; } notGeciciAcik = !notGeciciAcik; notlarCiz(); }
+function notSabitDegis() {
+  notAyar.sabit = !notAyar.sabit; notGeciciAcik = false;
+  DEPO.yaz(K_NOT_AYAR, notAyar); notlarCiz();
+  bildir(notAyar.sabit ? '📌 Notlar sabitlendi' : 'Notlar başlık olarak küçültüldü');
+}
+
+/* ---------- liste olayları (tek dinleyici) ---------- */
+document.addEventListener('click', e => {
+  const bag = e.target.closest('.nt-bag');
+  if (bag && !bag.closest('#nt-yaz')) { e.preventDefault(); notBagGit(bag.dataset.h); return; }
+  const is = e.target.closest('[data-is]'); if (!is) return;
+  const kart = is.closest('.nt-not'); if (!kart) return;
+  const n = notlar.find(x => x.id === kart.dataset.id); if (!n) return;
+  if (is.dataset.is === 'tamam') {
+    n.tamam = !n.tamam; notKaydetDepo(); notlarCiz();
+    if (!$('nt-hat').hidden) notHatirlatCiz();
+    if (n.tamam) bildir('✓ Not tamamlandı');
+  } else if (is.dataset.is === 'duzenle') notDuzenle(n.id);
+  else if (is.dataset.is === 'sil') {
+    modalAc('Not silinsin mi?', `<div class="nt-metin" style="background:var(--zemin);border-radius:10px;padding:10px 12px">${notMetinHtml(n)}</div><p style="margin:10px 0 0">Bu işlem geri alınamaz.</p>`, [
+      { ad: 'Vazgeç', tik: modalKapat },
+      { ad: 'Sil', sinif: 'btn-tehlike', tik: () => { notlar = notlar.filter(x => x.id !== n.id); notKaydetDepo(); modalKapat(); notlarCiz(); bildir('Not silindi'); } }
+    ]);
+  }
+});
+function notTamamlananlariSil() {
+  const say = notlar.filter(n => n.tamam).length; if (!say) return;
+  modalAc('Tamamlananlar silinsin mi?', `<p style="margin:0">${say} tamamlanmış not kalıcı olarak silinecek.</p>`, [
+    { ad: 'Vazgeç', tik: modalKapat },
+    { ad: 'Sil', sinif: 'btn-tehlike', tik: () => { notlar = notlar.filter(n => !n.tamam); notKaydetDepo(); modalKapat(); notlarCiz(); } }
+  ]);
+}
+
+/* ---------- düzenleyici ---------- */
+function notBagEl(h, a) {
+  const s = document.createElement('span');
+  s.className = 'nt-bag'; s.contentEditable = 'false'; s.dataset.h = h; s.dataset.a = a; s.textContent = a;
+  return s;
+}
+function notEditorDoldur(p) {
+  const ed = $('nt-yaz'); ed.innerHTML = '';
+  (p || []).forEach(x => {
+    if (x.h) ed.appendChild(notBagEl(x.h, x.a));
+    else x.t.split('\n').forEach((satir, i) => { if (i) ed.appendChild(document.createElement('br')); if (satir) ed.appendChild(document.createTextNode(satir)); });
+  });
+}
+function notEditorOku() {
+  const p = [];
+  const ekle = t => { if (!t) return; const s = p[p.length - 1]; if (s && s.t != null) s.t += t; else p.push({ t }); };
+  const gez = (el, kok) => {
+    el.childNodes.forEach((c, i) => {
+      if (c.nodeType === 3) ekle(c.nodeValue.replace(/\u00a0/g, ' '));
+      else if (c.nodeType === 1) {
+        if (c.classList.contains('nt-bag') && NOT_HEDEF_RE.test(c.dataset.h || '')) p.push({ h: c.dataset.h, a: c.dataset.a || c.textContent });
+        else if (c.tagName === 'BR') ekle('\n');
+        else { if (/^(DIV|P)$/.test(c.tagName) && (i > 0 || !kok)) ekle('\n'); gez(c, false); }
+      }
+    });
+  };
+  gez($('nt-yaz'), true);
+  if (p.length && p[0].t != null) p[0].t = p[0].t.replace(/^\s+/, '');
+  if (p.length && p[p.length - 1].t != null) p[p.length - 1].t = p[p.length - 1].t.replace(/\s+$/, '');
+  return p.filter(x => x.h || x.t);
+}
+function notEditorAc(n) {
+  notDuzenlenen = n ? n.id : 'yeni';
+  if (!notAyar.sabit) notGeciciAcik = true;
+  $('nt-editor').hidden = false; $('nt-hata').hidden = true;
+  notEditorDoldur(n ? n.p : []);
+  $('nt-tarih').value = n ? n.tarih : '';
+  notOneriKapat(); notlarCiz();
+  const ed = $('nt-yaz'); ed.focus();
+  const r = document.createRange(); r.selectNodeContents(ed); r.collapse(false);
+  const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  $('bolum-notlar').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+function notYeni() { if (aktifGorunum !== 'ana') git('#/'); notEditorAc(null); }
+function notDuzenle(id) { const n = notlar.find(x => x.id === id); if (n) notEditorAc(n); }
+function notVazgec() { notDuzenlenen = null; $('nt-editor').hidden = true; $('nt-yaz').innerHTML = ''; notOneriKapat(); notlarCiz(); }
+function notKaydet() {
+  const p = notEditorOku(), hata = $('nt-hata');
+  const uzunluk = p.reduce((s, x) => s + (x.t ? x.t.length : x.a.length), 0);
+  if (!p.length) { hata.textContent = 'Önce bir şey yazın.'; hata.hidden = false; $('nt-yaz').focus(); return; }
+  if (uzunluk > NOT_MAKS_KARAKTER) { hata.textContent = `Not çok uzun (${uzunluk}/${NOT_MAKS_KARAKTER} karakter). Biraz kısaltın.`; hata.hidden = false; return; }
+  const tarih = $('nt-tarih').value || '';
+  if (notDuzenlenen && notDuzenlenen !== 'yeni') {
+    const n = notlar.find(x => x.id === notDuzenlenen);
+    if (n) { n.p = p; if (n.tarih !== tarih) notGosterildiSil(n.id); n.tarih = tarih; }
+  } else {
+    if (notlar.length >= NOT_MAKS_ADET) { hata.textContent = 'Not sayısı sınıra ulaştı. Tamamlananları temizleyin.'; hata.hidden = false; return; }
+    notlar.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), p, tarih, tamam: false, o: Date.now() });
+  }
+  notKaydetDepo();
+  notDuzenlenen = null; $('nt-editor').hidden = true; $('nt-yaz').innerHTML = ''; notOneriKapat();
+  notlarCiz(); bildir('📝 Not kaydedildi');
+}
+function notYapistir(e) {   /* biçimli yapıştırmayı düz metne çevir */
+  e.preventDefault();
+  const t = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+  document.execCommand('insertText', false, t.slice(0, NOT_MAKS_KARAKTER));
+}
+
+/* ---------- öneriler ---------- */
+function notOneriKapat() { notOneriler = []; notOneriAralik = null; const o = $('nt-oneri'); if (o) { o.hidden = true; o.innerHTML = ''; } }
+function notOneriGuncelle() {
+  const ed = $('nt-yaz'), s = getSelection();
+  if (!s.rangeCount || !s.isCollapsed) return notOneriKapat();
+  const dugum = s.anchorNode, ofs = s.anchorOffset;
+  if (!dugum || dugum.nodeType !== 3 || !ed.contains(dugum)) return notOneriKapat();
+  const once = dugum.nodeValue.slice(0, ofs);
+  if (!once || /\s$/.test(once)) return notOneriKapat();
+  const m = /(\S+(?:[ \u00a0]+\S+){0,3})$/.exec(once); if (!m) return notOneriKapat();
+  const kel = m[1].split(/[ \u00a0]+/);
+  for (let k = kel.length; k >= 1; k--) {
+    const parca = kel.slice(-k), bul = notEslestir(parca);
+    if (bul.length) {
+      let i = once.length, sayKel = 0;   /* son k kelimenin başladığı yeri geriye doğru bul */
+      while (i > 0 && sayKel < k) { while (i > 0 && /[ \u00a0]/.test(once[i - 1])) i--; while (i > 0 && !/[ \u00a0]/.test(once[i - 1])) i--; sayKel++; }
+      notOneriler = bul; notOneriSecili = 0; notOneriAralik = { dugum, bas: i, son: ofs };
+      return notOneriCiz();
+    }
+  }
+  notOneriKapat();
+}
+function notOneriCiz() {
+  const o = $('nt-oneri');
+  o.innerHTML = notOneriler.map((x, i) => `<button type="button" role="option" class="${i === notOneriSecili ? 'secili' : ''}" aria-selected="${i === notOneriSecili}" onmousedown="event.preventDefault()" onclick="notOneriSec(${i})"><span aria-hidden="true">${kacis(x.ico)}</span><span>${kacis(x.ad)}</span><small>${kacis(x.ust)}</small></button>`).join('');
+  o.hidden = false;
+}
+function notOneriSec(i) {
+  const x = notOneriler[i], a = notOneriAralik; if (!x || !a) return;
+  const ed = $('nt-yaz');
+  if (!ed.contains(a.dugum)) return notOneriKapat();
+  const r = document.createRange();
+  r.setStart(a.dugum, Math.min(a.bas, a.dugum.length)); r.setEnd(a.dugum, Math.min(a.son, a.dugum.length));
+  r.deleteContents();
+  const bag = notBagEl(x.h, x.ad), bosluk = document.createTextNode('\u00a0');
+  r.insertNode(bosluk); r.insertNode(bag);
+  const s = getSelection(), r2 = document.createRange();
+  r2.setStart(bosluk, 1); r2.collapse(true); s.removeAllRanges(); s.addRange(r2);
+  ed.focus(); notOneriKapat();
+}
+function notTus(e) {
+  if (notOneriler.length && !$('nt-oneri').hidden) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); notOneriSecili = (notOneriSecili + 1) % notOneriler.length; return notOneriCiz(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); notOneriSecili = (notOneriSecili - 1 + notOneriler.length) % notOneriler.length; return notOneriCiz(); }
+    if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); return notOneriSec(notOneriSecili); }
+    if (e.key === 'Escape') { e.preventDefault(); return notOneriKapat(); }
+  }
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); notKaydet(); }
+  else if (e.key === 'Escape') { e.preventDefault(); notVazgec(); }
+}
+
+/* ---------- açılışta hatırlatma (bildirim yok; yalnız ana sayfaya girince) ---------- */
+let notHatirlatildi = false;
+function notGosterilenler() { try { return JSON.parse(sessionStorage.getItem(K_NOT_GOSTERILDI) || '[]'); } catch (e) { return []; } }
+function notGosterildiSil(id) { try { sessionStorage.setItem(K_NOT_GOSTERILDI, JSON.stringify(notGosterilenler().filter(x => x !== id))); } catch (e) {} }
+function notVadesiGelenler() { return notlar.filter(n => !n.tamam && notDurum(n)).sort(notSirala); }
+function notHatirlatKontrol() {
+  if (notHatirlatildi) return;
+  notHatirlatildi = true;
+  const goster = notGosterilenler();
+  const yeni = notVadesiGelenler().filter(n => !goster.includes(n.id));
+  if (!yeni.length) return;
+  try { sessionStorage.setItem(K_NOT_GOSTERILDI, JSON.stringify(goster.concat(yeni.map(n => n.id)))); } catch (e) {}
+  setTimeout(() => { if (aktifGorunum === 'ana' && !$('modal').classList.contains('acik')) { notHatirlatCiz(); $('nt-hat').hidden = false; } }, 600);
+}
+function notHatirlatCiz() {
+  const l = notVadesiGelenler();
+  $('nt-hat-liste').innerHTML = l.length ? l.map(notKartHtml).join('') : '<div class="nt-bos">Hepsi tamamlandı. 👍</div>';
+}
+function notHatirlatKapat() { $('nt-hat').hidden = true; }
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('nt-hat').hidden) notHatirlatKapat(); });
+
+/* ---------- geniş ekran: notlar sağ sütunun üstünde, sohbet altında ---------- */
+const notGenis = window.matchMedia('(min-width:1200px)');
+function notYukseklikBildir() {
+  const k = $('bolum-notlar');
+  document.documentElement.style.setProperty('--not-yuk', notGenis.matches && k ? k.offsetHeight + 'px' : '0px');
+}
+if (window.ResizeObserver) new ResizeObserver(notYukseklikBildir).observe($('bolum-notlar'));
+notGenis.addEventListener ? notGenis.addEventListener('change', notYukseklikBildir) : notGenis.addListener(notYukseklikBildir);
 
 /* ---------- başlat ---------- */
 katalogBaslat();
