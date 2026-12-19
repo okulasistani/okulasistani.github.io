@@ -199,6 +199,18 @@ body.uygulama-modu{overflow:hidden}
 .drive-koptu{background:#fff8ea;border-color:#f0d48a}.drive-hata{background:#fdeeee;border-color:#efc1c1}.drive-yeni{background:#eef3fd;border-color:#c9d8f5}
 .drive-baglanti{background:none;border:0;color:var(--soluk);text-decoration:underline;font-size:12.5px;padding:4px}
 .drive-bilgi{padding-left:18px;margin:0}.drive-bilgi li{margin:5px 0}
+/* Ortak çalışma */
+.yp-adim{margin:4px 0 8px;padding-left:20px}
+.yp-adim li{margin:4px 0;opacity:.6}
+.yp-adim li.simdi{opacity:1}
+.yp-adim li.tamam{opacity:.85}
+.yp-adim .yp-link{margin-left:6px;color:#fcd58a}
+.ortak-adimlar{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.ortak-adimlar > div{display:flex;gap:12px;align-items:center;font-size:14.5px}
+.ortak-adimlar span{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--lacivert);color:#fff;display:grid;place-items:center;font-weight:800}
+.ortak-not{background:#fff6e0;border:1px solid #f0d48a;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#5b4300}
+.ortak-rehber h4{margin:14px 0 4px;font-size:14px;color:var(--lacivert)}
+.ortak-rehber p{margin:0 0 6px}
 /* Drive tanıtım balonu ve satır vurgusu */
 .drive-tanitim{--renk:var(--lacivert);--acik:#e9ecf3;position:fixed;right:20px;bottom:20px;z-index:85;display:flex;gap:10px;align-items:flex-start;width:340px;max-width:calc(100% - 24px);background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(20,33,61,.18);font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(12px);transition:opacity .25s,transform .25s}
 .drive-tanitim.acik{opacity:1;transform:none}
@@ -520,6 +532,10 @@ body.kurulu #kisayol-btn{display:none}
         <div>
           <h4>Google Drive</h4>
           <div id="yp-drive"></div>
+        </div>
+        <div class="yp-tam yp-ortak-kutu">
+          <h4>👥 Ortak çalışma (okul ekibi)</h4>
+          <div id="yp-ortak"></div>
         </div>
         <div class="yp-tam">
           <h4>Uygulama verileri</h4>
@@ -1578,7 +1594,8 @@ function jetonHatasi(e) {
 async function driveHesapBilgisi() {
   try {
     const r = await (await dApi('about?fields=user(emailAddress,displayName)')).json();
-    const m = driveMeta(); m.email = (r.user && r.user.emailAddress) || m.email || ''; driveMetaYaz(m);
+    const m = driveMeta(); m.email = (r.user && r.user.emailAddress) || m.email || '';
+    m.ad = (r.user && r.user.displayName) || m.ad || ''; driveMetaYaz(m);
   } catch (e) {}
 }
 
@@ -1597,6 +1614,8 @@ async function dApi(yol, ayar) {
     let neden = '', mesaj = '';
     try { const j = await r.json(); neden = (j.error && j.error.errors && j.error.errors[0] && j.error.errors[0].reason) || ''; mesaj = (j.error && j.error.message) || ''; } catch (e) {}
     if (neden === 'storageQuotaExceeded') throw driveHatasi('yer', "Google Drive'ınızda yer kalmadı");
+    if (r.status === 404 || neden === 'insufficientFilePermissions' || neden === 'appNotAuthorizedToFile' || neden === 'notFound')
+      throw driveHatasi('erisim', 'Dosyaya ulaşılamıyor');
     if (r.status === 403 || r.status === 429 || r.status >= 500) throw driveHatasi('gecici', 'Drive şu an yanıt vermiyor (' + r.status + ')');
     throw driveHatasi('api', 'Drive hatası ' + r.status + (mesaj ? ': ' + mesaj : ''));
   }
@@ -1702,6 +1721,7 @@ async function driveGeriYukle(dosya, m, baslik) {
 /* neden: ilk | baglan | acilis | degisim | gizlendi | gorunur | elle */
 async function driveEsitle(neden) {
   if (!driveJetonGecerli()) { if (driveMeta().bagli) { driveDurum('koptu'); driveBekleyenKontrol(); } return; }
+  if (driveMeta().ortak) return ortakEsitle(neden);
   if (DRV.calisiyor) { DRV.tekrar = neden; return; }
   DRV.calisiyor = true; clearTimeout(DRV.zaman);
   try {
@@ -1744,7 +1764,8 @@ function driveSonra(ms, neden) { clearTimeout(DRV.zaman); DRV.zaman = setTimeout
 function driveDegisiklik() {
   const m = driveMeta(); if (!m.bagli || DRV.durum === 'karar') return;
   if (!driveJetonGecerli()) { driveBekleyenKontrol(); return; }
-  driveSonra(8000, 'degisim');
+  /* ortak dosyada sıra henüz bizde değilse çabuk iste ki başkası aynı anda başlamasın */
+  driveSonra(m.ortak && !ortakSiraBende() ? 1500 : 8000, 'degisim');
 }
 async function driveBekleyenKontrol() {
   const m = driveMeta(); if (!m.bagli || driveJetonGecerli()) return;
@@ -1795,6 +1816,7 @@ function driveCiz() {
   el.className = 'drive-satir hy-drive drive-' + d;
   if (d === 'gizli') { el.innerHTML = ''; el.hidden = true; if (yp) yp.innerHTML = '<div class="yp-soluk">Kullanılamıyor.</div>'; return; }
   el.hidden = false;
+  if (m.ortak && d !== 'adres') return ortakCiz(el, yp, m, d, msj, kes, hesap, son);
   let chip = '', ayrinti = '';
   if (d === 'adres') {
     chip = `<a class="hy-chip" href="https://okul-asistani.com.tr/" title="Drive yedeklemesi okul-asistani.com.tr adresinde çalışır">☁️ Drive yedekleme</a>`;
@@ -1824,6 +1846,7 @@ function driveCiz() {
   /* giriş penceresi kapatıldı gibi kısa uyarılar küçük bildirim olarak da görünsün */
   if (DRV.mesaj && DRV.mesaj !== DRV.sonBildirilen && (d === 'kapali' || d === 'koptu' || d === 'hata')) { DRV.sonBildirilen = DRV.mesaj; bildir(DRV.mesaj); }
   if (!DRV.mesaj) DRV.sonBildirilen = '';
+  ortakPanelCiz();
 }
 async function driveYeniYukle() {
   const m = driveMeta();
@@ -1845,7 +1868,7 @@ function driveBilgi() {
 }
 function driveKes() {
   modalAc("Drive bağlantısı kesilsin mi?",
-    `<p>Otomatik yedekleme durur. Drive'daki yedekleriniz silinmez, bu cihazdaki verileriniz de yerinde kalır.</p>`,
+    `<p>Otomatik yedekleme durur. Drive'daki yedekleriniz silinmez, bu cihazdaki verileriniz de yerinde kalır.</p>${driveMeta().ortak ? '<p><b>Ortak dosyadan da ayrılırsınız.</b> Ekip arkadaşlarınız çalışmaya devam eder; tekrar bağlanınca “Ortak dosyaya katıl” ile dönebilirsiniz.</p>' : ''}`,
     [{ ad: 'Vazgeç', tik: modalKapat }, { ad: 'Bağlantıyı kes', sinif: 'btn-tehlike', tik: () => {
       const t = DRV.jeton;
       if (t && gisHazir()) { try { google.accounts.oauth2.revoke(t, () => {}); } catch (e) {} }
@@ -1866,8 +1889,11 @@ function driveBaslat() {
   });
   setInterval(() => {   /* IndexedDB değişikliklerinin olayı yok: açıkken arada bir bakılır */
     if (document.visibilityState !== 'visible' || !driveMeta().bagli) return;
-    if (driveJetonGecerli()) { if (DRV.durum === 'bagli' && !DRV.calisiyor) driveEsitle('degisim'); } else driveBekleyenKontrol();
-  }, 45000);
+    if (!driveJetonGecerli()) return driveBekleyenKontrol();
+    if (DRV.calisiyor) return;
+    if (driveMeta().ortak) { if (['bagli', 'sira', 'yeni'].includes(DRV.durum)) driveEsitle('aralik'); }   /* ortakta başkasının değişikliği ve sıra da izlenir */
+    else if (DRV.durum === 'bagli') driveEsitle('degisim');
+  }, 30000);
   if (!m.bagli) return driveDurum('kapali', '');
   let j = null; try { j = JSON.parse(sessionStorage.getItem(K_DRIVE_JETON) || 'null'); } catch (e) {}
   if (j && j.t && j.bitis > Date.now() + 30000) {
@@ -1898,6 +1924,7 @@ function driveTanitimPlanla() {
   setTimeout(dene, 3000);
 }
 function driveTanitimGoster() {
+  DRV.tanitimBuAcilista = true;   /* ortak çalışma tanıtımı aynı açılışta üst üste binmesin */
   const t = DEPO.oku(K_DRIVE_TANITIM, {}) || {}; t.n = (t.n || 0) + 1; DEPO.yaz(K_DRIVE_TANITIM, t);
   const b = document.createElement('div');
   b.id = 'drive-tanitim'; b.className = 'drive-tanitim'; b.setAttribute('role', 'status');
@@ -1928,6 +1955,467 @@ function driveSatiriGoster() {
   const bitir = () => { clearTimeout(zz); el.classList.remove('vurgu'); ok.remove(); document.removeEventListener('pointerdown', bitir, true); };
   const zz = setTimeout(bitir, 10000);
   setTimeout(() => document.addEventListener('pointerdown', bitir, true), 800);
+}
+
+/* =====================================================================
+   6c) ORTAK ÇALIŞMA — 2-3 kişi aynı verilerle çalışır (sırayla düzenleme).
+   Bir kişi "Ortak Veri" dosyasını oluşturup e-postayla paylaşır; diğerleri Google'ın
+   dosya seçme ekranından bu dosyayı bir kez seçerek katılır (drive.file izni yeter).
+   Dosyanın "properties" alanında (dosyaya erişen herkes görür):
+     oa=ortak · hash=içerik özeti · kim=son kaydeden · kilit="cihazNo|bitişMs|ad" (sıra kimde)
+   Sıra son değişiklikten 3 dakika sonra kendiliğinden düşer; değişiklik yaptıkça uzar.
+   Kişisel yedeğin bilgileri m.kisisel'de saklanır, ortaktan ayrılınca geri döner.
+   ===================================================================== */
+const PICKER_ANAHTAR = 'AIzaSyASeIJLiN3HKKmDjsdemCw2J4Az427k1XE';   /* yalnızca okul-asistani.com.tr ve Picker API ile sınırlı */
+const PICKER_PROJE = '434853684394';
+const ORTAK_SIRA_SURE = 3 * 60000;
+const ORTAK_AD = 'Okul Asistanı — Ortak Veri.json';
+const K_ORTAK_TANITIM = 'okulAsistani_driveOrtakTanitim';   /* cihaza özgü; "okulAsistani_drive" ile başladığı için yedeğe girmez */
+
+function ortakCihazNo() {
+  const m = driveMeta();
+  if (!m.cihazNo) { m.cihazNo = Math.random().toString(36).slice(2, 10); driveMetaYaz(m); }
+  return m.cihazNo;
+}
+function ortakKisaAd() {
+  const m = driveMeta(), ad = (m.ad || (m.email || '').split('@')[0] || 'Bir kullanıcı').trim();
+  return ad.replace(/\|/g, ' ').slice(0, 30);
+}
+function kilitCoz(s) {
+  const p = String(s || '').split('|');
+  if (p.length < 3 || !p[0]) return null;
+  return { cihaz: p[0], bitis: Number(p[1]) || 0, ad: p.slice(2).join('|') || 'Bir kullanıcı' };
+}
+const kilitYaz = () => ortakCihazNo() + '|' + (Date.now() + ORTAK_SIRA_SURE) + '|' + ortakKisaAd();
+function ortakSiraBende() { const k = DRV.kilit; return !!(k && k.cihaz === driveMeta().cihazNo && k.bitis > Date.now()); }
+function ortakSiraBaskasinda() { const k = DRV.kilit; return !!(k && k.cihaz !== driveMeta().cihazNo && k.bitis > Date.now()) ? k : null; }
+const dakikaKaldi = bitis => Math.max(1, Math.ceil((bitis - Date.now()) / 60000));
+
+async function ortakDosyaBilgi(id) {
+  return (await dApi(`files/${id}?fields=id,name,modifiedTime,trashed,properties,capabilities(canEdit,canShare),owners(displayName,emailAddress)`)).json();
+}
+
+/* ---------- eşitleme ---------- */
+async function ortakEsitle(neden) {
+  if (DRV.calisiyor) { DRV.tekrar = neden; return; }
+  DRV.calisiyor = true; clearTimeout(DRV.zaman);
+  const oncekiSira = DRV.durum === 'sira';
+  try {
+    ortakCihazNo();
+    const m = driveMeta(), o = m.ortak;
+    const ayrilis = neden === 'gizlendi' || neden === 'birak';
+    const yerel = await driveYerel(ayrilis || neden === 'elle');
+    if (m.geriYuklendi) { m.geriYuklendi = false; o.yerelHash = yerel.hash; driveMetaYaz(m); }
+    const yerelDegisti = yerel.hash !== o.yerelHash;
+    if (neden === 'degisim' && !yerelDegisti && !DRV.bekleyen) return driveDurum(DRV.durum === 'sira' || DRV.durum === 'yeni' ? DRV.durum : 'bagli', '');
+    const f = await ortakDosyaBilgi(o.id);
+    if (f.trashed) throw driveHatasi('erisim', 'Dosya silinmiş');
+    const p = f.properties || {}, dHash = p.hash || '';
+    DRV.kilit = kilitCoz(p.kilit); DRV.ortakSon = { kim: p.kim || '', zaman: f.modifiedTime };
+    o.duzenleyebilir = !(f.capabilities && f.capabilities.canEdit === false); driveMetaYaz(m);
+    DRV.uzak = null;
+    const driveDegisti = dHash !== o.uzakHash;
+    const baskasi = ortakSiraBaskasinda();
+    if (!yerelDegisti && !driveDegisti) {
+      DRV.bekleyen = false;
+      if (ayrilis && ortakSiraBende()) await ortakSirayiBirak(o.id);
+      return driveDurum(baskasi ? 'sira' : 'bagli', '');
+    }
+    /* "boş" = bu cihazda hiç kayıt yok (yalnız notlar bile olsa boş sayılmaz, sorulmadan üzerine yazılmaz) */
+    const bos = !Object.keys(yerel.yedek.veriler).length && !(yerel.yedek.indexedDB || []).length;
+    if (driveDegisti && (bos || !yerelDegisti)) {
+      if (bos || ['ilk', 'baglan', 'acilis', 'katil'].includes(neden)) return await ortakGeriYukle(f, m);
+      DRV.uzak = f; return driveDurum('yeni', '');   /* kullanım sırasında sayfa yenilenmesin: düğmeyle */
+    }
+    /* bu cihazda değişiklik var */
+    if (!o.duzenleyebilir) { DRV.bekleyen = true; return driveDurum('hata', 'Bu ortak dosyayı yalnızca görüntüleme yetkiniz var. Değişikliklerinizin ortak dosyaya gitmesi için paylaşan kişiden "Düzenleyen" yetkisi isteyin.'); }
+    if (baskasi) { DRV.bekleyen = true; driveDurum('sira', ''); return ortakSiraUyar(baskasi); }
+    if (driveDegisti) {
+      DRV.uzak = f; DRV.bekleyen = true; driveDurum('karar', '');
+      if (oncekiSira || !['degisim', 'gizlendi', 'aralik'].includes(neden)) ortakCakismaSor();
+      return;
+    }
+    if (!ortakSiraBende()) {   /* sırayı al; aynı anda isteyen olduysa ikinci okumada belli olur */
+      const k = kilitYaz();
+      await dApi(`files/${o.id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties: { kilit: k } }) });
+      await bekle(1500);
+      const f2 = await ortakDosyaBilgi(o.id), p2 = f2.properties || {};
+      DRV.kilit = kilitCoz(p2.kilit);
+      if ((p2.hash || '') !== o.uzakHash) { DRV.uzak = f2; DRV.bekleyen = true; driveDurum('karar', ''); return ortakCakismaSor(); }
+      const b2 = ortakSiraBaskasinda();
+      if (b2) { DRV.bekleyen = true; driveDurum('sira', ''); return ortakSiraUyar(b2); }
+    }
+    await ortakGonder(yerel, o.id, m, !ayrilis);
+    DRV.bekleyen = false;
+    driveDurum('bagli', '');
+  } catch (e) {
+    if (e.tur === 'jeton') { driveDurum('koptu', ''); driveBekleyenKontrol(); }
+    else if (e.tur === 'ag' || e.tur === 'gecici') { DRV.bekleyen = true; driveDurum('bagli', e.message + ' · biraz sonra yeniden denenecek'); driveSonra(60000, 'degisim'); }
+    else if (e.tur === 'erisim') driveDurum('hata', 'Ortak dosyaya ulaşılamıyor. Dosya silinmiş ya da sizinle paylaşımı kaldırılmış olabilir. Dosyayı paylaşan kişiye sorun ya da "Ortak dosyadan ayrıl" deyip kendi yedeğinizle devam edin.');
+    else driveDurum('hata', e.message || String(e));
+  } finally {
+    DRV.calisiyor = false;
+    if (DRV.tekrar) { const n = DRV.tekrar; DRV.tekrar = null; driveSonra(1500, n); }
+  }
+}
+async function ortakGonder(yerel, id, m, siraTut) {
+  driveDurum(DRV.durum === 'sira' ? 'bagli' : DRV.durum, 'Ortak dosyaya kaydediliyor…');
+  const kilit = siraTut ? kilitYaz() : '';
+  const meta = { properties: { oa: 'ortak', hash: yerel.hash, kim: ortakKisaAd(), kilit } };
+  await dYukle(meta, JSON.stringify(yerel.yedek), id);
+  const o = m.ortak; o.yerelHash = o.uzakHash = yerel.hash;
+  m.sonYukleme = Date.now(); driveMetaYaz(m);
+  DRV.kilit = kilitCoz(kilit); DRV.ortakSon = { kim: ortakKisaAd(), zaman: new Date().toISOString() };
+  if (m.sonGunluk !== bugunAdi()) {   /* kişisel güvence: ortak dosyanın günde bir kopyası kendi klasörünüzde, son 10 gün */
+    try {
+      await dApi(`files/${id}/copy?fields=id`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'OkulAsistani_Ortak_' + bugunAdi() + '.json', parents: [await dKlasor(m)], appProperties: { oa: 'gunluk' }, properties: { oa: '' } }) });
+      m.sonGunluk = bugunAdi(); driveMetaYaz(m);
+      await dTemizle('gunluk', DRIVE_GUNLUK);
+    } catch (e) {}
+  }
+}
+async function ortakSirayiBirak(id) {
+  const f = await ortakDosyaBilgi(id), k = kilitCoz((f.properties || {}).kilit);
+  if (k && k.cihaz === driveMeta().cihazNo)
+    await dApi(`files/${id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties: { kilit: '' } }) });
+  DRV.kilit = null;
+}
+async function ortakGeriYukle(f, m) {
+  const y = await dIndir(f.id);
+  if (!y || y.tur !== YEDEK_TUR || !y.veriler) throw driveHatasi('api', 'Ortak dosya okunamadı. Dosya bozulmuş olabilir.');
+  m.ortak.uzakHash = (f.properties && f.properties.hash) || ''; m.geriYuklendi = true; driveMetaYaz(m);
+  const kim = (f.properties && f.properties.kim) || y.cihaz || 'Ekip arkadaşınız';
+  modalAc('👥 Ortak dosyadaki son hâl getiriliyor', `<p><b>${kacis(kim)}</b> ${kacis(driveSaat(f.modifiedTime))} tarihinde güncelledi. Veriler bu cihaza getiriliyor, sayfa birazdan yenilenecek…</p>`, []);
+  await topluGeriYukle(y);
+}
+function ortakSiraUyar(k) {
+  const anahtar = k.cihaz + ':' + k.ad;
+  if (DRV.siraUyarildi === anahtar || $('modal').classList.contains('acik')) return;
+  DRV.siraUyarildi = anahtar;
+  modalAc('🔒 Şu an düzenleyen: ' + k.ad,
+    `<p><b>${kacis(k.ad)}</b> şu anda ortak dosyada çalışıyor. Aynı anda yalnızca bir kişi kaydedebilir ki kimsenin emeği silinmesin.</p>
+     <ul class="drive-bilgi">
+       <li>Siz çalışmaya <b>devam edebilirsiniz</b>. Yaptıklarınız bu cihazda güvende bekler.</li>
+       <li>${kacis(k.ad)} bitirince, en geç <b>${dakikaKaldi(k.bitis)} dakika</b> içinde sıra size geçer ve değişiklikleriniz kendiliğinden gönderilir.</li>
+       <li>İkiniz aynı yerde değişiklik yaptıysanız, sıra size gelince hangisinin kalacağını size soracağız.</li>
+     </ul>`,
+    [{ ad: 'Anladım', sinif: 'btn-dolu', tik: modalKapat }]);
+}
+function ortakCakismaSor() {
+  const f = DRV.uzak; if (!f) return;
+  const kim = (f.properties && f.properties.kim) || 'Ekip arkadaşınız';
+  modalAc('Ortak dosyada sizden farklı değişiklikler var',
+    `<p>Siz bu cihazda çalışırken <b>${kacis(kim)}</b> de ortak dosyayı değiştirdi (${kacis(driveSaat(f.modifiedTime))}). İki değişiklik birleştirilemiyor; <b>hangisi kalsın?</b></p>
+     <ul class="drive-bilgi">
+       <li><b>Ortak dosyadakini al:</b> ${kacis(kim)} tarafından kaydedilen hâl bu cihaza gelir.</li>
+       <li><b>Benimkini gönder:</b> sizin hâliniz ortak dosyaya yazılır, herkes onu görür.</li>
+     </ul>
+     <p style="font-size:13px;color:var(--soluk)">Hangisini seçerseniz seçin diğeri silinmez: Drive'ınızdaki “Okul Asistanı Yedekleri” klasörüne “Çakışma” adlı bir kopya olarak kaydedilir. Yanlış seçerseniz oradan geri dönebilirsiniz.</p>`,
+    [{ ad: 'Sonra karar ver', tik: () => { modalKapat(); driveCiz(); } },
+     { ad: 'Benimkini gönder', sinif: 'btn-hayalet', tik: () => ortakCakismaSec('yerel') },
+     { ad: 'Ortak dosyadakini al', sinif: 'btn-dolu', tik: () => ortakCakismaSec('drive') }]);
+}
+async function ortakCakismaSec(secim) {
+  $('modal-btn').innerHTML = '<span style="font-size:13px;color:var(--soluk)">İşleniyor…</span>';
+  const m = driveMeta(), o = m.ortak;
+  try {
+    const f = await ortakDosyaBilgi(o.id);
+    if (secim === 'yerel') {
+      const b = (() => { DRV.kilit = kilitCoz((f.properties || {}).kilit); return ortakSiraBaskasinda(); })();
+      if (b) { modalKapat(); driveDurum('sira', ''); DRV.siraUyarildi = ''; return ortakSiraUyar(b); }
+      const eski = await dApi(`files/${o.id}?alt=media`).then(r => r.text());
+      await driveCakismaKopyasi(m, eski, 'ortak-dosya');
+      const yerel = await driveYerel(true);
+      await ortakGonder(yerel, o.id, m, true);
+      DRV.uzak = null; DRV.bekleyen = false; modalKapat(); driveDurum('bagli', ''); bildir('👥 Sizin hâliniz ortak dosyaya kaydedildi');
+    } else {
+      const yerel = await driveYerel(true);
+      await driveCakismaKopyasi(m, JSON.stringify(yerel.yedek), 'bu-cihaz');
+      await ortakGeriYukle(f, m);
+    }
+  } catch (e) {
+    modalAc('İşlem tamamlanamadı', `<p>${kacis(e.message || e)}</p><p>Biraz sonra tekrar deneyin.</p>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: () => { modalKapat(); driveCiz(); } }]);
+    if (e.tur === 'jeton') driveDurum('koptu', '');
+  }
+}
+function ortakDuzenlemeBitir() { bildir('Değişiklikler kaydediliyor, sıra bırakılıyor…'); driveEsitle('birak').then(() => { if (!ortakSiraBende()) bildir('✓ Sıra bırakıldı. Ekip arkadaşlarınız artık kaydedebilir.'); }); }
+async function ortakYeniYukle() { const m = driveMeta(); try { if (DRV.uzak) await ortakGeriYukle(DRV.uzak, m); } catch (e) { driveDurum(e.tur === 'jeton' ? 'koptu' : 'hata', e.message); } }
+
+/* ---------- ortak dosya oluşturma ve davet ---------- */
+function ortakDriveGerekli() {
+  if (!driveMeta().bagli) { driveBilgi(); return true; }
+  if (!driveJetonGecerli()) { bildir('Önce Drive bağlantısını yenileyin: "Yeniden bağlan"a dokunun.'); driveBaglanTik(false); return true; }
+  return false;
+}
+function ortakOlusturSor() {
+  if (ortakDriveGerekli()) return;
+  modalAc('👥 Ortak dosya oluşturulsun mu?',
+    `<p>Bu cihazdaki <b>şu anki verileriniz</b> (İdare, Öğretmen ve diğer uygulamalar) Drive'ınızda <b>“${kacis(ORTAK_AD)}”</b> adlı bir dosyaya kopyalanır.</p>
+     <ul class="drive-bilgi">
+       <li>Sonra davet ettiğiniz kişiler bu dosyaya katılır ve hepiniz <b>aynı verilerle</b> çalışırsınız.</li>
+       <li>Kişisel yedekleriniz silinmez, Drive'ınızda durmaya devam eder.</li>
+       <li>Dosya sizin Drive'ınızda durur. Kimin göreceğine <b>siz karar verirsiniz</b>.</li>
+     </ul>
+     <div class="uyari" style="margin-top:10px">Dosyada personel ve öğrenci bilgileri bulunur. Yalnızca okulunuzda bu bilgileri görmesi gereken kişileri davet edin.</div>`,
+    [{ ad: 'Vazgeç', tik: modalKapat }, { ad: 'Oluştur', sinif: 'btn-dolu', tik: ortakOlustur }]);
+}
+async function ortakOlustur() {
+  $('modal-btn').innerHTML = '<span style="font-size:13px;color:var(--soluk)">Oluşturuluyor…</span>';
+  try {
+    ortakCihazNo();
+    const m = driveMeta();
+    const yerel = await driveYerel(true);
+    const r = await dYukle({ name: ORTAK_AD, mimeType: 'application/json', description: 'Okul Asistanı ortak verisi (okul-asistani.com.tr). Ekip arkadaşlarınızla "Düzenleyen" olarak paylaşın.',
+      parents: [await dKlasor(m)], properties: { oa: 'ortak', hash: yerel.hash, kim: ortakKisaAd(), kilit: '' } }, JSON.stringify(yerel.yedek));
+    m.kisisel = { dosyaId: m.dosyaId || '', sonHash: m.sonHash || '', sonDriveZaman: m.sonDriveZaman || '' };
+    m.ortak = { id: r.id, ad: ORTAK_AD, sahip: true, sahipAd: ortakKisaAd(), yerelHash: yerel.hash, uzakHash: yerel.hash, duzenleyebilir: true };
+    driveMetaYaz(m);
+    DRV.kilit = null; driveDurum('bagli', '');
+    ortakDavetAc(true);
+  } catch (e) {
+    modalAc('Ortak dosya oluşturulamadı', `<p>${kacis(e.message || e)}</p><p>İnternet bağlantınızı kontrol edip tekrar deneyin.</p>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: modalKapat }]);
+  }
+}
+async function ortakDavetAc(yeni) {
+  const m = driveMeta(); if (!m.ortak) return;
+  if (ortakDriveGerekli()) return;
+  modalAc(yeni ? '✓ Ortak dosya hazır — şimdi arkadaşlarınızı davet edin' : '👥 Ortak dosyaya kişi ekle',
+    `<p>Birlikte çalışacağınız kişinin <b>Gmail adresini</b> yazın ve <b>Davet et</b>'e dokunun. Google ona bir e-posta gönderir.</p>
+     <div style="display:flex;gap:8px;margin:10px 0 4px"><input id="od-eposta" type="email" inputmode="email" autocomplete="off" placeholder="ornek@gmail.com" style="flex:1;min-width:0;height:42px;border:1px solid var(--cizgi2);border-radius:10px;padding:0 12px;font:inherit;font-size:15px"><button class="btn btn-dolu" id="od-davet" style="padding:0 16px">Davet et</button></div>
+     <div id="od-hata" style="font-size:12.5px;color:#b42318;min-height:18px"></div>
+     <p style="font-size:13px;margin:6px 0 4px"><b>Sonra arkadaşınız ne yapacak?</b> Kendi telefonunda okul-asistani.com.tr'yi açıp yukarıdaki <b>⌄ yedek ayrıntıları</b> düğmesine, sonra <b>“Ortak dosyaya katıl”</b>a dokunacak ve listeden bu dosyayı seçecek.</p>
+     <h4 style="margin:12px 0 6px;font-size:13px">Dosyaya erişebilenler</h4><div id="od-liste" style="font-size:13px;color:var(--soluk)">Yükleniyor…</div>`,
+    [{ ad: 'Bitti', sinif: 'btn-hayalet', tik: modalKapat }]);
+  const gir = $('od-eposta'), btn = $('od-davet');
+  gir.oninput = () => { $('od-hata').textContent = ''; };
+  gir.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); btn.click(); } };
+  btn.onclick = async () => {
+    const ep = gir.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ep)) { $('od-hata').textContent = 'Geçerli bir e-posta adresi yazın (örnek: ad.soyad@gmail.com).'; gir.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Gönderiliyor…';
+    try {
+      const mesaj = `${ortakKisaAd()} sizi Okul Asistanı ortak verisine davet etti. Katılmak için okul-asistani.com.tr adresini açın, ana sayfada yedek ayrıntılarına (⌄) dokunun ve "Ortak dosyaya katıl"ı seçip bu dosyayı işaretleyin.`;
+      await dApi(`files/${m.ortak.id}/permissions?sendNotificationEmail=true&emailMessage=${encodeURIComponent(mesaj)}&fields=id`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'user', role: 'writer', emailAddress: ep }) });
+      gir.value = ''; bildir('✉️ Davet gönderildi: ' + ep); ortakErisimListele();
+    } catch (e) {
+      $('od-hata').textContent = e.tur === 'api' && /invalid|bad request|400/i.test(e.message) ? 'Bu adrese davet gönderilemedi. Adresin bir Google hesabı olduğundan emin olun.' : (e.message || 'Davet gönderilemedi.');
+    }
+    btn.disabled = false; btn.textContent = 'Davet et';
+  };
+  setTimeout(() => gir.focus(), 50);
+  ortakErisimListele();
+}
+async function ortakErisimListele() {
+  const el = $('od-liste'); if (!el) return;
+  const m = driveMeta();
+  try {
+    const r = await (await dApi(`files/${m.ortak.id}/permissions?fields=permissions(id,emailAddress,displayName,role,type)`)).json();
+    const l = (r.permissions || []).filter(p => p.type === 'user');
+    const rol = { owner: 'Sahibi', writer: 'Düzenleyen', commenter: 'Yorumcu', reader: 'Görüntüleyen' };
+    el.innerHTML = l.map(p => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--cizgi)"><div style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis"><b style="color:var(--metin)">${kacis(p.displayName || p.emailAddress || '')}</b><br><span style="font-size:12px">${kacis(p.emailAddress || '')} · ${kacis(rol[p.role] || p.role)}</span></div>${p.role !== 'owner' ? `<button class="btn btn-hayalet" style="padding:5px 10px;font-size:12px" data-izin="${kacis(p.id)}" data-ad="${kacis(p.emailAddress || p.displayName || '')}">Kaldır</button>` : ''}</div>`).join('') || 'Henüz kimse davet edilmedi.';
+    el.querySelectorAll('[data-izin]').forEach(b => b.onclick = async () => {
+      if (b.dataset.onay !== '1') { b.dataset.onay = '1'; b.textContent = 'Emin misiniz?'; return; }
+      b.disabled = true;
+      try { await dApi(`files/${m.ortak.id}/permissions/${encodeURIComponent(b.dataset.izin)}`, { method: 'DELETE' }); bildir(b.dataset.ad + ' artık ortak dosyayı göremez'); }
+      catch (e) { bildir('Kaldırılamadı: ' + (e.message || e)); }
+      ortakErisimListele();
+    });
+  } catch (e) { el.textContent = 'Liste alınamadı. ' + (e.message || ''); }
+}
+
+/* ---------- ortak dosyaya katılma (Google'ın dosya seçme ekranı) ---------- */
+function pickerYukle() {
+  if (window.google && google.picker) return Promise.resolve();
+  if (DRV.picker) return DRV.picker;
+  DRV.picker = new Promise((ok, hata) => {
+    const bitti = () => gapi.load('picker', { callback: ok, onerror: () => { DRV.picker = null; hata(new Error('Dosya seçme ekranı yüklenemedi.')); } });
+    if (window.gapi) return bitti();
+    const s = document.createElement('script');
+    s.src = 'https://apis.google.com/js/api.js'; s.async = true;
+    s.onload = bitti;
+    s.onerror = () => { DRV.picker = null; s.remove(); hata(new Error('Google dosya seçme ekranına ulaşılamadı. İnternet bağlantınızı kontrol edin.')); };
+    document.head.appendChild(s);
+  });
+  return DRV.picker;
+}
+function ortakKatilSor() {
+  if (ortakDriveGerekli()) return;
+  pickerYukle().catch(() => {});
+  modalAc('👥 Ortak dosyaya katıl',
+    `<ol class="drive-bilgi" style="padding-left:20px">
+       <li>Sizi davet eden kişinin size bir <b>e-posta</b> göndermiş olması gerekir (konu: “… sizinle bir dosya paylaştı”).</li>
+       <li><b>Dosyayı seç</b>'e dokununca Google'ın dosya listesi açılır. Üstteki <b>“Benimle paylaşılanlar”</b> sekmesinde <b>“${kacis(ORTAK_AD)}”</b> dosyasına dokunun ve <b>Seç</b>'e basın.</li>
+     </ol>
+     <div class="uyari" style="margin-top:10px">Katıldığınızda bu cihazdaki veriler <b>ortak dosyadakilerle değiştirilir</b>. Şu anki verileriniz silinmez; Drive'ınızda “Çakışma” adlı bir kopya olarak saklanır.</div>`,
+    [{ ad: 'Vazgeç', tik: modalKapat }, { ad: 'Dosyayı seç', sinif: 'btn-dolu', tik: ortakPickerAc }]);
+}
+async function ortakPickerAc() {
+  try {
+    if (!driveJetonGecerli()) { modalKapat(); return ortakDriveGerekli(); }
+    await pickerYukle();
+    modalKapat();
+    const paylasilan = new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes('application/json').setOwnedByMe(false).setIncludeFolders(false);
+    const tum = new google.picker.DocsView(google.picker.ViewId.DOCS).setMimeTypes('application/json').setIncludeFolders(true);
+    const p = new google.picker.PickerBuilder()
+      .addView(paylasilan).addView(tum)
+      .setOAuthToken(DRV.jeton).setDeveloperKey(PICKER_ANAHTAR).setAppId(PICKER_PROJE)
+      .setOrigin(location.protocol + '//' + location.host).setLocale('tr')
+      .setTitle('“' + ORTAK_AD + '” dosyasını seçin')
+      .setCallback(d => { if (d[google.picker.Response.ACTION] === google.picker.Action.PICKED) ortakSecildi(d[google.picker.Response.DOCUMENTS][0][google.picker.Document.ID]); })
+      .build();
+    p.setVisible(true);
+  } catch (e) {
+    modalAc('Dosya seçme ekranı açılamadı', `<p>${kacis(e.message || e)}</p>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: modalKapat }]);
+  }
+}
+async function ortakSecildi(id) {
+  modalAc('👥 Ortak dosya kontrol ediliyor…', '<p>Lütfen bekleyin.</p>', []);
+  try {
+    const f = await ortakDosyaBilgi(id), p = f.properties || {};
+    if (p.oa !== 'ortak') {
+      return modalAc('Bu dosya ortak veri dosyası değil', `<p>Seçtiğiniz dosya (<b>${kacis(f.name || '')}</b>) bir Okul Asistanı ortak veri dosyası değil.</p><p>Doğru dosyanın adı <b>“${kacis(ORTAK_AD)}”</b>. Listede göremiyorsanız sizi davet eden kişiden davetin gelip gelmediğini kontrol etmesini isteyin.</p>`,
+        [{ ad: 'Kapat', tik: modalKapat }, { ad: 'Başka dosya seç', sinif: 'btn-dolu', tik: ortakPickerAc }]);
+    }
+    if (f.capabilities && f.capabilities.canEdit === false)
+      return modalAc('Bu dosyada yalnızca görüntüleme yetkiniz var', `<p>Ortak çalışmak için dosyayı paylaşan kişinin size <b>“Düzenleyen”</b> yetkisi vermesi gerekir. Ondan bunu isteyip tekrar deneyin.</p>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: modalKapat }]);
+    ortakCihazNo();
+    const m = driveMeta();
+    const sahip = (f.owners && f.owners[0] && (f.owners[0].displayName || f.owners[0].emailAddress)) || 'Paylaşan kişi';
+    const yerel = await driveYerel(true);
+    if (Object.keys(yerel.yedek.veriler).length || (yerel.yedek.indexedDB || []).length) await driveCakismaKopyasi(m, JSON.stringify(yerel.yedek), 'katilmadan-once');
+    m.kisisel = { dosyaId: m.dosyaId || '', sonHash: m.sonHash || '', sonDriveZaman: m.sonDriveZaman || '' };
+    m.ortak = { id: f.id, ad: f.name || ORTAK_AD, sahip: false, sahipAd: sahip, yerelHash: '', uzakHash: '', duzenleyebilir: true };
+    driveMetaYaz(m);
+    if (!p.hash) { modalKapat(); driveDurum('bagli', ''); return bildir('👥 Ortak dosyaya katıldınız'); }
+    await ortakGeriYukle(f, m);
+  } catch (e) {
+    modalAc('Katılınamadı', `<p>${kacis(e.tur === 'erisim' ? 'Bu dosyaya ulaşılamıyor. Paylaşan kişiden sizi tekrar davet etmesini isteyin.' : (e.message || e))}</p>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: modalKapat }]);
+  }
+}
+function ortakAyrilSor() {
+  const m = driveMeta(); if (!m.ortak) return;
+  modalAc('Ortak dosyadan ayrılınsın mı?',
+    `<ul class="drive-bilgi">
+       <li>Bu cihazdaki veriler <b>yerinde kalır</b>; kendi kişisel Drive yedeğinizle devam edersiniz.</li>
+       <li>Ortak dosya <b>silinmez</b>; ekip arkadaşlarınız onunla çalışmaya devam eder.</li>
+       ${m.ortak.sahip ? '<li>Dosya sizin Drive\'ınızda durur. Kimsenin görmesini istemiyorsanız önce “Kişi ekle” ekranından erişimleri kaldırın.</li>' : '<li>Tekrar katılmak isterseniz “Ortak dosyaya katıl” ile dosyayı yeniden seçebilirsiniz.</li>'}
+     </ul>`,
+    [{ ad: 'Vazgeç', tik: modalKapat }, { ad: 'Ayrıl', sinif: 'btn-tehlike', tik: ortakAyril }]);
+}
+async function ortakAyril() {
+  const m = driveMeta(); if (!m.ortak) return modalKapat();
+  try { if (ortakSiraBende() && driveJetonGecerli()) await ortakSirayiBirak(m.ortak.id); } catch (e) {}
+  const k = m.kisisel || {};
+  m.dosyaId = k.dosyaId || ''; m.sonHash = k.sonHash || ''; m.sonDriveZaman = k.sonDriveZaman || '';
+  delete m.ortak; delete m.kisisel; driveMetaYaz(m);
+  DRV.kilit = null; DRV.uzak = null; DRV.bekleyen = false;
+  modalKapat(); driveDurum('bagli', ''); bildir('Ortak dosyadan ayrıldınız; kendi yedeğinizle devam ediyorsunuz');
+  driveEsitle('elle');
+}
+
+/* ---------- ekran: başlıktaki düğme ve yedek panelindeki "Ortak çalışma" bölümü ---------- */
+function ortakCiz(el, yp, m, d, msj, kes, hesap, son) {
+  const o = m.ortak, k = DRV.kilit, baskasi = ortakSiraBaskasinda(), bende = ortakSiraBende();
+  let chip = '', ayrinti = '';
+  if (d === 'koptu') {
+    chip = `<button class="hy-chip" onclick="driveBaglanTik(false)"><span class="hy-nokta turuncu"></span>👥 Yeniden bağlan</button>`;
+    ayrinti = `<div><b>Drive bağlantısı kesildi.</b> Değişiklikleriniz bu cihazda bekliyor; bağlanınca ortak dosyaya gönderilir.</div>${hesap}${msj}<div class="yp-satir" style="margin-top:6px"><button class="yp-link" onclick="driveBaglanTik(false)">Yeniden bağlan</button>${kes}</div>`;
+  } else if (d === 'sira' && baskasi) {
+    chip = `<button class="hy-chip" onclick="DRV.siraUyarildi='';ortakSiraUyar(DRV.kilit)"><span class="hy-nokta turuncu"></span>🔒 ${kacis(baskasi.ad)} düzenliyor</button>`;
+    ayrinti = `<div><b>Şu an ${kacis(baskasi.ad)} düzenliyor.</b> En geç ${dakikaKaldi(baskasi.bitis)} dk içinde sıra size geçer.</div>${DRV.bekleyen ? '<div class="yp-uyari">Değişiklikleriniz bu cihazda bekliyor.</div>' : ''}${hesap}<div class="yp-satir" style="margin-top:6px">${kes}</div>`;
+  } else if (d === 'yeni') {
+    const kim = (DRV.uzak && DRV.uzak.properties && DRV.uzak.properties.kim) || 'Ekip arkadaşınız';
+    chip = `<button class="hy-chip" onclick="ortakYeniYukle()"><span class="hy-nokta mavi"></span>👥 Yeni değişiklik · Getir</button>`;
+    ayrinti = `<div><b>${kacis(kim)} ortak dosyayı güncelledi.</b></div><div class="yp-soluk">Bu cihazda değişiklik yapmadınız; getirmek güvenli.</div><div class="yp-satir" style="margin-top:6px"><button class="yp-link" onclick="ortakYeniYukle()">Getir</button>${kes}</div>`;
+  } else if (d === 'karar') {
+    chip = `<button class="hy-chip" onclick="ortakCakismaSor()"><span class="hy-nokta turuncu"></span>👥 Seçim bekliyor</button>`;
+    ayrinti = `<div><b>Ortak dosyada sizden farklı değişiklik var.</b></div><div class="yp-soluk">Hangisinin kalacağını seçin.</div><div class="yp-satir" style="margin-top:6px"><button class="yp-link" onclick="ortakCakismaSor()">Seç</button>${kes}</div>`;
+  } else if (d === 'hata') {
+    chip = `<button class="hy-chip" onclick="driveEsitle('elle')" title="${kacis(DRV.mesaj || '')}"><span class="hy-nokta kirmizi"></span>👥 Sorun var · Tekrar dene</button>`;
+    ayrinti = `<div><b>Ortak dosyaya kaydedilemedi.</b></div>${msj}<div class="yp-satir" style="margin-top:6px"><button class="yp-link" onclick="driveEsitle('elle')">Tekrar dene</button><button class="yp-link" onclick="ortakAyrilSor()">Ortak dosyadan ayrıl</button></div>`;
+  } else {
+    const ek = DRV.mesaj ? ' · ' + (DRV.mesaj.length > 26 ? 'kaydediliyor…' : DRV.mesaj) : bende ? ' · sıra sizde' : (m.sonYukleme ? ' · ' + driveSaat(m.sonYukleme) : '');
+    chip = `<button class="hy-chip" onclick="yedekPaneli()" title="${kacis(m.email || '')}"><span class="hy-nokta yesil"></span>👥 Ortak${kacis(ek)}</button>`;
+    ayrinti = `<div><span class="hy-nokta yesil" style="display:inline-block;margin-right:6px"></span><b>Ortak dosyaya bağlı</b>${son ? ' · ' + kacis(son.toLowerCase()) : ''}</div>${hesap}${msj}<div class="yp-satir" style="margin-top:6px">${kes}</div>`;
+  }
+  el.innerHTML = chip;
+  if (yp) yp.innerHTML = ayrinti;
+  ortakPanelCiz();
+}
+function ortakPanelCiz() {
+  const el = $('yp-ortak'); if (!el) return;
+  const m = driveMeta(), d = DRV.durum;
+  const nasil = `<button class="yp-link" onclick="ortakRehber()">Nasıl çalışır?</button>`;
+  if (d === 'gizli' || d === 'adres') { el.innerHTML = `<div class="yp-soluk">Ortak çalışma okul-asistani.com.tr adresinde kullanılabilir.</div>`; return; }
+  if (!m.ortak) {
+    const bagli = !!m.bagli;
+    el.innerHTML = `<div style="margin-bottom:6px">Okulunuzda 2–3 kişi (ör. müdür ve müdür yardımcısı) <b>aynı verilerle</b> çalışabilir.</div>
+      <ol class="yp-adim">
+        <li class="${bagli ? 'tamam' : 'simdi'}">Google Drive'a bağlanın ${bagli ? '✓' : `<button class="yp-link" onclick="driveBilgi()">Bağlan</button>`}</li>
+        <li class="${bagli ? 'simdi' : ''}"><b>Bir kişi</b> ortak dosyayı oluşturup arkadaşlarını davet eder ${bagli ? `<button class="yp-link" onclick="ortakOlusturSor()">Ortak dosya oluştur</button>` : ''}</li>
+        <li class="${bagli ? 'simdi' : ''}"><b>Diğerleri</b> davet e-postası gelince katılır ${bagli ? `<button class="yp-link" onclick="ortakKatilSor()">Ortak dosyaya katıl</button>` : ''}</li>
+      </ol><div class="yp-satir">${nasil}</div>`;
+    return;
+  }
+  const o = m.ortak, baskasi = ortakSiraBaskasinda(), bende = ortakSiraBende(), s = DRV.ortakSon;
+  let durum;
+  if (d === 'koptu') durum = '⚠️ Drive bağlantısı kesildi. Yaptıklarınız bu cihazda bekliyor.';
+  else if (baskasi) durum = `🔒 Şu an <b>${kacis(baskasi.ad)}</b> düzenliyor. En geç ${dakikaKaldi(baskasi.bitis)} dk içinde sıra size geçer.`;
+  else if (bende) durum = `✏️ <b>Sıra sizde.</b> Değişiklikleriniz kaydedildikçe herkes görür.`;
+  else if (d === 'yeni') durum = `🔄 Ortak dosyada yeni değişiklik var. <button class="yp-link" onclick="ortakYeniYukle()">Getir</button>`;
+  else if (d === 'karar') durum = `⚠️ Sizden farklı değişiklik var. <button class="yp-link" onclick="ortakCakismaSor()">Seç</button>`;
+  else durum = '✓ Ortak dosyaya bağlısınız. Şu an kimse düzenlemiyor.';
+  const son = s && s.kim ? `<div class="yp-soluk">Son kaydeden: ${kacis(s.kim)}${s.zaman ? ' · ' + kacis(driveSaat(s.zaman)) : ''}</div>` : '';
+  el.innerHTML = `<div>${durum}</div>${DRV.bekleyen && !bende ? '<div class="yp-uyari">Kaydedilmeyi bekleyen değişiklikleriniz var.</div>' : ''}${son}
+    <div class="yp-soluk">${o.sahip ? 'Dosyayı siz oluşturdunuz.' : 'Dosyayı paylaşan: ' + kacis(o.sahipAd || '')}</div>
+    <div class="yp-satir" style="margin-top:6px">${bende ? '<button class="yp-link" onclick="ortakDuzenlemeBitir()">Düzenlemeyi bitir</button>' : ''}<button class="yp-link" onclick="ortakDavetAc(false)">Kişi ekle</button>${nasil}<button class="yp-link" onclick="ortakAyrilSor()">Ortak dosyadan ayrıl</button></div>`;
+}
+
+/* ---------- acemi kullanıcı için rehber ve 2 kez gösterilen tanıtım ---------- */
+function ortakRehber() {
+  modalAc('👥 Ortak çalışma — adım adım',
+    `<div class="ortak-rehber">
+      <p><b>Ne işe yarar?</b> Okulunuzda birkaç kişi aynı nöbet çizelgesini, aynı personel listesini, aynı evrakları görür ve günceller. Herkes kendi telefonundan ya da bilgisayarından girer.</p>
+      <h4>1. Herkes Google Drive'a bağlanır</h4>
+      <p>Ana sayfada üstteki <b>☁️ Drive ile yedekle</b> düğmesine dokunun, Google hesabınızı seçin ve izin verin.</p>
+      <h4>2. Bir kişi ortak dosyayı oluşturur</h4>
+      <p>Genellikle verileri en güncel olan kişi (ör. müdür yardımcısı) yapar: yukarıdaki <b>⌄</b> düğmesi → <b>Ortak dosya oluştur</b>. Ardından açılan ekranda arkadaşlarının <b>Gmail adresini</b> yazıp <b>Davet et</b>'e dokunur.</p>
+      <h4>3. Diğerleri katılır</h4>
+      <p>Davet edilen kişiye Google'dan e-posta gelir. Sonra siteyi açıp <b>⌄</b> düğmesi → <b>Ortak dosyaya katıl</b> → <b>Dosyayı seç</b>'e dokunur ve listeden “${kacis(ORTAK_AD)}” dosyasını seçer.</p>
+      <h4>Aynı anda iki kişi düzenlerse?</h4>
+      <p>Aynı anda <b>bir kişi</b> kaydedebilir. Biri çalışırken diğerleri “🔒 Ahmet düzenliyor” yazısını görür ama çalışmaya devam edebilir; yaptıkları kendi cihazında bekler. Düzenleyen kişi <b>3 dakika</b> hiçbir değişiklik yapmazsa ya da sayfayı kapatırsa sıra kendiliğinden diğerine geçer.</p>
+      <h4>İnternet giderse?</h4>
+      <p>Hiçbir şey kaybolmaz. Her şey önce cihazınıza kaydedilir; bağlantı gelince ortak dosyaya gönderilir. Bu arada başkası da değişiklik yaptıysa hangisinin kalacağını size sorarız, diğeri yedek olarak saklanır.</p>
+      <h4>Dikkat</h4>
+      <p>Ortak dosyada personel ve öğrenci bilgileri bulunur. Yalnızca bu bilgileri görmesi gereken okul çalışanlarını davet edin. Ayrılan bir çalışanı <b>Kişi ekle</b> ekranından <b>Kaldır</b>'a dokunarak çıkarın.</p>
+    </div>`,
+    [{ ad: 'Kapat', tik: modalKapat }, { ad: 'Şimdi başla', sinif: 'btn-dolu', tik: () => { modalKapat(); if (aktifGorunum !== 'ana') git('#/'); setTimeout(() => { yedekPaneli(true); const k = document.querySelector('.yp-ortak-kutu'); if (k) k.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150); } }]);
+}
+function ortakTanitimPlanla() {
+  if (!DRIVE_ISTEMCI || !driveAdresUygun() || !DRIVE_ILK_ANA) return;
+  const t = DEPO.oku(K_ORTAK_TANITIM, {}) || {};
+  if ((t.n || 0) >= 2 || driveMeta().ortak) return;
+  let deneme = 0;
+  const dene = () => {
+    if (DRV.tanitimBuAcilista || $('drive-tanitim')) return;   /* Drive balonu bu açılışta çıktıysa bir sonraki açılışa kalır */
+    if (aktifGorunum !== 'ana') return;
+    const mesgul = $('modal').classList.contains('acik') || ($('nt-hat') && !$('nt-hat').hidden) || document.visibilityState !== 'visible';
+    if (mesgul) { if (++deneme < 40) setTimeout(dene, 3000); return; }
+    t.n = (t.n || 0) + 1; DEPO.yaz(K_ORTAK_TANITIM, t);
+    modalAc('👥 Yeni: Okul ekibinizle ortak çalışın',
+      `<p style="margin-top:0">Artık 2–3 kişi <b>aynı verilerle</b> çalışabilir. Örneğin müdür ve müdür yardımcısı aynı nöbet çizelgesini ve personel listesini görür.</p>
+       <div class="ortak-adimlar">
+         <div><span>1</span><div>Bir kişi <b>“Ortak dosya oluştur”</b> der.</div></div>
+         <div><span>2</span><div>Arkadaşlarının <b>e-posta adresini</b> yazıp davet eder.</div></div>
+         <div><span>3</span><div>Arkadaşları kendi telefonlarında <b>“Ortak dosyaya katıl”</b> der.</div></div>
+       </div>
+       <div class="ortak-not">🔒 Aynı anda <b>bir kişi</b> düzenler. O bitirince sıra diğerine geçer. Hiçbir değişiklik kaybolmaz.</div>
+       <p style="font-size:12.5px;color:var(--soluk);margin:10px 0 0">İsteğe bağlıdır. Kullanmazsanız site eskisi gibi çalışır. Google Drive hesabı gerekir.</p>`,
+      [{ ad: 'Tamam', tik: modalKapat }, { ad: 'Nasıl yapılır?', sinif: 'btn-dolu', tik: ortakRehber }]);
+  };
+  setTimeout(dene, 4500);
 }
 
 /* =====================================================================
@@ -2923,6 +3411,7 @@ window.addEventListener('hashchange', () => yonlendir());
 yonlendir();
 driveBaslat();
 driveTanitimPlanla();
+ortakTanitimPlanla();
 /* Arka plan tazeleme: sayfa çizildikten sonra, kullanıcıyı bekletmeden */
 setTimeout(adresDuyurusu, 700);
 setTimeout(async () => {
