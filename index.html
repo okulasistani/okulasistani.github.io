@@ -474,6 +474,19 @@ body.kurulu #kisayol-btn{display:none}
   .alt-cubuk button.aktif{color:var(--lacivert);background:#eef0f5}
   body.uygulama-modu .alt-cubuk{display:none}
   body.uygulama-modu .marka-ad{font-size:14px}
+  /* dar ekran / iPhone geniş yazı tipi: sağdaki düğmeler hep görünsün, marka adı gerekirse kısalsın */
+  .marka{flex-shrink:1;min-width:0}
+  .marka-ad{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media (max-width:440px){
+  .ust{gap:6px;padding:0 10px}
+  .marka{gap:8px}
+  .marka-ico{width:30px;height:30px}
+  .marka-ad{font-size:15px}
+  .tg-ust{width:36px;padding:0;justify-content:center}
+  .tg-ust span{display:none}
+  .ust-sag{gap:5px}
+  .ust-sag .ikon-btn{width:36px;height:36px}
 }
 </style>
 </head>
@@ -799,6 +812,7 @@ function uygulamalariAyarla(liste) {
       dosya: String(u.dosya), ico: u.ico || '🗂️', renk: u.renk || '#14213d',
       aciklama: String(u.aciklama || ''), tur: u.tur || 'standart',
       acFonksiyon: u.acFonksiyon || TUR_AC_FONKSIYONU[u.tur || 'standart'] || 'oaModulAc',
+      acKaydir: /^#[A-Za-z][\w-]*$/.test(u.acKaydir || '') ? u.acKaydir : '',   /* modül açılınca bu öğeye kaydır (ör. listenin altındaki proje ayrıntısı) */
       depoOnekleri: Array.isArray(u.depoOnekleri) ? u.depoOnekleri.map(String) : (BILINEN_DEPO_ONEKLERI[u.id] || [])
     });
   });
@@ -884,6 +898,28 @@ const OKUYUCULAR = {
         .map(m => ({ id: m.id, ico: OGR_MOD_ICO[m.id] || kIco, ad: m.ad, alt: [], acik: ilkSatir(ipucu[m.id]) })) };
     }).filter(k => k.moduller.length);
   },
+  /* MEB Projeleri: "const projects=[ {id:'…',name:'…',tags:[…],kategori:'…', … short:'…'" kayıtları.
+     Dosyaya dokunmadan proje listesi okunur; yeni proje eklenince arama kendiliğinden güncellenir. */
+  mebprojeleri(src) {
+    const bas = src.search(/const\s+projects\s*=\s*\[/);
+    if (bas < 0) return null;
+    const metin = src.slice(bas);
+    const kayitlar = metin.split(/\n\s*\{\s*id\s*:\s*'/).slice(1);
+    const al = (k, ad) => { const m = k.match(new RegExp(ad + "\\s*:\\s*'((?:[^'\\\\]|\\\\.)*)'")); return m ? m[1].replace(/\\'/g, "'") : ''; };
+    const kats = new Map();
+    kayitlar.forEach(k => {
+      const id = (k.match(/^([A-Za-z0-9_\-]+)'/) || [])[1];
+      const ad = al(k, 'name');
+      if (!id || !ad || !idGecerli(id)) return;
+      const kat = al(k, 'kategori') || 'Projeler';
+      const etiket = ((k.match(/tags\s*:\s*\[([^\]]*)\]/) || [])[1] || '').split(',').map(x => x.trim().replace(/^'|'$/g, '')).filter(Boolean);
+      if (!kats.has(kat)) kats.set(kat, []);
+      kats.get(kat).push({ id, ico: '🏆', ad, alt: etiket, acik: al(k, 'short') });
+    });
+    const KAT_ICO = { 'Belgelendirme & İSG': '🧼', 'Bilim & Araştırma': '🔬', 'Değerler & Kültür': '💛', 'Çevre & Sürdürülebilirlik': '🌿', 'Uluslararası': '🌍', 'Okuma & Dil': '📚', 'Aile & Esenlik': '👨‍👩‍👧' };
+    const l = [...kats].map(([ad, moduller]) => ({ ad, ico: KAT_ICO[ad] || '🏆', moduller }));
+    return l.length ? l : null;
+  },
   /* Yeni uygulamalar: <script type="application/json" id="okul-asistani-katalog"> bloğu */
   standart(src) {
     const m = src.match(/<script[^>]*id=["']okul-asistani-katalog["'][^>]*>([\s\S]*?)<\/script>/i);
@@ -920,7 +956,7 @@ function katalogTazele(appId) {
       const r = await fetch(u.dosya, { cache: 'no-cache' });
       if (!r.ok) return;
       const src = await r.text();
-      const okuyucu = OKUYUCULAR[u.tur] || OKUYUCULAR.standart;
+      const okuyucu = OKUYUCULAR[u.id] || OKUYUCULAR[u.tur] || OKUYUCULAR.standart;
       let kategoriler = okuyucu(src);
       if (!kategoriler && okuyucu !== OKUYUCULAR.standart) kategoriler = OKUYUCULAR.standart(src);
       const yeni = { anahtar, dosya: u.dosya, surum: surumBul(src), kategoriler: kategoriler || [], zaman: Date.now() };
@@ -1126,7 +1162,11 @@ function modulCalistir(appId, id, alt) {
     w[fn](id);
     const as = alt && (ALT_SEKMELER[appId] || {})[id];
     if (as) setTimeout(() => { try { if (typeof w[as[0]] === 'function') w[as[0]](alt); } catch (e) {} }, 120);
-    try { w.scrollTo(0, 0); } catch (e) {}
+    if (u.acKaydir) {   /* içerik yerleşirken kayabildiği için iki kez: başlık üstte, biraz pay bırakarak */
+      const kaydir = () => { try { const h = w.document.querySelector(u.acKaydir); if (!h) return w.scrollTo(0, 0); w.scrollTo(0, Math.max(0, h.getBoundingClientRect().top + w.scrollY - 12)); } catch (e) {} };
+      setTimeout(kaydir, 150); setTimeout(kaydir, 700);
+    }
+    else { try { w.scrollTo(0, 0); } catch (e) {} }
   } catch (e) {
     bildir('Modül otomatik açılamadı. Uygulama içindeki menüden seçebilirsiniz.');
   }

@@ -24,6 +24,8 @@
     "ad": "MEB Projeleri Asistanı",
     "kisaAd": "Projeler",
     "dosya": "mebprojeleri.html",
+    "acFonksiyon": "showDetail",
+    "acKaydir": "#detailPanel",
     "ico": "🏆",
     "renk": "#b0722a",
     "tur": "standart",
