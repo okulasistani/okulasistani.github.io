@@ -1,15 +1,16 @@
 {
-  "surum": "4.11.3",
-  "tarih": "2026-12-16",
+  "surum": "4.12",
+  "tarih": "2026-12-20",
   "yenilikler": [
-    "Sınıf araçları yan paneli Pardus'ta ortada açılıp kitabı sola itiyor, sağda siyah boşluk bırakıyordu: panel artık sağ kenara tam oturur; pencere yöneticisi yine de kaydırırsa panel yer ayırmadan içeriğin üstünde açılır",
-    "Araçlar varsayılan olarak sağda daha ince açılır",
-    "Paneli basılı tutup taşıma dokunmatik tahtada çalışmıyordu (basılı tutunca tarayıcı menüsü sürüklemeyi kesiyordu); düzeltildi, basılı tutma süresi kısaldı",
-    "Tanı raporuna panelin yerleştirme kayıtları eklendi"
+    "Sınav ekranında saat büyüdü: sınavı başlatırken iki yeni biçimden birini seçin. Yan yana (solda kalan süre, sağda saat) ya da Alt alta (üstte kalan süre, altta saat). İsteyen eski görünümü (Klasik) seçebilir; seçim hatırlanır ve sınav sürerken de değiştirilebilir",
+    "Yeni sınav ekranlarında kalan süre son 10 dakikada turuncu, son 5 dakikada kırmızı olur; başlangıç ve bitiş saatleri ortada, ayrı ayrı yazar",
+    "Uzak komut: her hazır komutun altında ne işe yaradığı ve ne zaman kullanılacağı yazar; komut kutusuna gelince açıklaması altında görünür. Kitaplığa kaydederken açıklama eklenebilir",
+    "Tahtayı Kapat düğmesi Sınıf araçları tutamağı genişliğinde ve onunla aynı hizada (hemen altında) durur; simge küçüldü, dokunma alanı biraz genişledi. Taşınmış düğmeler yerinde kalır, panelden Konumu sıfırla ile yeni hizaya gelir",
+    "Yeni sürüm denetimi program açılınca ve sonra 3 saatte bir yapılır (önceden günde bir); yeni sürüm uyarısı daha çabuk görünür"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.11.3/TahtaYonetimAsistani-4.11.3.zip",
-  "sha256": "212f03ed2b6e2aece3257b85e7d45e6fe9d67cb0f32e8a812c928f326ad1808b",
-  "boyut": 17633245,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.12/TahtaYonetimAsistani-4.12.zip",
+  "sha256": "e85313f6d02b59666b1a659b74774a5d7e6ecc56d041685a310529e264dee949",
+  "boyut": 17641055,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
