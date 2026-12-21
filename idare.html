@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.6.1 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.6.2 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1025,7 +1025,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.1</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.2</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -13741,13 +13741,13 @@ window.okUpdateKulupAdi = function(idx, value) {
                                         '<td class="py-1 pr-2"><input value="' + escHtml2(t.katilimci || '') + '" onchange="ssUpdateTatbikat(' + i + ',\'katilimci\',this.value)" class="w-40 border border-slate-200 rounded px-1.5 py-1"></td>' +
                                         '<td class="py-1 pr-2"><select onchange="ssUpdateTatbikat(' + i + ',\'durum\',this.value); updateUI()" class="border border-slate-200 rounded px-1 py-1">' + durumOpts + '</select></td>' +
                                         '<td class="py-1 pr-2"><input value="' + escHtml2(t.not || '') + '" placeholder="Ör. tahliye 2 dk 40 sn; aksaklık yok" onchange="ssUpdateTatbikat(' + i + ',\'not\',this.value)" class="w-56 border border-slate-200 rounded px-1.5 py-1"></td>' +
-                                        '<td class="py-1"><button type="button" onclick="ssDeleteTatbikat(' + i + ')" class="text-rose-500 px-1"><i class="fa-solid fa-trash"></i></button></td></tr>';
+                                        '<td class="py-1 whitespace-nowrap"><button type="button" onclick="ssTatEvrakAc(' + i + ',\'plan\')" class="px-1.5 py-0.5 rounded border border-indigo-200 text-indigo-700 text-[11px] font-bold mr-1">📝 Plan</button><button type="button" onclick="ssTatEvrakAc(' + i + ',\'rapor\')" class="px-1.5 py-0.5 rounded border border-emerald-300 text-emerald-700 text-[11px] font-bold mr-1">📊 Rapor</button><button type="button" onclick="ssDeleteTatbikat(' + i + ')" class="text-rose-500 px-1"><i class="fa-solid fa-trash"></i></button></td></tr>';
                                 }).join('')}
                             </table></div>` : '<p class="text-xs text-slate-400">Henüz tatbikat yok. “Önerilen yıllık programı ekle” ile 6 adımlık programı tek tıkla oluşturabilirsiniz.</p>'}
                             <p class="text-[10px] text-slate-500 mt-3">Program ve kayıtlar, yazdırılan Sivil Savunma Planı’nda “Yıllık Tatbikat Programı ve Kayıtları” tablosuna girer. Deprem Haftası ve 13 Ekim tatbikat <b>tutanakları</b> için: Denetim Rehberi → ilgili madde şablonları veya Ek Evraklar → Tutanak Hazırlama.</p>
                         </div>
                     </div>
-                    ${ssPrintOnlyNote}
+                    ${(typeof window.ssTatEvrakHtml === 'function' && ss.tatEvrak) ? window.ssTatEvrakHtml() : ssPrintOnlyNote}
                 `;
             }
 
@@ -32504,7 +32504,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                 { id: 'aileBirligi', ico: '👨‍👩‍👧‍👦', ad: 'Okul Aile Birliği', alt: [] }
             ]},
             { baslik: 'Denetim & Yayın', ico: '📋', modüller: [
-                { id: 'denetimDosyasi', ico: '🗂️', ad: 'Denetim Dosyası', alt: ['Kontrol Listesi', 'Müfettiş Raporu', 'Gelişim Planı', 'Evrak Durumu', 'Mevzuat (EK-3)', 'Kurum ve konu rehberleri'] },
+                { id: 'denetimDosyasi', ico: '🗂️', ad: 'Denetim Dosyası', alt: ['Kontrol Listesi', 'Müfettiş Raporu', 'Gelişim Planı', 'Evrak Durumu', 'Mevzuat (EK-3)', 'Denetim Formları (servis, pansiyon, temizlik)', 'Kurum ve konu rehberleri'] },
                 { id: 'dergi', ico: '📰', ad: 'Brifing / Dergi Oluştur', alt: ['Brifing', 'Dergi', 'Kat Planı / Yerleşim Levhası'] },
                 { id: 'ogretmenTakip', ico: '✅', ad: 'Öğretmen Evrak/Görev Takibi', alt: ['Evrak/Görev Çizelgesi', 'Ders İzleme ve Rehberlik Formu', 'Ders İzleme Çizelgesi'] },
                 { id: 'dosyaSirtlik', ico: '🏷️', ad: 'Dosya Sırtlığı Oluşturucu', alt: [] },
@@ -38441,7 +38441,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.6.1';
+        window.PORTAL_SURUM = '7.6.2';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -38721,6 +38721,9 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Yeni: Sivil Savunma → Tatbikatlar listesinde her tatbikata 📝 Plan ve 📊 Rapor düğmeleri. Deprem, yangın, KBRN, şüpheli paket, ikaz-alarm ve ilk yardım için türüne göre senaryo, uygulama aşamaları ve gözlem kontrol listesi hazır gelir; ekipler ve toplanma alanı plandan alınır.',
+            'Yeni: Denetim Dosyası → 📋 Denetim Formları: Okul Servis Araçları, Pansiyon ve Temizlik-Hijyen denetim formları (Uygun / Uygun değil / Açıklama, her denetim ayrı kayıt, Taşımalı Eğitim araçlarından doldurma). Yemekhane denetimi için resmî EK-1 formuna kısayol.',
+            'Düzeltme: 7.6.1’de Denetim Dosyası’ndaki görünüm ayarları (koşullu maddeler, öz değerlendirme tablosu, tüm rehberler) kaydedilmiyordu; giderildi.',
             'Yeni: Öğrenci İşleri → 📂 Devamsızlık Dosyası. e-Okul’dan alınan toplu devamsızlık mektubu PDF’i (her sayfa bir öğrenci) telefonda okunur; öğrenci, uyarı dilimi, devamsız günler ve veli adresi kayda işlenir. İlkokul, ortaokul ve lise kurallarına göre durum (🔴/🟡/🟢) ve sıradaki adım gösterilir. Evraklar: araştırma ve veli görüşme tutanağı, rehberlik yönlendirme, mülki amire bildirim (tekli ve listeli), para cezası teklifi, ŞÖK karar tutanağı ve veli bildirimi, lisede başarısız sayılma bildirimi, ilkokulda sınıf tekrarı tutanağı. EK-1 (Okula Devam Etmeyen Öğrenci Formu) ve EK-2 (Devamsız Öğrenci Takip Çizelgesi) Excel olarak indirilir.',
             'Sol menüde grup başlıkları renklendirildi; modüller grubun rengini taşıyan ince bir çizgiyle başlığa bağlanır. Portal Haritası aynı renkleri kullanır. Devamsızlık mektubu seçeneklerinde IV. mektup e-Okul’daki gibi “IV. Uyarı (30 gün)” oldu. Kullanılmayan gizli Doğrudan Temin modülü ve ona ait Vue kütüphanesi kaldırıldı; portal daha hızlı açılır.',
             'Sol menü 8 gruba ayrıldı (Temel araçlar, Personel ve görevlendirme, Planlama, Öğrenci işleri, Etkinlik ve kulüpler, Güvenlik ve sağlık, Mali işler ve veli, Denetim ve yayın). Gruplar varsayılan olarak açıktır; başlığa dokunarak kapatılır, tercih cihazda hatırlanır; açılan modülün grubu kendiliğinden açılır. Portal Haritası da aynı grupları ve sırayı kullanır. Aynı simgeyi kullanan modüllere ayrı simge verildi; adlarda “&” yerine “ve” kullanıldı. Kayıtlar ve yedekler etkilenmez.',
@@ -43917,7 +43920,7 @@ bPE0ZzMIyemBm4DtTqo+M5r7Qo/LqVO++NSbtrXK3vhMWoTWPt8oDLxMLoVFMZ5PlsOjFinCvgJjr3zx
                     '<option value="1"' + (v === '1' ? ' selected' : '') + '>Var</option><option value="0"' + (v === '0' ? ' selected' : '') + '>Yok</option></select></label>';
             }).join('') + '<p>“Otomatik” değerler okul adı, Okul Profili, Kantin, Taşımalı Eğitim ve Çocuk Kulübü modüllerinden okunur.</p></div></details>';
     };
-    var GORUNUMLER = [['liste', '✅', 'Kontrol Listesi'], ['rapor', '📄', 'Müfettiş Raporu'], ['gelisim', '📈', 'Gelişim Planı'], ['evrak', '📂', 'Evrak Durumu'], ['mevzuat', '⚖️', 'Mevzuat (EK-3)']];
+    var GORUNUMLER = [['liste', '✅', 'Kontrol Listesi'], ['rapor', '📄', 'Müfettiş Raporu'], ['gelisim', '📈', 'Gelişim Planı'], ['evrak', '📂', 'Evrak Durumu'], ['mevzuat', '⚖️', 'Mevzuat (EK-3)'], ['formlar', '📋', 'Denetim Formları']];
 
     window.renderDenetimDosyasi = function () {
         var d = dd();
@@ -43927,7 +43930,7 @@ bPE0ZzMIyemBm4DtTqo+M5r7Qo/LqVO++NSbtrXK3vhMWoTWPt8oDLxMLoVFMZ5PlsOjFinCvgJjr3zx
         }
         var kod = aktif(), R = VERI.r[kod], g = d.gorunum;
         setTimeout(function () { kirpKontrol(); if (d.ara && g === 'liste') window.ddAra(d.ara); }, 0);
-        var gov = g === 'rapor' ? raporGorunum(kod) : g === 'gelisim' ? gelisimGorunum() : g === 'evrak' ? evrakGorunum(kod) : g === 'mevzuat' ? mevzuatGorunum(kod) : listeGorunum(kod);
+        var gov = g === 'formlar' ? (typeof window.renderDenetimFormlari === 'function' ? window.renderDenetimFormlari() : '') : g === 'rapor' ? raporGorunum(kod) : g === 'gelisim' ? gelisimGorunum() : g === 'evrak' ? evrakGorunum(kod) : g === 'mevzuat' ? mevzuatGorunum(kod) : listeGorunum(kod);
         return '<div class="dd-kok">' +
             '<div class="dd-ust no-print"><div class="dd-ust-sol"><div class="dd-baslik">🗂️ Denetim Dosyası</div>' +
             '<div class="dd-alt-baslik">' + E(okulAdi()) + ' · <b>' + E(R.ad) + '</b> ' + (R.tur === 'konu' ? 'konu' : 'kurum') + ' denetim rehberi</div>' +
@@ -48799,7 +48802,7 @@ window.bilsemGoster = function () {
         }).filter(function (r) { return r.t; });
     }
     function sayi(v) { var n = parseFloat(String(v || '').replace(',', '.')); return isNaN(n) ? 0 : n; }
-    window.ddParsePage = function (items) {
+    window.dvdParsePage = function (items) {
         var R = satirlar(items), metin = R.map(function (r) { return r.t; }).join('\n'), o = { gunler: [] }, m;
         if (!/Devams[ıi]zl[ıi]k Mektubu/i.test(metin)) return null;
         m = metin.match(/Devams[ıi]zl[ıi]k Mektubu\s*\(\s*(IV|III|II|I)\.\s*Uyar[ıi]\s*(\d+)\s*g[üu]n\s*\)/i);
@@ -48893,7 +48896,7 @@ window.bilsemGoster = function () {
     }
 
     /* ---------- PDF yükleme ---------- */
-    window.ddPdfYukle = async function (input) {
+    window.dvdPdfYukle = async function (input) {
         var files = Array.from(input.files || []); input.value = '';
         if (!files.length) return;
         if (typeof pdfjsLib === 'undefined') { showCustomAlert('Devamsızlık Dosyası', 'PDF okuyucu yüklenemedi (internet bağlantısı gerekir).'); return; }
@@ -48904,7 +48907,7 @@ window.bilsemGoster = function () {
                 var doc = await pdfjsLib.getDocument({ data: new Uint8Array(await files[f].arrayBuffer()) }).promise;
                 for (var p = 1; p <= doc.numPages; p++) {
                     var tc = await (await doc.getPage(p)).getTextContent();
-                    var s = ddParsePage(tc.items); sayfa++;
+                    var s = dvdParsePage(tc.items); sayfa++;
                     if (s && s.ad) sonuc.push(s); else hata.push(files[f].name + ' s.' + p);
                     if (sayfa % 5 === 0) yaz(sayfa + ' sayfa okundu · ' + sonuc.length + ' öğrenci');
                 }
@@ -48935,15 +48938,15 @@ window.bilsemGoster = function () {
     };
 
     /* ---------- düzenleme ---------- */
-    window.ddSec = function (id) { var d = G(); id = String(id); d.secili = d.secili === id ? null : id; d.evrak = null; kaydet(); };
-    window.ddSet = function (id, yol, v) { var r = rec(id), p = yol.split('.'), o = r; for (var i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = v; kaydet(); };
-    window.ddOgrSet = function (id, k, v) { var o = ogr(id); if (o) { o[k] = v; kaydet(); } };
-    window.ddMektupSet = function (id, i, k, v) { var r = rec(id); if (r.mektuplar[i]) { r.mektuplar[i][k] = v; kaydet(); } };
-    window.ddEvrak = function (tur) { var d = G(); d.evrak = d.evrak === tur ? null : tur; kaydet(); };
-    window.ddAyar = function (k, v) { G().ayar[k] = v; kaydet(); };
-    window.ddTopluSec = function (id) { var d = G(); if (!d.toplu) d.toplu = {}; d.toplu[id] = !d.toplu[id]; try { saveAllData(); } catch (e) {} };
-    window.ddTopluEvrak = function (tur) { var d = G(); d.topluEvrak = d.topluEvrak === tur ? null : tur; d.secili = null; kaydet(); };
-    window.ddKayitSil = function (id) { if (!confirm('Bu öğrencinin devamsızlık dosyası kaydı silinsin mi? (Öğrenci kaydı silinmez.)')) return; var d = G(); delete d.kayit[id]; if (d.secili === id) d.secili = null; kaydet(); };
+    window.dvdSec = function (id) { var d = G(); id = String(id); d.secili = d.secili === id ? null : id; d.evrak = null; kaydet(); };
+    window.dvdSet = function (id, yol, v) { var r = rec(id), p = yol.split('.'), o = r; for (var i = 0; i < p.length - 1; i++) { if (!o[p[i]] || typeof o[p[i]] !== 'object') o[p[i]] = {}; o = o[p[i]]; } o[p[p.length - 1]] = v; kaydet(); };
+    window.dvdOgrSet = function (id, k, v) { var o = ogr(id); if (o) { o[k] = v; kaydet(); } };
+    window.dvdMektupSet = function (id, i, k, v) { var r = rec(id); if (r.mektuplar[i]) { r.mektuplar[i][k] = v; kaydet(); } };
+    window.dvdEvrak = function (tur) { var d = G(); d.evrak = d.evrak === tur ? null : tur; kaydet(); };
+    window.dvdAyar = function (k, v) { G().ayar[k] = v; kaydet(); };
+    window.dvdTopluSec = function (id) { var d = G(); if (!d.toplu) d.toplu = {}; d.toplu[id] = !d.toplu[id]; try { saveAllData(); } catch (e) {} };
+    window.dvdTopluEvrak = function (tur) { var d = G(); d.topluEvrak = d.topluEvrak === tur ? null : tur; d.secili = null; kaydet(); };
+    window.dvdKayitSil = function (id) { if (!confirm('Bu öğrencinin devamsızlık dosyası kaydı silinsin mi? (Öğrenci kaydı silinmez.)')) return; var d = G(); delete d.kayit[id]; if (d.secili === id) d.secili = null; kaydet(); };
 
     /* ---------- evrak yardımcıları ---------- */
     function mudur() { var m = (typeof gdDirectorStaff === 'function') ? gdDirectorStaff() : null; return m ? m.name : ''; }
@@ -49047,7 +49050,7 @@ window.bilsemGoster = function () {
         var ws = XLSX.utils.aoa_to_sheet(aoa); ws['!merges'] = merges; ws['!cols'] = cols.map(function (w) { return { wch: w }; });
         var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, ad.split(' ')[0]); XLSX.writeFile(wb, ad + '.xlsx');
     }
-    window.ddEk1 = function () {
+    window.dvdEk1 = function () {
         var l = ekListe(); if (!l.length) { showCustomAlert('EK-1', 'Listeye alınacak öğrenci yok. Özet tablodan öğrenci işaretleyin (işaretli yoksa kırmızı durumdakiler alınır).'); return; }
         var eksik = l.filter(function (o) { return !o.tc || !o.dogumTarihi || !o.veliTc || !rec(o.id).veliDogum; });
         var aoa = [[yilEtiket() + ' EĞİTİM VE ÖĞRETİM YILINDA OKULA DEVAM ETMEYEN ÖĞRENCİ FORMU', '', '', '', '', '', '', '', '', '', 'EK-1'],
@@ -49066,7 +49069,7 @@ window.bilsemGoster = function () {
         if (r.ceza && r.ceza.tarih) l.push('Para cezası teklifi ' + trT(r.ceza.tarih));
         return l.join('; ');
     }
-    window.ddEk2 = function () {
+    window.dvdEk2 = function () {
         var l = ekListe(); if (!l.length) { showCustomAlert('EK-2', 'Listeye alınacak öğrenci yok.'); return; }
         var aoa = [[yilEtiket() + ' EĞİTİM ÖĞRETİM YILI DEVAMSIZ ÖĞRENCİ TAKİP ÇİZELGESİ', '', '', '', '', '', '', '', 'EK:2'], ['OKULUN ADI:', okul()],
             ['S.NO', 'ÖĞRENCİNİN ADI SOYADI', 'OKULU', 'SINIFI', 'VELİNİN ADI', 'ADRES', '222 SAYILI KANUN KAPSAMINDA YAPILAN ÇALIŞMALAR', 'AÇIKLAMA', ''],
@@ -49077,7 +49080,7 @@ window.bilsemGoster = function () {
         for (var c = 0; c < 7; c++) M.push({ s: { r: 2, c: c }, e: { r: 3, c: c } });
         xlsxIndir(aoa, M, [6, 24, 22, 8, 22, 32, 48, 14, 28], 'EK-2 Devamsiz Ogrenci Takip Cizelgesi');
     };
-    window.ddTopluMulki = function () { ddTopluEvrak('mulkiToplu'); };
+    window.dvdTopluMulki = function () { dvdTopluEvrak('mulkiToplu'); };
     function mulkiToplu() {
         var l = topluListe().filter(function (o) { return kademe(o) !== 'lise'; });
         if (!l.length) return '<p class="no-print text-xs text-rose-600 mb-3">Toplu yazı için özet tablodan öğrenci işaretleyin (lise öğrencileri bu yazıya alınmaz).</p>';
@@ -49100,7 +49103,7 @@ window.bilsemGoster = function () {
         var h = '<div class="space-y-4">';
         h += '<div class="no-print bg-white border border-slate-200 rounded-xl p-4">' +
             '<div class="flex flex-wrap items-center gap-2 mb-2"><h4 class="font-bold text-slate-800 text-sm flex-1">📂 Devamsızlık Dosyası</h4>' +
-            '<label class="' + btn + ' bg-indigo-600 text-white cursor-pointer">📄 e-Okul mektup PDF’i yükle<input type="file" accept="application/pdf" multiple class="hidden" onchange="ddPdfYukle(this)"></label></div>' +
+            '<label class="' + btn + ' bg-indigo-600 text-white cursor-pointer">📄 e-Okul mektup PDF’i yükle<input type="file" accept="application/pdf" multiple class="hidden" onchange="dvdPdfYukle(this)"></label></div>' +
             '<p class="text-[11px] text-slate-600">e-Okul → Devamsızlık Mektubu Takibi’nden aldığınız toplu PDF’i yükleyin (her sayfa bir öğrenci). Dosya telefonunuzda okunur, hiçbir yere gönderilmez. Öğrenciler, mektup dilimleri, devamsız günler ve veli adresleri kayıtlara işlenir; aşağıdaki tabloda kademeye göre sıradaki adım gösterilir.</p>' +
             '<p class="text-[11px] text-amber-700 mt-1">e-Okul uyarısı: Devamsızlık mektubunu göndermeden e-Okul’da “gönderildi” olarak işaretlemeyin.</p>' +
             '<div id="dd-ilerleme" class="mt-2 px-3 py-2 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold" style="display:none"></div>' +
@@ -49108,26 +49111,26 @@ window.bilsemGoster = function () {
         if (!liste.length) return h + '<p class="text-sm text-slate-500">Henüz dosya kaydı yok. e-Okul mektup PDF’ini yükleyerek başlayın.</p></div>';
         h += '<div class="no-print bg-white border border-slate-200 rounded-xl p-3"><div class="flex flex-wrap gap-2 items-center mb-2 text-xs">' +
             '<span class="font-bold text-slate-700">Toplu:</span>' +
-            '<button onclick="ddEk1()" class="' + btn + ' bg-emerald-600 text-white">⬇ EK-1 (Excel)</button>' +
-            '<button onclick="ddEk2()" class="' + btn + ' bg-emerald-600 text-white">⬇ EK-2 (Excel)</button>' +
-            '<button onclick="ddTopluMulki()" class="' + btn + ' bg-slate-800 text-white">📨 Mülki amire listeli yazı</button>' +
-            ['arastirma', 'rehberlik'].map(function (t) { return '<button onclick="ddTopluEvrak(\'' + t + '\')" class="' + btn + ' bg-white border border-slate-300">' + ADIM_AD[t] + ' (toplu)</button>'; }).join('') +
+            '<button onclick="dvdEk1()" class="' + btn + ' bg-emerald-600 text-white">⬇ EK-1 (Excel)</button>' +
+            '<button onclick="dvdEk2()" class="' + btn + ' bg-emerald-600 text-white">⬇ EK-2 (Excel)</button>' +
+            '<button onclick="dvdTopluMulki()" class="' + btn + ' bg-slate-800 text-white">📨 Mülki amire listeli yazı</button>' +
+            ['arastirma', 'rehberlik'].map(function (t) { return '<button onclick="dvdTopluEvrak(\'' + t + '\')" class="' + btn + ' bg-white border border-slate-300">' + ADIM_AD[t] + ' (toplu)</button>'; }).join('') +
             '<span class="text-[11px] text-slate-500">İşaretli öğrenciler alınır; EK-1/EK-2’de işaretli yoksa kırmızılar alınır.</span>' +
-            '<label class="ml-auto text-[11px] text-slate-600">Kritik uyarı: sınıra <input type="number" min="1" max="10" value="' + (d.ayar.kritik || 3) + '" onchange="ddAyar(\'kritik\',+this.value)" class="w-12 border rounded px-1"> gün kala</label></div>' +
+            '<label class="ml-auto text-[11px] text-slate-600">Kritik uyarı: sınıra <input type="number" min="1" max="10" value="' + (d.ayar.kritik || 3) + '" onchange="dvdAyar(\'kritik\',+this.value)" class="w-12 border rounded px-1"> gün kala</label></div>' +
             '<div class="overflow-x-auto"><table class="w-full text-xs border-collapse"><tr class="text-left text-slate-500 border-b">' + ['', 'Öğrenci', 'Sınıf', 'Kademe', 'Özürsüz / özürlü', 'e-Okul dilimi', 'Durum', 'Sıradaki adım', ''].map(function (x) { return '<th class="py-1.5 pr-2">' + x + '</th>'; }).join('') + '</tr>' +
             liste.map(function (x) {
                 var o = x.o, r = x.r, a = x.a, sonD = r.mektuplar.length ? r.mektuplar[r.mektuplar.length - 1] : null;
-                return '<tr class="border-b border-slate-100 ' + (d.secili === String(o.id) ? 'bg-indigo-50' : '') + '"><td class="py-1 pr-1"><input type="checkbox" ' + (d.toplu && d.toplu[o.id] ? 'checked' : '') + ' onchange="ddTopluSec(' + idA(o.id) + ')"></td>' +
+                return '<tr class="border-b border-slate-100 ' + (d.secili === String(o.id) ? 'bg-indigo-50' : '') + '"><td class="py-1 pr-1"><input type="checkbox" ' + (d.toplu && d.toplu[o.id] ? 'checked' : '') + ' onchange="dvdTopluSec(' + idA(o.id) + ')"></td>' +
                     '<td class="py-1 pr-2 font-semibold">' + esc(o.ad) + '</td><td class="pr-2">' + esc(o.sinif || '') + '</td><td class="pr-2">' + ({ ilkokul: 'İlkokul', ortaokul: 'Ortaokul', lise: 'Lise' }[kademe(o)]) + '</td>' +
                     '<td class="pr-2 whitespace-nowrap"><b>' + gunYaz(r.ozursuz) + '</b> / ' + gunYaz(r.ozurlu) + (a.artis ? ' <span class="text-rose-600 font-bold">(+' + gunYaz(a.artis) + ')</span>' : '') + '</td>' +
                     '<td class="pr-2">' + (sonD ? sonD.dilim + '. (' + sonD.gun + ' g)' : '—') + '</td>' +
                     '<td class="pr-2"><span class="inline-block px-1.5 py-0.5 rounded border text-[11px] font-bold ' + RENK[a.renk][0] + '">' + RENK[a.renk][1] + ' ' + esc(a.durum) + '</span>' + (a.uyari.length ? '<div class="text-[10px] text-amber-700 mt-0.5">⚠ ' + esc(a.uyari.join(' ')) + '</div>' : '') + '</td>' +
                     '<td class="pr-2">' + esc(siradaki(r, a)) + '</td>' +
-                    '<td class="whitespace-nowrap"><button onclick="ddSec(' + idA(o.id) + ')" class="px-2 py-1 rounded bg-indigo-600 text-white text-[11px] font-bold">' + (d.secili === String(o.id) ? 'Kapat' : 'Dosya') + '</button></td></tr>';
+                    '<td class="whitespace-nowrap"><button onclick="dvdSec(' + idA(o.id) + ')" class="px-2 py-1 rounded bg-indigo-600 text-white text-[11px] font-bold">' + (d.secili === String(o.id) ? 'Kapat' : 'Dosya') + '</button></td></tr>';
             }).join('') + '</table></div></div>';
         if (d.topluEvrak) {
             var tl = topluListe();
-            h += '<div class="no-print flex gap-2 items-center"><button onclick="ddTopluEvrak(null)" class="' + btn + ' bg-white border">✕ Toplu evrakı kapat</button><button onclick="window.print()" class="' + btn + ' bg-indigo-600 text-white">Yazdır</button></div>';
+            h += '<div class="no-print flex gap-2 items-center"><button onclick="dvdTopluEvrak(null)" class="' + btn + ' bg-white border">✕ Toplu evrakı kapat</button><button onclick="window.print()" class="' + btn + ' bg-indigo-600 text-white">Yazdır</button></div>';
             h += d.topluEvrak === 'mulkiToplu' ? mulkiToplu() : (tl.length ? tl.map(function (o) { return evrakHtml(d.topluEvrak, o, rec(o.id)); }).join('') : '<p class="text-xs text-rose-600">Özet tablodan öğrenci işaretleyin.</p>');
         }
         if (d.secili && d.kayit[d.secili] && ogr(d.secili)) h += dosyaPaneli(ogr(d.secili), d.kayit[d.secili], d);
@@ -49135,37 +49138,234 @@ window.bilsemGoster = function () {
     };
     function dosyaPaneli(o, r, d) {
         var a = analiz(o, r), k = kademe(o), id = idA(o.id), inp = 'mt-0.5 w-full border border-slate-300 rounded px-2 py-1 text-xs font-normal bg-white';
-        var f = function (et, yol, v, tip) { return '<label class="block text-[11px] font-bold text-slate-600">' + et + '<input ' + (tip ? 'type="' + tip + '"' : '') + ' value="' + esc(v || '') + '" onchange="ddSet(' + id + ',\'' + yol + '\',this.value)" class="' + inp + '"></label>'; };
-        var fo = function (et, key, tip) { return '<label class="block text-[11px] font-bold text-slate-600">' + et + '<input ' + (tip ? 'type="' + tip + '"' : '') + ' value="' + esc(o[key] || '') + '" onchange="ddOgrSet(' + id + ',\'' + key + '\',this.value)" class="' + inp + '"></label>'; };
-        var ta = function (et, yol, v) { return '<label class="block text-[11px] font-bold text-slate-600 md:col-span-2">' + et + '<textarea rows="2" onchange="ddSet(' + id + ',\'' + yol + '\',this.value)" class="' + inp + '">' + esc(v || '') + '</textarea></label>'; };
+        var f = function (et, yol, v, tip) { return '<label class="block text-[11px] font-bold text-slate-600">' + et + '<input ' + (tip ? 'type="' + tip + '"' : '') + ' value="' + esc(v || '') + '" onchange="dvdSet(' + id + ',\'' + yol + '\',this.value)" class="' + inp + '"></label>'; };
+        var fo = function (et, key, tip) { return '<label class="block text-[11px] font-bold text-slate-600">' + et + '<input ' + (tip ? 'type="' + tip + '"' : '') + ' value="' + esc(o[key] || '') + '" onchange="dvdOgrSet(' + id + ',\'' + key + '\',this.value)" class="' + inp + '"></label>'; };
+        var ta = function (et, yol, v) { return '<label class="block text-[11px] font-bold text-slate-600 md:col-span-2">' + et + '<textarea rows="2" onchange="dvdSet(' + id + ',\'' + yol + '\',this.value)" class="' + inp + '">' + esc(v || '') + '</textarea></label>'; };
         var ar = r.arastirma || {}, mu = r.mulki || {}, sk = r.sok || {};
         var h = '<div class="no-print bg-white border-2 border-indigo-200 rounded-xl p-4 space-y-3">' +
-            '<div class="flex flex-wrap items-center gap-2"><h4 class="font-bold text-slate-800 flex-1">📂 ' + esc(o.ad) + ' — ' + esc(o.sinif || '') + ' <span class="text-xs font-normal text-slate-500">(' + ({ ilkokul: 'İlkokul', ortaokul: 'Ortaokul', lise: 'Lise' }[k]) + ')</span></h4><button onclick="ddKayitSil(' + id + ')" class="text-[11px] text-rose-600 underline">Dosya kaydını sil</button></div>' +
+            '<div class="flex flex-wrap items-center gap-2"><h4 class="font-bold text-slate-800 flex-1">📂 ' + esc(o.ad) + ' — ' + esc(o.sinif || '') + ' <span class="text-xs font-normal text-slate-500">(' + ({ ilkokul: 'İlkokul', ortaokul: 'Ortaokul', lise: 'Lise' }[k]) + ')</span></h4><button onclick="dvdKayitSil(' + id + ')" class="text-[11px] text-rose-600 underline">Dosya kaydını sil</button></div>' +
             '<p class="text-xs"><b>Durum:</b> ' + esc(a.durum) + (k === 'ortaokul' && +r.ozursuz >= 20 ? ' — Kurul ikinci dönemin son haftasında toplanır.' : '') + '</p>' +
-            '<div><p class="text-[11px] font-bold text-slate-600 mb-1">e-Okul mektupları (tarih / sayı düzeltilebilir)</p>' + (r.mektuplar.length ? r.mektuplar.map(function (m, i) { return '<div class="flex gap-2 items-center text-xs mb-1"><span class="w-24 font-semibold">' + m.dilim + '. Uyarı (' + m.gun + ' g)</span><input type="date" value="' + esc(m.tarih) + '" onchange="ddMektupSet(' + id + ',' + i + ',\'tarih\',this.value)" class="border rounded px-1 py-0.5"><input value="' + esc(m.sayi) + '" placeholder="Sayı" onchange="ddMektupSet(' + id + ',' + i + ',\'sayi\',this.value)" class="border rounded px-1 py-0.5 w-28"></div>'; }).join('') : '<p class="text-xs text-slate-500">Mektup kaydı yok.</p>') + '</div>' +
+            '<div><p class="text-[11px] font-bold text-slate-600 mb-1">e-Okul mektupları (tarih / sayı düzeltilebilir)</p>' + (r.mektuplar.length ? r.mektuplar.map(function (m, i) { return '<div class="flex gap-2 items-center text-xs mb-1"><span class="w-24 font-semibold">' + m.dilim + '. Uyarı (' + m.gun + ' g)</span><input type="date" value="' + esc(m.tarih) + '" onchange="dvdMektupSet(' + id + ',' + i + ',\'tarih\',this.value)" class="border rounded px-1 py-0.5"><input value="' + esc(m.sayi) + '" placeholder="Sayı" onchange="dvdMektupSet(' + id + ',' + i + ',\'sayi\',this.value)" class="border rounded px-1 py-0.5 w-28"></div>'; }).join('') : '<p class="text-xs text-slate-500">Mektup kaydı yok.</p>') + '</div>' +
             '<div class="grid grid-cols-1 md:grid-cols-4 gap-2">' + fo('Öğrenci T.C.', 'tc') + fo('Öğrenci doğum tarihi', 'dogumTarihi', 'date') + fo('Veli T.C.', 'veliTc') + f('Veli doğum yeri ve tarihi', 'veliDogum', r.veliDogum) + fo('Veli adı', 'veliAd') + fo('Veli telefonu', 'veliTel') + '<div class="md:col-span-2">' + fo('Veli adresi', 'veliAdres') + '</div></div>' +
             '<p class="text-[11px] text-slate-500">T.C. ve doğum bilgileri yalnızca EK-1 için gerekir ve yalnızca bu cihazda saklanır.</p>' +
             '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3">' + f('Görüşme / ziyaret tarihi', 'arastirma.tarih', ar.tarih, 'date') +
-            '<label class="block text-[11px] font-bold text-slate-600">Görüşme şekli<select onchange="ddSet(' + id + ',\'arastirma.yontem\',this.value)" class="' + inp + '">' + ['', 'Okulda veli görüşmesi', 'Ev ziyareti', 'Telefon'].map(function (x) { return '<option' + (ar.yontem === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
+            '<label class="block text-[11px] font-bold text-slate-600">Görüşme şekli<select onchange="dvdSet(' + id + ',\'arastirma.yontem\',this.value)" class="' + inp + '">' + ['', 'Okulda veli görüşmesi', 'Ev ziyareti', 'Telefon'].map(function (x) { return '<option' + (ar.yontem === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label>' +
             f('Rehberliğe yönlendirme tarihi', 'rehberlikTarih', r.rehberlikTarih, 'date') + '<div></div>' +
             ta('Tespit edilen nedenler', 'arastirma.bulgu', ar.bulgu) + ta('Alınan önlemler', 'arastirma.onlem', ar.onlem) + '</div>';
         if (k !== 'lise') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3">' +
-            '<label class="block text-[11px] font-bold text-slate-600">Bildirim yapılacak yer<select onchange="ddSet(' + id + ',\'mulkiKime\',this.value)" class="' + inp + '"><option value="">' + esc(mulkiMakam({})) + '</option><option value="muhtar"' + (r.mulkiKime === 'muhtar' ? ' selected' : '') + '>Muhtarlık (köy)</option></select></label>' +
+            '<label class="block text-[11px] font-bold text-slate-600">Bildirim yapılacak yer<select onchange="dvdSet(' + id + ',\'mulkiKime\',this.value)" class="' + inp + '"><option value="">' + esc(mulkiMakam({})) + '</option><option value="muhtar"' + (r.mulkiKime === 'muhtar' ? ' selected' : '') + '>Muhtarlık (köy)</option></select></label>' +
             (r.mulkiKime === 'muhtar' ? f('Muhtarlık adı', 'muhtarlik', r.muhtarlik) : '<div></div>') + f('Mülki amire bildirim tarihi', 'mulki.tarih', mu.tarih, 'date') + f('Bildirim yazısı sayısı', 'mulki.sayi', mu.sayi) +
-            '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-600 md:col-span-2"><input type="checkbox" ' + (r.tebligeRagmen ? 'checked' : '') + ' onchange="ddSet(' + id + ',\'tebligeRagmen\',this.checked)"> Tebliğe rağmen devam etmiyor (para cezası teklifi açılır)</label>' +
+            '<label class="flex items-center gap-2 text-[11px] font-bold text-slate-600 md:col-span-2"><input type="checkbox" ' + (r.tebligeRagmen ? 'checked' : '') + ' onchange="dvdSet(' + id + ',\'tebligeRagmen\',this.checked)"> Tebliğe rağmen devam etmiyor (para cezası teklifi açılır)</label>' +
             f('Para cezası teklifi tarihi', 'ceza.tarih', (r.ceza || {}).tarih, 'date') + '</div>';
         if (k === 'ortaokul') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3">' + f('ŞÖK tarihi', 'sok.tarih', sk.tarih, 'date') +
-            '<label class="block text-[11px] font-bold text-slate-600">ŞÖK kararı<select onchange="ddSet(' + id + ',\'sok.karar\',this.value)" class="' + inp + '"><option value="">-</option><option value="gecti"' + (sk.karar === 'gecti' ? ' selected' : '') + '>Sınıf geçti</option><option value="tekrar"' + (sk.karar === 'tekrar' ? ' selected' : '') + '>Sınıf tekrarı</option></select></label>' + ta('Gerekçe', 'sok.gerekce', sk.gerekce) + '</div>';
-        if (k === 'lise') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600">Toplam devamsızlık sınırı<select onchange="ddSet(' + id + ',\'ozelToplam\',this.value)" class="' + inp + '"><option value="30">30 gün (genel)</option><option value="40"' + (+r.ozelToplam === 40 ? ' selected' : '') + '>40 gün (birinci derece yakın vefatı)</option></select></label>' + f('Veli bildirim tarihi', 'liseBildirim', r.liseBildirim, 'date') + '<p class="md:col-span-2 text-[11px] text-slate-500 self-end">Kronik hastalık, kaynaştırma veya koruma altı gibi başka özel durumlarda okul yönetiminin kararına göre ilerleyin.</p></div>';
-        if (k === 'ilkokul') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600 md:col-span-2">İlkokulda sınıf tekrarı (istisna)<select onchange="ddSet(' + id + ',\'ilkTekrar\',this.value)" class="' + inp + '"><option value="">Uygulanmaz — ilkokulda sınıf tekrarı esas değildir</option><option value="veli"' + (r.ilkTekrar === 'veli' ? ' selected' : '') + '>Veli dilekçesi (ilkokul boyunca bir kez)</option><option value="devam"' + (r.ilkTekrar === 'devam' ? ' selected' : '') + '>Okula hiç / en az bir dönem devam etmeme</option></select></label>' + f('Tutanak tarihi', 'tekrarTarih', r.tekrarTarih, 'date') + '</div>';
-        h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600">Sonuç (EK-2)<select onchange="ddSet(' + id + ',\'sonuc\',this.value)" class="' + inp + '"><option value="">-</option><option value="saglandi"' + (r.sonuc === 'saglandi' ? ' selected' : '') + '>Devamı sağlandı</option><option value="saglanamadi"' + (r.sonuc === 'saglanamadi' ? ' selected' : '') + '>Devamı sağlanamadı</option></select></label>' + (r.sonuc === 'saglanamadi' ? f('Nedeni', 'sonucNeden', r.sonucNeden) : '') + '</div>';
+            '<label class="block text-[11px] font-bold text-slate-600">ŞÖK kararı<select onchange="dvdSet(' + id + ',\'sok.karar\',this.value)" class="' + inp + '"><option value="">-</option><option value="gecti"' + (sk.karar === 'gecti' ? ' selected' : '') + '>Sınıf geçti</option><option value="tekrar"' + (sk.karar === 'tekrar' ? ' selected' : '') + '>Sınıf tekrarı</option></select></label>' + ta('Gerekçe', 'sok.gerekce', sk.gerekce) + '</div>';
+        if (k === 'lise') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600">Toplam devamsızlık sınırı<select onchange="dvdSet(' + id + ',\'ozelToplam\',this.value)" class="' + inp + '"><option value="30">30 gün (genel)</option><option value="40"' + (+r.ozelToplam === 40 ? ' selected' : '') + '>40 gün (birinci derece yakın vefatı)</option></select></label>' + f('Veli bildirim tarihi', 'liseBildirim', r.liseBildirim, 'date') + '<p class="md:col-span-2 text-[11px] text-slate-500 self-end">Kronik hastalık, kaynaştırma veya koruma altı gibi başka özel durumlarda okul yönetiminin kararına göre ilerleyin.</p></div>';
+        if (k === 'ilkokul') h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600 md:col-span-2">İlkokulda sınıf tekrarı (istisna)<select onchange="dvdSet(' + id + ',\'ilkTekrar\',this.value)" class="' + inp + '"><option value="">Uygulanmaz — ilkokulda sınıf tekrarı esas değildir</option><option value="veli"' + (r.ilkTekrar === 'veli' ? ' selected' : '') + '>Veli dilekçesi (ilkokul boyunca bir kez)</option><option value="devam"' + (r.ilkTekrar === 'devam' ? ' selected' : '') + '>Okula hiç / en az bir dönem devam etmeme</option></select></label>' + f('Tutanak tarihi', 'tekrarTarih', r.tekrarTarih, 'date') + '</div>';
+        h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2 border-t pt-3"><label class="block text-[11px] font-bold text-slate-600">Sonuç (EK-2)<select onchange="dvdSet(' + id + ',\'sonuc\',this.value)" class="' + inp + '"><option value="">-</option><option value="saglandi"' + (r.sonuc === 'saglandi' ? ' selected' : '') + '>Devamı sağlandı</option><option value="saglanamadi"' + (r.sonuc === 'saglanamadi' ? ' selected' : '') + '>Devamı sağlanamadı</option></select></label>' + (r.sonuc === 'saglanamadi' ? f('Nedeni', 'sonucNeden', r.sonucNeden) : '') + '</div>';
         var turler = ['arastirma', 'rehberlik'].concat(k !== 'lise' ? ['mulki'] : []).concat(k !== 'lise' && r.tebligeRagmen ? ['ceza'] : []).concat(k === 'ortaokul' ? ['sok', 'sokVeli'] : []).concat(k === 'lise' ? ['lise'] : []).concat(k === 'ilkokul' && r.ilkTekrar ? ['tekrar'] : []);
-        h += '<div class="flex flex-wrap gap-1.5 border-t pt-3"><span class="text-[11px] font-bold text-slate-600 self-center">Evrak:</span>' + turler.map(function (t) { var on = a.adim.indexOf(t) >= 0; return '<button onclick="ddEvrak(\'' + t + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ' + (d.evrak === t ? 'bg-indigo-600 text-white border-indigo-600' : on ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-700') + '">' + (on ? '★ ' : '') + ADIM_AD[t] + '</button>'; }).join('') + '<span class="text-[10px] text-slate-500 self-center">★ durumuna göre önerilen</span></div></div>';
+        h += '<div class="flex flex-wrap gap-1.5 border-t pt-3"><span class="text-[11px] font-bold text-slate-600 self-center">Evrak:</span>' + turler.map(function (t) { var on = a.adim.indexOf(t) >= 0; return '<button onclick="dvdEvrak(\'' + t + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ' + (d.evrak === t ? 'bg-indigo-600 text-white border-indigo-600' : on ? 'bg-amber-50 border-amber-400 text-amber-900' : 'bg-white border-slate-300 text-slate-700') + '">' + (on ? '★ ' : '') + ADIM_AD[t] + '</button>'; }).join('') + '<span class="text-[10px] text-slate-500 self-center">★ durumuna göre önerilen</span></div></div>';
         if (d.evrak) h += evrakHtml(d.evrak, o, r);
         return h;
     }
 })();
 /* ==================== /v7.6.1 ==================== */
+/* ==================== v7.6.2 Tatbikat plan/raporu + Denetim Formları ==================== */
+(function () {
+    var esc = function (s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var UP = function (s) { return String(s || '').toLocaleUpperCase('tr-TR'); };
+    var TD = 'border:1px solid #000;padding:3px 5px;vertical-align:top';
+    var bugun = function () { return (typeof bugunYerelISO === 'function') ? bugunYerelISO() : new Date().toISOString().slice(0, 10); };
+    var trT = function (iso) { if (!iso) return '…/…/……'; var p = String(iso).split('-'); return p.length === 3 ? p[2] + '.' + p[1] + '.' + p[0] : iso; };
+    var kaydet = function () { try { saveAllData(); } catch (e) {} };
+    var yenile = function () { kaydet(); updateUI(); };
+    var mudur = function () { var m = (typeof gdDirectorStaff === 'function') ? gdDirectorStaff() : null; return m ? m.name : ''; };
+    var personel = function (id) { var s = (state.staff || []).find(function (x) { return String(x.id) === String(id); }); return s ? s.name : ''; };
+    var antet = function () { return '<div style="text-align:center;font-weight:bold;line-height:1.35">T.C.<br>' + esc(UP((typeof makamUstSatir === 'function') ? makamUstSatir() : '')) + '<br>' + esc(UP(state.schoolName || '……………………')) + ' MÜDÜRLÜĞÜ</div>'; };
+    var belge = function (kim, ic) { return '<div id="' + kim + '" data-evrak="1" data-evrak-kimlik="' + kim + '" class="tt-belge bg-white text-black border border-slate-300 rounded-lg mx-auto my-4" style="font-family:\'Times New Roman\',serif;font-size:11pt;line-height:1.4;padding:12mm 14mm;max-width:190mm">' + ic + '</div>'; };
+    var imza = function (list) { return '<table style="width:100%;margin-top:22px;text-align:center;font-size:10.5pt;page-break-inside:avoid"><tr>' + list.map(function (x) { return '<td style="vertical-align:top;width:' + Math.floor(100 / list.length) + '%">' + (x[2] ? '<div style="font-size:9.5pt">' + esc(x[2]) + '</div>' : '') + '<div style="height:30px"></div><b>' + esc(x[0] || '……………………') + '</b><br>' + esc(x[1]) + '</td>'; }).join('') + '</tr></table>'; };
+    var bilgi = function (rows) { return '<table style="width:100%;border-collapse:collapse;font-size:10pt;margin:8px 0">' + rows.map(function (r) { return '<tr><td style="' + TD + ';width:34%;font-weight:bold">' + r[0] + '</td><td style="' + TD + '">' + r[1] + '</td></tr>'; }).join('') + '</table>'; };
+    var nokta = function (v) { return v ? esc(v) : '……………………'; };
+    var metin = function (v) { return '<div style="min-height:40px;border-bottom:1px dotted #000;white-space:pre-wrap;margin-bottom:6px">' + esc(v || '') + '</div>'; };
+    var inp = 'mt-0.5 w-full border border-slate-300 rounded px-2 py-1 text-xs font-normal bg-white';
+
+    /* =============== 1) TATBİKAT PLANI VE RAPORU =============== */
+    function tatTur(t) { var s = String(t || ''); return /deprem/i.test(s) ? 'deprem' : /yang[ıi]n/i.test(s) ? 'yangin' : /KBRN/i.test(s) ? 'kbrn' : /bomba|şüpheli|supheli/i.test(s) ? 'bomba' : /ikaz|alarm/i.test(s) ? 'ikaz' : /ilk ?yard|kurtarma/i.test(s) ? 'ilkyardim' : 'genel'; }
+    var TAT = {
+        deprem: { ad: 'DEPREM VE TAHLİYE TATBİKATI',
+            senaryo: 'Ders saati içinde okulumuzda orta şiddette bir deprem meydana geldiği, sarsıntının ardından binanın tahliye edildiği ve tahliye sırasında bir öğrencinin yaralandığı varsayılmıştır.',
+            asama: ['Birinci uyarı (zil / siren / anons): Deprem başlar. Sınıftakiler sıra yanında, koridordakiler duvar dibinde “Çök – Kapan – Tutun” hareketini uygular; pencere, dolap ve asılı eşyalardan uzak durulur.', 'İkinci uyarı (yaklaşık 1–2 dakika sonra): Sarsıntının bittiği duyurulur; öğretmenler kapıyı açar, öğrenciler koşmadan, itişmeden, merdivenlerde sağdan, belirlenen çıkışlardan binayı terk eder. Asansör kullanılmaz.', 'Özel gereksinimli öğrenciler, önceden görevlendirilen personel ve arkadaşlarının desteğiyle tahliye edilir.', 'Acil durum toplanma alanında her öğretmen sınıf yoklamasını yapar; eksik kişi bilgisi tatbikat sorumlusuna iletilir.', 'Kurtarma ve ilk yardım ekipleri senaryodaki yaralı öğrenciye müdahale eder ve taşır.', 'Tahliye süresi ölçülür; tatbikat sonunda kısa değerlendirme yapılır, rapor hazırlanır.'],
+            kontrol: ['Uyarı tüm bölümlerden duyuldu', 'Çök–Kapan–Tutun doğru uygulandı', 'Tahliye belirlenen çıkışlardan, koşmadan yapıldı', 'Merdiven ve koridorlarda yığılma olmadı', 'Özel gereksinimli öğrenciler planlandığı gibi tahliye edildi', 'Toplanma alanında sınıf yoklamaları yapıldı', 'Eksik kişi tespiti ve bildirimi yapıldı', 'Ekipler görev yerlerini aldı', 'Elektrik / doğalgaz kesme görevi yerine getirildi'] },
+        yangin: { ad: 'YANGIN VE TAHLİYE TATBİKATI',
+            senaryo: 'Okulumuzun ………………… bölümünde elektrik kaynaklı yangın çıktığı, dumanın koridora yayıldığı ve binanın tahliyesine karar verildiği varsayılmıştır.',
+            asama: ['Yangını fark eden kişi yangın alarmını / zili çalıştırır ve idareyi haberdar eder; gerçek durumda 112 aranır (tatbikatta canlandırılır).', 'Söndürme ekibi uygun yangın söndürme cihazıyla ilk müdahaleyi yapar; elektrik ve doğalgaz ana vanaları kapatılır.', 'Öğretmenler pencereleri kapatır, öğrencileri en yakın güvenli çıkıştan binadan çıkarır; dumanlı bölümlerde eğilerek ve ağız-burun kapatılarak ilerlenir. Asansör kullanılmaz.', 'Son çıkan öğretmen sınıf kapısını kapatır (kilitlemez).', 'Toplanma alanında yoklama yapılır; eksik kişiler kurtarma ekibine ve itfaiyeye bildirilir.', 'Mümkünse itfaiye eşliğinde yangın söndürücü kullanım uygulaması yapılır; tatbikat değerlendirilir.'],
+            kontrol: ['Yangın alarmı tüm bölümlerden duyuldu', 'Söndürme ekibi görev yerini aldı ve cihazı doğru kullandı', 'Elektrik / doğalgaz kesildi', 'Pencere ve kapılar kapatıldı', 'Tahliye en yakın güvenli çıkıştan yapıldı', 'Asansör kullanılmadı', 'Toplanma alanında sınıf yoklamaları yapıldı', 'Eksik kişi tespiti ve bildirimi yapıldı', 'Yangın söndürücüler dolu ve erişilebilir durumdaydı'] },
+        kbrn: { ad: 'KBRN (KİMYASAL, BİYOLOJİK, RADYOLOJİK, NÜKLEER) TATBİKATI',
+            senaryo: 'Okulumuzun yakınında bir kimyasal madde sızıntısı olduğu ve yetkililerin bölgedeki binaların kapalı alanda korunma önlemi almasını istediği varsayılmıştır.',
+            asama: ['Uyarı / anons verilir; öğrenciler ve personel bina içinde kalır, bahçedekiler derhal içeri alınır.', 'Kapı ve pencereler kapatılır; havalandırma, klima ve aspiratörler durdurulur; gerekirse kapı altları ve aralıklar ıslak bezle kapatılır.', 'Sınıflarda yoklama yapılır; tatbikat sorumlusu sayıları toplar.', 'İdare durumu yetkili kurumlara bildirir (gerçek durumda 112) ve gelecek talimatı bekler; talimat verilirse rüzgâr yönü dikkate alınarak belirlenen güvenli alana tahliye yapılır.', 'Maruz kalma şüphesi olanlar ayrılır; ilk yardım ekibi görev yapar.', '“Tehlike geçti” duyurusuyla normal düzene dönülür; tatbikat değerlendirilir.'],
+            kontrol: ['Uyarı tüm bölümlerden duyuldu', 'Bahçedekiler hızla içeri alındı', 'Kapı ve pencereler kapatıldı', 'Havalandırma / klima durduruldu', 'Sınıflarda yoklama yapıldı', 'Yetkili kurumlara bildirim canlandırıldı', 'İlk yardım ekibi görev yerini aldı', 'Personel yapılacakları biliyordu'] },
+        bomba: { ad: 'ŞÜPHELİ PAKET / BOMBA İHBARI TATBİKATI',
+            senaryo: 'Okul girişinde sahipsiz bir paket bulunduğu / okula telefonla bomba ihbarı yapıldığı varsayılmıştır.',
+            asama: ['Paketi fark eden kişi pakete dokunmaz, yerini değiştirmez; çevredekileri uzaklaştırır ve idareye haber verir.', 'İdare 112’yi arar (tatbikatta canlandırılır); telefon ihbarında arayanın söyledikleri ve ses özellikleri not edilir.', 'Paketin yakınında telsiz ve cep telefonu kullanılmaz.', 'Bina, paketin bulunduğu bölgeden uzak çıkışlar kullanılarak tahliye edilir; toplanma alanı paketten yeterince uzakta seçilir.', 'Toplanma alanında yoklama yapılır; güvenlik güçleri gelene kadar binaya kimse girmez.', 'Tatbikat değerlendirilir.'],
+            kontrol: ['Pakete dokunulmadı, çevre boşaltıldı', 'İdareye ve yetkililere bildirim canlandırıldı', 'Tahliye paketten uzak çıkışlardan yapıldı', 'Toplanma alanı güvenli mesafedeydi', 'Yoklama yapıldı', 'Binaya izinsiz giriş engellendi'] },
+        ikaz: { ad: 'İKAZ-ALARM VE TAHLİYE TATBİKATI',
+            senaryo: 'Sivil savunma ikaz-alarm işaretlerinin tanıtılması ve alarm duyulduğunda personel ile öğrencilerin belirlenen korunma yerine / toplanma alanına intikali amaçlanmıştır.',
+            asama: ['İkaz-alarm işaretleri (sarı ihtar, kırmızı ikaz, beyaz ikaz) personel ve öğrencilere tanıtılır.', 'Alarm verilir; öğrenciler öğretmenleri eşliğinde belirlenen korunma yerine / toplanma alanına gider.', 'Korunma yerinde / toplanma alanında yoklama yapılır.', 'Tehlikenin geçtiği duyurulur; normal düzene dönülür.', 'Tatbikat değerlendirilir.'],
+            kontrol: ['İkaz-alarm işaretleri tanıtıldı', 'Alarm tüm bölümlerden duyuldu', 'İntikal düzenli yapıldı', 'Yoklama yapıldı', 'Ekipler görev yerlerini aldı'] },
+        ilkyardim: { ad: 'İLK YARDIM VE KURTARMA UYGULAMASI',
+            senaryo: 'Okul içinde bir kaza sonucu yaralanan öğrenciye ilk yardım yapılması ve güvenli şekilde taşınması uygulanmıştır.',
+            asama: ['Olay yeri güvenliği sağlanır; yaralının durumu değerlendirilir.', '112 aranır (tatbikatta canlandırılır).', 'İlk yardım ekibi temel ilk yardım uygulamalarını yapar.', 'Kurtarma ekibi yaralıyı uygun taşıma tekniğiyle güvenli alana taşır.', 'Uygulama değerlendirilir.'],
+            kontrol: ['Olay yeri güvenliği sağlandı', 'İlk yardım çantası hazır ve eksiksizdi', 'İlk yardım uygulamaları doğru yapıldı', 'Taşıma tekniği doğru uygulandı', '112 bildirimi canlandırıldı'] },
+        genel: { ad: 'TATBİKAT', senaryo: '', asama: ['Uyarı verilir.', 'Belirlenen plan uygulanır.', 'Toplanma alanında yoklama yapılır.', 'Tatbikat değerlendirilir.'], kontrol: ['Uyarı tüm bölümlerden duyuldu', 'Plan uygulandı', 'Yoklama yapıldı'] }
+    };
+    function ss() { return state.sivilSavunma || {}; }
+    function ekipTablo() {
+        var s = ss(), buyuk = s.okulTuru === 'buyuk', E = s[buyuk ? 'servislerBuyuk' : 'ekiplerKucuk'] || {};
+        var adlar = buyuk ? { kontrolMerkezi: 'Kontrol Merkezi ve Karargâh', emniyetKilavuz: 'Emniyet ve Kılavuz', itfaiye: 'İtfaiye', kurtarma: 'Kurtarma', ilkyardim: 'İlk Yardım', sosyalYardim: 'Sosyal Yardım', teknikOnarim: 'Teknik Onarım' } : { sondurme: 'Söndürme Ekibi', kurtarma: 'Kurtarma Ekibi', ilkyardim: 'İlk Yardım Ekibi', koruma: 'Koruma Ekibi' };
+        return '<table style="width:100%;border-collapse:collapse;font-size:9.5pt;margin:6px 0"><tr><th style="' + TD + '">Ekip / Servis</th><th style="' + TD + '">Başkanı</th><th style="' + TD + '">Üyeler</th></tr>' +
+            Object.keys(adlar).map(function (k) { var e = E[k] || {}; return '<tr><td style="' + TD + ';font-weight:bold">' + adlar[k] + '</td><td style="' + TD + '">' + esc(personel(e.baskanId)) + '</td><td style="' + TD + '">' + esc((e.uyeIds || []).map(personel).filter(Boolean).join(', ')) + '</td></tr>'; }).join('') + '</table>';
+    }
+    window.ssTatEvrakAc = function (i, tur) { var s = ss(); s.tatEvrak = (s.tatEvrak && s.tatEvrak.i === i && s.tatEvrak.tur === tur) ? null : { i: i, tur: tur }; yenile(); setTimeout(function () { var el = document.getElementById('ss-tat-panel'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); };
+    window.ssTatSet = function (i, bolum, k, v) { var t = (ss().tatbikatlar || [])[i]; if (!t) return; if (!t[bolum] || typeof t[bolum] !== 'object') t[bolum] = {}; t[bolum][k] = v; yenile(); };
+    window.ssTatKontrol = function (i, j, v) { var t = (ss().tatbikatlar || [])[i]; if (!t) return; if (!t.rapor) t.rapor = {}; if (!t.rapor.kontrol) t.rapor.kontrol = {}; t.rapor.kontrol[j] = v; yenile(); };
+    window.ssTatEvrakHtml = function () {
+        var s = ss(), te = s.tatEvrak; if (!te) return '';
+        var t = (s.tatbikatlar || [])[te.i]; if (!t) return '';
+        var k = tatTur(t.tur), T = TAT[k], i = te.i, p = t.plan || {}, r = t.rapor || {}, kt = r.kontrol || {};
+        var sorumlu = p.sorumlu || '', baslik = (k === 'genel' ? UP(t.tur || 'TATBİKAT') + ' TATBİKATI' : T.ad);
+        var f = function (bol, key, et, v, ph, tip) { return '<label class="block text-[11px] font-bold text-slate-600">' + et + '<input ' + (tip ? 'type="' + tip + '"' : '') + ' value="' + esc(v || '') + '" placeholder="' + esc(ph || '') + '" onchange="ssTatSet(' + i + ',\'' + bol + '\',\'' + key + '\',this.value)" class="' + inp + '"></label>'; };
+        var ta = function (bol, key, et, v, ph) { return '<label class="block text-[11px] font-bold text-slate-600 md:col-span-2">' + et + '<textarea rows="3" placeholder="' + esc(ph || '') + '" onchange="ssTatSet(' + i + ',\'' + bol + '\',\'' + key + '\',this.value)" class="' + inp + '">' + esc(v || '') + '</textarea></label>'; };
+        var h = '<div id="ss-tat-panel" class="no-print bg-white border-2 border-indigo-200 rounded-xl p-4 space-y-3 mt-4"><div class="flex flex-wrap items-center gap-2"><h4 class="font-bold text-slate-800 text-sm flex-1">' + (te.tur === 'plan' ? '📝 Tatbikat Planı' : '📊 Tatbikat Raporu') + ' — ' + esc(t.tur || '') + ' (' + esc(t.tarih || 'tarih yok') + ')</h4>' +
+            '<button type="button" onclick="ssTatEvrakAc(' + i + ',\'' + (te.tur === 'plan' ? 'rapor' : 'plan') + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-300 bg-white">' + (te.tur === 'plan' ? '📊 Rapora geç' : '📝 Plana geç') + '</button><button type="button" onclick="ssTatEvrakAc(' + i + ',\'' + te.tur + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-300 bg-white">✕ Kapat</button></div>';
+        if (te.tur === 'plan') {
+            h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2">' + f('plan', 'saat', 'Başlama saati', p.saat, '10.40') + f('plan', 'yer', 'Tatbikat yeri', p.yer, 'Tüm okul binası') + f('plan', 'sorumlu', 'Tatbikat sorumlusu', p.sorumlu, 'Müdür yardımcısı') + f('plan', 'gozlemci', 'Gözlemciler', p.gozlemci, 'İtfaiye, AFAD, MEB AKUB…') +
+                ta('plan', 'senaryo', 'Senaryo (boş bırakılırsa örnek senaryo yazılır)', p.senaryo, T.senaryo) + ta('plan', 'ek', 'Ek görev / açıklama', p.ek, 'Ör. engelli öğrenciler için görevlendirilen personel') + '</div>';
+        } else {
+            h += '<div class="grid grid-cols-1 md:grid-cols-4 gap-2">' + f('rapor', 'tarih', 'Yapıldığı tarih', r.tarih, '', 'date') + f('rapor', 'baslama', 'Başlama saati', r.baslama, '10.40') + f('rapor', 'sure', 'Tahliye / uygulama süresi', r.sure, '2 dk 40 sn') + f('rapor', 'gozlemci', 'Gözlemciler / katılan kurumlar', r.gozlemci, 'İtfaiye, AFAD…') +
+                f('rapor', 'ogrenci', 'Katılan öğrenci sayısı', r.ogrenci, '', 'number') + f('rapor', 'personel', 'Katılan personel sayısı', r.personel, '', 'number') + f('rapor', 'sorumlu', 'Raporu hazırlayan', r.sorumlu, sorumlu) + '<div></div>' +
+                '<div class="md:col-span-4"><p class="text-[11px] font-bold text-slate-600 mb-1">Gözlem kontrol listesi</p><div class="grid grid-cols-1 md:grid-cols-2 gap-1">' + T.kontrol.map(function (m, j) { var v = kt[j] || ''; return '<div class="flex items-center gap-2 text-xs"><select onchange="ssTatKontrol(' + i + ',' + j + ',this.value)" class="border rounded px-1 py-0.5 text-[11px] ' + (v === 'h' ? 'bg-rose-50 border-rose-300' : v === 'e' ? 'bg-emerald-50 border-emerald-300' : 'bg-amber-50 border-amber-200') + '"><option value=""' + (!v ? ' selected' : '') + '>—</option><option value="e"' + (v === 'e' ? ' selected' : '') + '>Evet</option><option value="h"' + (v === 'h' ? ' selected' : '') + '>Hayır</option></select><span>' + esc(m) + '</span></div>'; }).join('') + '</div></div>' +
+                ta('rapor', 'olumlu', 'Olumlu yönler', r.olumlu) + ta('rapor', 'aksaklik', 'Aksaklıklar', r.aksaklik) + ta('rapor', 'oneri', 'Alınacak önlemler / öneriler', r.oneri) + '</div>';
+        }
+        h += '<p class="text-[10px] text-slate-500">Ekip bilgileri “Ekip / Servisler”, toplanma alanı “Genel Bilgiler” sekmesinden gelir. Belge, Düzenle / Yazdır / PDF / Word düğmeleriyle çıkarılır.</p></div>';
+        var bilgiSat = [['Tatbikatın türü', esc(t.tur || '')], ['Tarihi / saati', esc(te.tur === 'rapor' ? (r.tarih ? trT(r.tarih) : (t.tarih || '')) : (t.tarih || '')) + ' — ' + nokta(te.tur === 'rapor' ? r.baslama : p.saat)], ['Yeri', nokta(p.yer)], ['Katılımcılar', esc(t.katilimci || '')], ['Acil durum toplanma alanı', nokta(s.toplanmaAlani)]];
+        if (te.tur === 'plan') {
+            h += belge('ss-tat-plan-' + i, antet() + '<p style="text-align:center;font-weight:bold;margin:12px 0 6px">' + esc(baslik) + ' PLANI</p>' +
+                bilgi(bilgiSat.concat([['Tatbikat sorumlusu', nokta(p.sorumlu)], ['Gözlemciler', nokta(p.gozlemci)]])) +
+                '<p style="font-weight:bold;margin:8px 0 2px">1. Amaç</p><p style="text-align:justify;margin:0">Okul afet ve acil durum planının uygulanabilirliğini denemek; öğrenci ve personelin acil durumda doğru ve hızlı davranma alışkanlığı kazanmasını sağlamak, ekiplerin görevlerini uygulamalı olarak pekiştirmek.</p>' +
+                '<p style="font-weight:bold;margin:8px 0 2px">2. Senaryo</p><p style="text-align:justify;margin:0;white-space:pre-wrap">' + esc(p.senaryo || T.senaryo) + '</p>' +
+                '<p style="font-weight:bold;margin:8px 0 2px">3. Uygulama aşamaları</p><ol style="margin:0 0 0 18px;padding:0">' + T.asama.map(function (a) { return '<li style="margin-bottom:2px">' + esc(a) + '</li>'; }).join('') + '</ol>' +
+                '<p style="font-weight:bold;margin:8px 0 2px">4. Görevli ekipler</p>' + ekipTablo() +
+                (p.ek ? '<p style="font-weight:bold;margin:8px 0 2px">5. Ek görevler / açıklamalar</p><p style="margin:0;white-space:pre-wrap">' + esc(p.ek) + '</p>' : '') +
+                '<p style="font-size:9.5pt;margin-top:8px">Tatbikat öncesinde öğrenci ve personel bilgilendirilir; tatbikatta gerçek bir yaralanma veya tehlike olması hâlinde tatbikat derhal durdurulur.</p>' +
+                imza([[p.sorumlu, 'Tatbikat Sorumlusu', 'Hazırlayan'], [mudur(), 'Okul Müdürü', 'UYGUNDUR · ' + trT(bugun())]]));
+        } else {
+            h += belge('ss-tat-rapor-' + i, antet() + '<p style="text-align:center;font-weight:bold;margin:12px 0 6px">' + esc(baslik) + ' RAPORU</p>' +
+                bilgi(bilgiSat.concat([['Tahliye / uygulama süresi', nokta(r.sure)], ['Katılan öğrenci / personel', nokta(r.ogrenci) + ' öğrenci, ' + nokta(r.personel) + ' personel'], ['Gözlemciler / katılan kurumlar', nokta(r.gozlemci)]])) +
+                '<p style="font-weight:bold;margin:8px 0 4px">Gözlem kontrol listesi</p><table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="' + TD + ';width:6%">No</th><th style="' + TD + '">Gözlenen husus</th><th style="' + TD + ';width:10%">Evet</th><th style="' + TD + ';width:10%">Hayır</th></tr>' +
+                T.kontrol.map(function (m, j) { return '<tr><td style="' + TD + ';text-align:center">' + (j + 1) + '</td><td style="' + TD + '">' + esc(m) + '</td><td style="' + TD + ';text-align:center">' + (kt[j] === 'e' ? 'X' : '') + '</td><td style="' + TD + ';text-align:center">' + (kt[j] === 'h' ? 'X' : '') + '</td></tr>'; }).join('') + '</table>' +
+                '<p style="font-weight:bold;margin:8px 0 2px">Olumlu yönler</p>' + metin(r.olumlu) +
+                '<p style="font-weight:bold;margin:4px 0 2px">Tespit edilen aksaklıklar</p>' + metin(r.aksaklik) +
+                '<p style="font-weight:bold;margin:4px 0 2px">Alınacak önlemler / öneriler</p>' + metin(r.oneri) +
+                imza([[r.sorumlu || p.sorumlu, 'Tatbikat Sorumlusu'], [String(r.gozlemci || p.gozlemci || '').split(',')[0], 'Gözlemci'], [mudur(), 'Okul Müdürü']]));
+        }
+        return h;
+    };
+
+    /* =============== 2) DENETİM FORMLARI =============== */
+    var FORMLAR = {
+        servis: { ad: 'OKUL SERVİS ARAÇLARI DENETİM FORMU', kisa: 'Servis Araçları', ico: '🚌',
+            dayanak: 'Okul Servis Araçları Yönetmeliği (RG 25.10.2017/30221) ve Taşıma Yoluyla Eğitime Erişim Yönetmeliği',
+            alanlar: [['plaka', 'Araç plakası'], ['marka', 'Marka / model / yıl'], ['kapasite', 'Oturma kapasitesi'], ['ogrenci', 'Taşınan öğrenci sayısı'], ['sofor', 'Şoför adı soyadı'], ['rehber', 'Rehber personel'], ['firma', 'Taşımacı / firma'], ['guzergah', 'Güzergâh']],
+            bolum: [['A. Belgeler', ['Okul Servis Aracı Özel İzin Belgesi (güzergâh izin belgesi) araçta ve geçerli', 'Araç muayenesi geçerli', 'Zorunlu mali sorumluluk (trafik) sigortası geçerli', 'Zorunlu karayolu yolcu taşımacılığı koltuk ferdi kaza sigortası geçerli', 'Okul Servis Aracı Bakım ve Onarım Takip Formu araçta ve güncel', 'Taşıma sözleşmesi (okul / veli ile) mevcut', 'Şoförün sürücü belgesi ve deneyimi yönetmelik şartlarına uygun', 'Şoför ve rehber personelin adli sicil kaydı yönetmelik şartlarına uygun (belgesi okulda)', 'Şoför ve rehber personelin kimlik ve iletişim bilgileri okulda kayıtlı']],
+                ['B. Araç ve donanım', ['Aracın arkasında “OKUL TAŞITI” yazılı reflektif levha var', 'Önde ve arkada çalışır durumda “DUR” ışıklı uyarı lambası var', 'Her koltukta (öğrenci ve çocuk için üç nokta) emniyet kemeri var ve çalışıyor', 'Araç takip sistemi çalışıyor; kayıtlar en az 30 gün saklanıyor', 'Kapılar şoför tarafından açılıp kapatılabiliyor', 'Isıtma / soğutma sistemi çalışıyor', 'Camlarda renkli film tabakası yok', 'Taşıma sırasında görüntü ve müzik sistemi kullanılmıyor', 'İlk yardım çantası, yangın söndürme cihazı (dolu, süresi geçmemiş), reflektör ve takoz araçta', 'Lastikler mevsime uygun ve diş derinliği yeterli', 'Araç içi temiz; koltuklar sağlam, iç aydınlatma çalışıyor', 'Aracın yaşı yetkili kurulun (UKOME vb.) belirlediği sınıra uygun']],
+                ['C. Taşıma düzeni', ['Okul öncesi ve ilköğretim öğrencileri taşınıyorsa araçta rehber personel bulunuyor', 'Araç kapasitesinden fazla öğrenci taşınmıyor', 'Öğrenciler emniyet kemerini takıyor', 'Öğrenci listesi ve veli iletişim bilgileri araçta bulunuyor', 'Öğrenciler belirlenen güvenli noktada indirilip bindiriliyor', 'Şoför araçta sigara içmiyor, içilmesine izin vermiyor', 'Şoför seyir hâlinde cep telefonu kullanmıyor', 'Belirlenen güzergâha ve saatlere uyuluyor', 'Şoför veya rehber personel değişikliği okula bildiriliyor']]],
+            not: 'Uygunsuzluklar taşımacıya yazılı olarak bildirilir; giderilmeyen veya ağır uygunsuzluklar ilgili makama (servis araçları denetim komisyonu / il-ilçe millî eğitim müdürlüğü) iletilir.',
+            imza: [['Denetleyen', 'Müdür Yardımcısı / Servis Sorumlusu'], ['Tebliğ alan', 'Şoför'], ['Onay', 'Okul Müdürü']] },
+        pansiyon: { ad: 'PANSİYON DENETİM FORMU', kisa: 'Pansiyon', ico: '🛏️',
+            dayanak: 'Millî Eğitim Bakanlığına Bağlı Okul Pansiyonları Yönetmeliği, okul pansiyon iç yönergesi ve İSG pansiyonlu okul denetim kriterleri',
+            alanlar: [['bolum', 'Denetlenen bölüm(ler)'], ['mevcut', 'Pansiyon öğrenci mevcudu'], ['nobetci', 'Nöbetçi belletici(ler)']],
+            bolum: [['A. Yatakhaneler', ['Yatakhaneler temiz, havalandırılmış ve ısınma yeterli', 'Yatak ve nevresimler temiz; değişim çizelgesi uygulanıyor', 'Ranza korkulukları ve merdivenleri sağlam', 'Dolaplar sabitlenmiş, kilitlenebilir durumda', 'Aydınlatma ve acil durum aydınlatması çalışıyor', 'Priz ve elektrik tesisatı sağlam, kapaklı', 'Yatakhane kapıları acil durumda kolayca açılabiliyor']],
+                ['B. Etüt ve ortak alanlar', ['Etüt salonu aydınlık, düzenli ve yeterli', 'Etüt yoklamaları yapılıp kayda geçiriliyor', 'Koridor ve merdivenler temiz, kaçış yolları açık', 'Çamaşırhane ve kurutma alanı düzenli']],
+                ['C. Banyo, tuvalet ve lavabolar', ['Temiz ve bakımlı; temizlik çizelgesi asılı ve imzalanıyor', 'Sıcak su, sabun ve kurulama malzemesi yeterli', 'Zeminler kaydırmaz, ıslak zemin uyarısı kullanılıyor']],
+                ['Ç. Yemekhane ve mutfak', ['Yemek listesi (menü) asılı ve uygulanıyor', 'Her öğünden numune alınıp 72 saat uygun koşulda saklanıyor', 'Gıda hijyeni denetimi EK-1 formuyla yapılıyor', 'Erzak / ambar giriş-çıkışları kayıtlı']],
+                ['D. Güvenlik ve acil durum', ['Yangın söndürme cihazları dolu, yerleri işaretli', 'Duman / yangın algılama sistemi çalışıyor', 'Tahliye planı ve acil çıkış işaretleri asılı', 'Gece tahliye tatbikatı yapıldı', 'Giriş-çıkış kontrolü yapılıyor; ziyaretçi defteri tutuluyor', 'Kamera sistemi çalışıyor (varsa)']],
+                ['E. Nöbet, sağlık ve kayıtlar', ['Belletici nöbet çizelgesi asılı ve uygulanıyor', 'Nöbet defteri düzenli dolduruluyor', 'Akşam ve gece yoklamaları yapılıp kayda geçiriliyor', 'Hafta sonu ve gece izinleri veli dilekçesine dayanıyor, kayıtlı', 'İlk yardım dolabı / revir hazır; öğrenci ilaçları görevli personelce muhafaza ediliyor', 'Sürekli tedavi gerektiren öğrencilerin listesi nöbetçide mevcut', 'Pansiyon iç yönergesi güncel ve öğrencilere tebliğ edilmiş', 'Öğrenci ve veli iletişim listesi güncel']]],
+            not: 'Gıda işletmesi (mutfak ve yemekhane) hijyen denetimi ayrıca Kantin / Yemekhane EK-1 formuyla yapılır.',
+            imza: [['Denetleyen', 'Pansiyondan Sorumlu Müdür Yardımcısı'], ['', 'Belletici Öğretmen'], ['Onay', 'Okul Müdürü']] },
+        temizlik: { ad: 'TEMİZLİK VE HİJYEN DENETİM FORMU', kisa: 'Temizlik ve Hijyen', ico: '🧼',
+            dayanak: 'MEB Eğitim Kurumlarında Hijyen Şartlarının Geliştirilmesi, Enfeksiyon Önleme ve Kontrol Kılavuzu ve okulun temizlik planı',
+            alanlar: [['alan', 'Denetlenen alan(lar)'], ['personel', 'Temizlik personeli']],
+            bolum: [['A. Genel', ['Okulun temizlik planı ve sorumluları belirlenmiş', 'Temizlik çizelgeleri ilgili alanlarda asılı ve imzalanıyor', 'Temizlik malzemeleri etiketli, kilitli dolapta ve öğrencilerin ulaşamayacağı yerde', 'Kullanılan kimyasalların güvenlik bilgi formları mevcut', 'Temizlik personeli eldiven vb. kişisel koruyucu donanım kullanıyor', 'Tuvalet ve diğer alanlar için ayrı (renk kodlu) temizlik malzemesi kullanılıyor']],
+                ['B. Derslikler ve ortak alanlar', ['Derslikler her gün temizleniyor', 'Derslikler teneffüslerde havalandırılıyor', 'Kapı kolları, sıralar, tırabzan gibi sık dokunulan yüzeyler düzenli siliniyor', 'Koridor ve merdivenler temiz; ıslak zeminde uyarı levhası kullanılıyor', 'Öğretmenler odası ve idari bölümler temiz', 'Spor salonu ve soyunma odaları temiz (varsa)']],
+                ['C. Tuvalet ve lavabolar', ['Tuvaletler gün içinde düzenli aralıklarla temizleniyor', 'Sıvı sabun ve kâğıt havlu / el kurutma cihazı mevcut', 'Tuvalet kâğıdı mevcut', 'Musluk, sifon ve rezervuarlar çalışıyor; kötü koku yok', 'Çöp kovaları kapaklı (tercihen pedallı)']],
+                ['Ç. Su, atık ve haşere', ['Su depoları periyodik olarak temizleniyor, kayıt tutuluyor (varsa)', 'Su sebilleri / çeşmeler temiz ve bakımlı', 'Çöpler düzenli boşaltılıyor; atıklar ayrıştırılıyor', 'Çöp konteyner alanı temiz', 'Haşere ile mücadele (ilaçlama) periyodik ve kayıtlı']],
+                ['D. Bahçe ve çevre', ['Okul bahçesi temiz; cam kırığı, kesici-delici atık yok', 'Kantin / yemekhane çevresi temiz', 'Oyun alanları temiz ve bakımlı']]],
+            not: 'Uygun olmayan maddeler için sorumlu ve süre belirlenerek düzeltici işlem yapılır; bir sonraki denetimde kontrol edilir.',
+            imza: [['Denetleyen', 'Müdür Yardımcısı'], ['', 'Temizlik Sorumlusu'], ['Onay', 'Okul Müdürü']] }
+    };
+    function DF() { if (!state.denetimFormlari || typeof state.denetimFormlari !== 'object') state.denetimFormlari = {}; var d = state.denetimFormlari; if (!d.kayit) d.kayit = { servis: [], pansiyon: [], temizlik: [] }; Object.keys(FORMLAR).forEach(function (k) { if (!Array.isArray(d.kayit[k])) d.kayit[k] = []; }); return d; }
+    function pansiyonVar() { try { var p = okulProfilEnsure(); return !!(p && p.sart && p.sart.pansiyon); } catch (e) { return false; } }
+    function maddeler(F) { var l = []; F.bolum.forEach(function (b, bi) { b[1].forEach(function (m, mi) { l.push({ id: bi + '-' + mi, m: m }); }); }); return l; }
+    function aktifKayit() { var d = DF(); if (!d.form) return null; return d.kayit[d.form].find(function (x) { return x.id === d.secili; }) || null; }
+    window.dfFormSec = function (k) { var d = DF(); d.form = d.form === k ? null : k; d.secili = null; yenile(); };
+    window.dfYeni = function () {
+        var d = DF(); if (!d.form) return;
+        var r = { id: String(generateId()), tarih: bugun(), bilgi: {}, cevap: {}, aciklama: {}, denetleyen: '' };
+        if (d.form === 'servis') { try { var a = (state.tasimaliEgitim && state.tasimaliEgitim.araclar || []).find(function (x) { return x.plaka && !d.kayit.servis.some(function (k) { return k.bilgi.plaka === x.plaka; }); }); if (a) r.bilgi = { plaka: a.plaka, marka: [a.marka, a.model].filter(Boolean).join(' '), kapasite: a.kapasite || '', ogrenci: a.ogrenciSayisi || '', sofor: a.sofor || '', rehber: a.rehber || '', firma: state.tasimaliEgitim.firma || '', guzergah: state.tasimaliEgitim.guzergah || '' }; } catch (e) {} }
+        d.kayit[d.form].unshift(r); d.secili = r.id; yenile();
+    };
+    window.dfAracDoldur = function (i) { var r = aktifKayit(), a = (state.tasimaliEgitim && state.tasimaliEgitim.araclar || [])[i]; if (!r || !a) return; r.bilgi = Object.assign(r.bilgi || {}, { plaka: a.plaka, marka: [a.marka, a.model].filter(Boolean).join(' '), kapasite: a.kapasite || '', ogrenci: a.ogrenciSayisi || '', sofor: a.sofor || '', rehber: a.rehber || '', firma: state.tasimaliEgitim.firma || '', guzergah: state.tasimaliEgitim.guzergah || '' }); yenile(); };
+    window.dfKayitSec = function (id) { var d = DF(); d.secili = d.secili === id ? null : id; yenile(); };
+    window.dfKayitSil = function (id) { if (!confirm('Bu denetim kaydı silinsin mi?')) return; var d = DF(); d.kayit[d.form] = d.kayit[d.form].filter(function (x) { return x.id !== id; }); if (d.secili === id) d.secili = null; yenile(); };
+    window.dfSet = function (alan, k, v) { var r = aktifKayit(); if (!r) return; if (alan) { if (!r[alan]) r[alan] = {}; r[alan][k] = v; } else r[k] = v; yenile(); };
+    window.dfTumu = function (v) { var r = aktifKayit(), d = DF(); if (!r) return; maddeler(FORMLAR[d.form]).forEach(function (x) { if (!r.cevap[x.id]) r.cevap[x.id] = v; }); yenile(); };
+    function sayim(F, r) { var e = 0, h = 0, b = 0; maddeler(F).forEach(function (x) { var c = r.cevap[x.id]; if (c === 'e') e++; else if (c === 'h') h++; else if (c !== 'd') b++; }); return { e: e, h: h, b: b }; }
+    function formBelge(k, r) {
+        var F = FORMLAR[k], s = sayim(F, r), no = 0;
+        var rows = F.bolum.map(function (b, bi) {
+            return '<tr><td colspan="5" style="' + TD + ';background:#e5e7eb;font-weight:bold">' + esc(b[0]) + '</td></tr>' + b[1].map(function (m, mi) { var id = bi + '-' + mi, c = r.cevap[id]; no++; return '<tr style="page-break-inside:avoid"><td style="' + TD + ';text-align:center">' + no + '</td><td style="' + TD + '">' + esc(m) + '</td><td style="' + TD + ';text-align:center">' + (c === 'e' ? 'X' : '') + '</td><td style="' + TD + ';text-align:center">' + (c === 'h' ? 'X' : c === 'd' ? '—' : '') + '</td><td style="' + TD + '">' + esc((r.aciklama || {})[id] || (c === 'd' ? 'Uygulanmaz' : '')) + '</td></tr>'; }).join('');
+        }).join('');
+        return belge('df-' + k + '-' + r.id, antet() + '<p style="text-align:center;font-weight:bold;margin:10px 0 2px">' + esc(F.ad) + '</p><p style="text-align:center;font-size:9pt;margin:0 0 6px">(' + esc(F.dayanak) + ')</p>' +
+            bilgi([['Denetim tarihi', trT(r.tarih)]].concat(F.alanlar.map(function (a) { return [a[1], nokta((r.bilgi || {})[a[0]])]; }))) +
+            '<table style="width:100%;border-collapse:collapse;font-size:9.5pt"><tr><th style="' + TD + ';width:6%">No</th><th style="' + TD + '">Denetim maddesi</th><th style="' + TD + ';width:9%">Uygun</th><th style="' + TD + ';width:9%">Uygun değil</th><th style="' + TD + ';width:24%">Açıklama</th></tr>' + rows + '</table>' +
+            '<p style="margin:8px 0 2px"><b>Sonuç:</b> ' + s.e + ' madde uygun, ' + s.h + ' madde uygun değil' + (s.b ? ', ' + s.b + ' madde değerlendirilmedi' : '') + '.</p>' +
+            '<p style="margin:4px 0 2px"><b>Genel değerlendirme / yapılacaklar:</b></p>' + metin(r.genel) +
+            '<p style="font-size:9pt;margin:4px 0">' + esc(F.not) + '</p>' +
+            imza(F.imza.map(function (x, i) { return [i === 0 ? r.denetleyen : i === F.imza.length - 1 ? mudur() : (k === 'servis' ? (r.bilgi || {}).sofor : ''), x[1], x[0]]; })));
+    }
+    window.renderDenetimFormlari = function () {
+        var d = DF(), btn = 'text-left px-4 py-3 rounded-xl border-2 hover:shadow-sm';
+        var h = '<div class="space-y-4"><div class="no-print bg-white border border-slate-200 rounded-xl p-4"><h4 class="font-bold text-slate-800 text-sm mb-1">📋 Denetim Formları</h4><p class="text-[11px] text-slate-600 mb-3">Okulun kendi yaptığı periyodik denetimler. Her denetim ayrı kayıt olarak saklanır; önceki denetimler listede kalır.</p>' +
+            '<div class="grid grid-cols-1 md:grid-cols-3 gap-2">' + Object.keys(FORMLAR).map(function (k) { var F = FORMLAR[k], n = d.kayit[k].length, son = d.kayit[k][0]; return '<button type="button" onclick="dfFormSec(\'' + k + '\')" class="' + btn + (d.form === k ? ' border-indigo-500 bg-indigo-50' : ' border-slate-200 bg-white') + '"><span class="block font-bold text-sm">' + F.ico + ' ' + esc(F.kisa) + '</span><span class="block text-[11px] text-slate-500">' + (n ? n + ' denetim · son: ' + trT(son.tarih) : 'Henüz denetim yok') + (k === 'pansiyon' && !pansiyonVar() ? ' · Okul Profili’nde pansiyon işaretli değil' : '') + '</span></button>'; }).join('') + '</div>' +
+            '<div class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-2">' +
+            '<button type="button" onclick="switchTab(\'komisyonlar\');kurulTutanakAc(422)" class="' + btn + ' border-orange-300 bg-orange-50"><span class="block font-bold text-sm text-orange-800">🍽️ Kantin / Yemekhane Hijyen Denetimi (EK-1)</span><span class="block text-[11px] text-orange-700">Yemekhane için de aynı resmî EK-1 formu kullanılır; formda işletme türünden “Yemekhane”yi işaretleyin.</span></button>' +
+            '<button type="button" onclick="switchTab(\'sivilSavunma\');ssSetView(\'tatbikatlar\')" class="' + btn + ' border-rose-300 bg-rose-50"><span class="block font-bold text-sm text-rose-800">🎯 Tatbikat Planları ve Raporları</span><span class="block text-[11px] text-rose-700">Sivil Savunma → Tatbikatlar: her tatbikat için plan ve rapor.</span></button></div></div>';
+        if (!d.form) return h + '</div>';
+        var F = FORMLAR[d.form], liste = d.kayit[d.form];
+        h += '<div class="no-print bg-white border border-slate-200 rounded-xl p-4"><div class="flex flex-wrap items-center gap-2 mb-2"><h4 class="font-bold text-slate-800 text-sm flex-1">' + F.ico + ' ' + esc(F.ad) + '</h4><button type="button" onclick="dfYeni()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">＋ Yeni denetim</button></div>' +
+            (liste.length ? '<div class="flex flex-wrap gap-1.5">' + liste.map(function (r) { var s = sayim(F, r); return '<button type="button" onclick="dfKayitSec(\'' + r.id + '\')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ' + (d.secili === r.id ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white border-slate-300') + '">' + trT(r.tarih) + (r.bilgi && (r.bilgi.plaka || r.bilgi.bolum || r.bilgi.alan) ? ' · ' + esc(r.bilgi.plaka || r.bilgi.bolum || r.bilgi.alan) : '') + (s.h ? ' · <span class="' + (d.secili === r.id ? '' : 'text-rose-600') + '">' + s.h + ' uygunsuz</span>' : '') + '</button>'; }).join('') + '</div>' : '<p class="text-xs text-slate-500">“Yeni denetim” ile başlayın.</p>') + '</div>';
+        var r = aktifKayit(); if (!r) return h + '</div>';
+        var araclar = (d.form === 'servis' && state.tasimaliEgitim && state.tasimaliEgitim.araclar || []).filter(function (a) { return a.plaka; });
+        h += '<div class="no-print bg-white border-2 border-indigo-200 rounded-xl p-4 space-y-3">' +
+            '<div class="grid grid-cols-1 md:grid-cols-4 gap-2"><label class="block text-[11px] font-bold text-slate-600">Denetim tarihi<input type="date" value="' + esc(r.tarih) + '" onchange="dfSet(null,\'tarih\',this.value)" class="' + inp + '"></label>' +
+            '<label class="block text-[11px] font-bold text-slate-600">Denetleyen<input value="' + esc(r.denetleyen || '') + '" list="df-personel" onchange="dfSet(null,\'denetleyen\',this.value)" class="' + inp + '"></label>' +
+            F.alanlar.map(function (a) { return '<label class="block text-[11px] font-bold text-slate-600">' + esc(a[1]) + '<input value="' + esc((r.bilgi || {})[a[0]] || '') + '" onchange="dfSet(\'bilgi\',\'' + a[0] + '\',this.value)" class="' + inp + '"></label>'; }).join('') + '</div>' +
+            '<datalist id="df-personel">' + (state.staff || []).map(function (s) { return '<option value="' + esc(s.name) + '">'; }).join('') + '</datalist>' +
+            (araclar.length ? '<div class="flex flex-wrap gap-1.5 items-center text-[11px]"><span class="font-bold text-slate-600">Taşımalı Eğitim’deki araçtan doldur:</span>' + araclar.map(function (a) { var i = state.tasimaliEgitim.araclar.indexOf(a); return '<button type="button" onclick="dfAracDoldur(' + i + ')" class="px-2 py-0.5 rounded border border-slate-300 bg-white">' + esc(a.plaka) + '</button>'; }).join('') + '</div>' : '') +
+            '<div class="flex flex-wrap gap-1.5 items-center text-[11px]"><span class="font-bold text-slate-600">Boş kalanları:</span><button type="button" onclick="dfTumu(\'e\')" class="px-2 py-0.5 rounded border border-emerald-300 bg-emerald-50">Uygun yap</button><button type="button" onclick="dfTumu(\'d\')" class="px-2 py-0.5 rounded border border-slate-300 bg-white">Uygulanmaz yap</button><button type="button" onclick="dfKayitSil(\'' + r.id + '\')" class="ml-auto text-rose-600 underline">Bu denetimi sil</button></div>' +
+            F.bolum.map(function (b, bi) {
+                return '<div><p class="text-xs font-bold text-slate-700 bg-slate-100 rounded px-2 py-1">' + esc(b[0]) + '</p>' + b[1].map(function (m, mi) {
+                    var id = bi + '-' + mi, c = r.cevap[id] || '';
+                    var sec = function (v, et, cls) { return '<button type="button" onclick="dfSet(\'cevap\',\'' + id + '\',\'' + (c === v ? '' : v) + '\')" class="px-2 py-0.5 rounded border text-[11px] font-bold ' + (c === v ? cls : 'bg-white border-slate-300 text-slate-600') + '">' + et + '</button>'; };
+                    return '<div class="flex flex-wrap md:flex-nowrap items-center gap-1.5 py-1 border-b border-slate-100 ' + (c === 'h' ? 'bg-rose-50' : !c ? 'bg-amber-50/40' : '') + '"><span class="text-xs flex-1 min-w-[12rem]">' + esc(m) + '</span>' + sec('e', 'Uygun', 'bg-emerald-600 text-white border-emerald-600') + sec('h', 'Uygun değil', 'bg-rose-600 text-white border-rose-600') + sec('d', 'Yok / uygulanmaz', 'bg-slate-500 text-white border-slate-500') +
+                        '<input value="' + esc((r.aciklama || {})[id] || '') + '" placeholder="Açıklama" onchange="dfSet(\'aciklama\',\'' + id + '\',this.value)" class="border border-slate-200 rounded px-1.5 py-0.5 text-[11px] w-full md:w-48"></div>';
+                }).join('') + '</div>';
+            }).join('') +
+            '<label class="block text-[11px] font-bold text-slate-600">Genel değerlendirme / yapılacaklar<textarea rows="2" onchange="dfSet(null,\'genel\',this.value)" class="' + inp + '">' + esc(r.genel || '') + '</textarea></label>' +
+            '<p class="text-[10px] text-slate-500">Sarı satırlar henüz değerlendirilmedi, kırmızılar uygun değil (renkler yalnız ekranda).</p></div>' + formBelge(d.form, r);
+        return h + '</div>';
+    };
+})();
+/* ==================== /v7.6.2 ==================== */
 
 
 
