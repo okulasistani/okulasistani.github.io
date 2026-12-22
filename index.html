@@ -367,9 +367,9 @@ body.kurulu #kisayol-btn{display:none}
 #ana-icerik.arama > :not(#bolum-sohbet){display:none}
 
 /* ===== BUNU BİLİYOR MUYDUNUZ? ===== */
-.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bas sonraki" "cumle sonraki";column-gap:8px;align-items:center;background:var(--panel);border:1px solid var(--cizgi);border-left:5px solid var(--altin);border-radius:14px;box-shadow:var(--golge);padding:9px 6px 9px 14px;margin:16px 0 0}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bas sonraki" "cumle sonraki";column-gap:8px;align-items:center;background:var(--panel);border:1px solid var(--cizgi);border-left:5px solid var(--altin);border-radius:14px;box-shadow:var(--golge);padding:10px 6px 11px 14px;margin:16px 0 0}
 .bk[hidden]{display:none}
-.bk-bas{grid-area:bas;font-size:12.5px;font-weight:800;color:var(--soluk);white-space:nowrap}
+.bk-bas{grid-area:bas;font-size:12px;font-weight:700;color:#c62828;white-space:nowrap}
 .bk-pencere{grid-area:cumle;position:relative;display:block;overflow:hidden;width:100%;height:24px;padding:0;margin-top:3px;border:0;background:none;color:var(--metin);font:inherit;text-align:left;cursor:pointer;transition:height .45s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .bk-c{position:absolute;left:0;right:0;top:0;display:block;font-size:15px;line-height:24px;font-weight:600;transition:transform .55s ease,opacity .45s ease}
 .bk-pencere:hover .bk-c{text-decoration:underline;text-decoration-color:var(--altin);text-underline-offset:3px}
@@ -378,9 +378,8 @@ body.kurulu #kisayol-btn{display:none}
 .bk-sonraki:hover{background:var(--zemin);color:var(--lacivert)}
 .bk-kaynak{font-size:12.5px;color:var(--soluk);margin:12px 0 0}
 @media (min-width:900px){
-  .bk{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"bas cumle sonraki";column-gap:14px;padding:4px 6px 4px 16px}
-  .bk-pencere{margin-top:0}
-  .bk-bas{color:var(--lacivert);font-size:13.5px}
+  .bk{padding-left:16px}
+  .bk-c{font-size:19px;line-height:28px}
 }
 @media (prefers-reduced-motion:reduce){ .bk-pencere,.bk-c{transition:none} }
 
