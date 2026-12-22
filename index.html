@@ -366,6 +366,24 @@ body.kurulu #kisayol-btn{display:none}
 }
 #ana-icerik.arama > :not(#bolum-sohbet){display:none}
 
+/* ===== BUNU BİLİYOR MUYDUNUZ? ===== */
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bas sonraki" "cumle sonraki";column-gap:8px;align-items:center;background:var(--panel);border:1px solid var(--cizgi);border-left:5px solid var(--altin);border-radius:14px;box-shadow:var(--golge);padding:9px 6px 9px 14px;margin:16px 0 0}
+.bk[hidden]{display:none}
+.bk-bas{grid-area:bas;font-size:12.5px;font-weight:800;color:var(--soluk);white-space:nowrap}
+.bk-pencere{grid-area:cumle;position:relative;display:block;overflow:hidden;width:100%;height:24px;padding:0;margin-top:3px;border:0;background:none;color:var(--metin);font:inherit;text-align:left;cursor:pointer;transition:height .45s ease;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.bk-c{position:absolute;left:0;right:0;top:0;display:block;font-size:15px;line-height:24px;font-weight:600;transition:transform .55s ease,opacity .45s ease}
+.bk-pencere:hover .bk-c{text-decoration:underline;text-decoration-color:var(--altin);text-underline-offset:3px}
+.bk-pencere:focus-visible,.bk-sonraki:focus-visible{outline:2px solid var(--lacivert);outline-offset:2px;border-radius:8px}
+.bk-sonraki{grid-area:sonraki;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--soluk);display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+.bk-sonraki:hover{background:var(--zemin);color:var(--lacivert)}
+.bk-kaynak{font-size:12.5px;color:var(--soluk);margin:12px 0 0}
+@media (min-width:900px){
+  .bk{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"bas cumle sonraki";column-gap:14px;padding:4px 6px 4px 16px}
+  .bk-pencere{margin-top:0}
+  .bk-bas{color:var(--lacivert);font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){ .bk-pencere,.bk-c{transition:none} }
+
 /* ===== NOTLARIM ===== */
 .nt{--renk:var(--lacivert);--acik:#e9ecf3;background:var(--panel);border:1px solid var(--cizgi);border-radius:16px;box-shadow:var(--golge);padding:12px 14px;margin-top:18px;margin-bottom:6px}
 .nt-bas{display:flex;align-items:center;gap:8px}
@@ -567,6 +585,11 @@ body.kurulu #kisayol-btn{display:none}
     <div id="ana-sonuclar"></div>
 
     <div id="ana-icerik">
+      <section class="bk" id="bilgi-kutusu" hidden aria-label="Bunu biliyor muydunuz?">
+        <div class="bk-bas">📢 Bunu biliyor muydunuz?</div>
+        <button type="button" class="bk-pencere" id="bk-pencere" title="Ayrıntı için tıklayın"></button>
+        <button type="button" class="bk-sonraki" id="bk-sonraki" title="Sonraki bilgi" aria-label="Sonraki bilgi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </section>
       <div class="bolum nt" id="bolum-notlar">
         <div class="nt-bas">
           <button type="button" class="nt-baslik" id="nt-baslik" onclick="notAcKapa()" aria-expanded="true" aria-controls="nt-govde">
@@ -3443,12 +3466,82 @@ function notYukseklikBildir() {
 if (window.ResizeObserver) new ResizeObserver(notYukseklikBildir).observe($('bolum-notlar'));
 notGenis.addEventListener ? notGenis.addEventListener('change', notYukseklikBildir) : notGenis.addListener(notYukseklikBildir);
 
+/* =====================================================================
+   BUNU BİLİYOR MUYDUNUZ? — bilgiler.json'daki resmî yazı bilgileri.
+   Cümle yukarıdan aşağıya kayarak gelir; fare üstündeyken / basılı tutunca durur,
+   tıklayınca ayrıntı penceresi açılır. Kutu görünmüyorken de durur ki sayfa oynamasın.
+   ===================================================================== */
+const BILGI_SURE = 7000, BILGI_ADIM = 250;
+const BLG = { liste: [], i: 0, gecen: 0, uzerinde: false, basili: false, basma: 0, gorunur: true, pencere: false };
+function bilgiTemizle(l) {
+  const b = new Date(), bugun = b.getFullYear() + '-' + String(b.getMonth() + 1).padStart(2, '0') + '-' + String(b.getDate()).padStart(2, '0');
+  return (Array.isArray(l) ? l : []).filter(x => x && typeof x.cumle === 'string' && x.cumle.trim() && !(/^\d{4}-\d{2}-\d{2}$/.test(x.son || '') && x.son < bugun))
+    .map(x => ({ cumle: x.cumle.trim(), aciklama: String(x.aciklama || ''), not: String(x.not || ''), kaynak: String(x.kaynak || ''), modul: NOT_HEDEF_RE.test(x.modul || '') ? x.modul : '' }));
+}
+async function bilgiBaslat() {
+  try {
+    const r = await fetch('bilgiler.json', { cache: 'no-cache' }); if (!r.ok) return;
+    BLG.liste = bilgiTemizle((await r.json()).bilgiler);
+  } catch (e) { return; }
+  const l = BLG.liste; if (!l.length) return;
+  for (let k = l.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; }   /* her girişte farklı sıra */
+  const kutu = $('bilgi-kutusu'), p = $('bk-pencere');
+  kutu.hidden = false; $('bk-sonraki').hidden = l.length < 2;
+  p.appendChild(bilgiOge(l[0])); bilgiBoy();
+  kutu.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') BLG.uzerinde = true; });
+  kutu.addEventListener('pointerleave', () => { BLG.uzerinde = BLG.basili = false; });
+  p.addEventListener('pointerdown', () => { BLG.basili = true; BLG.basma = Date.now(); });
+  ['pointerup', 'pointercancel'].forEach(o => window.addEventListener(o, () => { BLG.basili = false; }));
+  p.addEventListener('contextmenu', e => { if (BLG.basili) e.preventDefault(); });
+  p.addEventListener('click', e => { if (e.detail && Date.now() - BLG.basma > 500) return; bilgiAc(); });   /* basılı tutup bırakmak pencere açmaz */
+  $('bk-sonraki').addEventListener('click', () => bilgiSonraki());
+  if (window.ResizeObserver) new ResizeObserver(bilgiBoy).observe(kutu);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(bilgiBoy);
+  if (window.IntersectionObserver) new IntersectionObserver(g => { BLG.gorunur = g[g.length - 1].isIntersecting; }, { rootMargin: '-60px 0px 0px 0px' }).observe(kutu);
+  if (l.length > 1 && !matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => {
+    if (!$('modal').classList.contains('acik')) BLG.pencere = false;
+    if (BLG.uzerinde || BLG.basili || BLG.pencere || !BLG.gorunur || aktifGorunum !== 'ana' || document.visibilityState !== 'visible' || $('modal').classList.contains('acik')) return;
+    BLG.gecen += BILGI_ADIM;
+    if (BLG.gecen >= BILGI_SURE) bilgiSonraki();
+  }, BILGI_ADIM);
+}
+function bilgiOge(x) { const s = document.createElement('span'); s.className = 'bk-c'; s.textContent = x.cumle; return s; }
+function bilgiBoy() {
+  const c = $('bk-pencere').lastElementChild;
+  if (c && c.offsetHeight) $('bk-pencere').style.height = c.offsetHeight + 'px';
+}
+function bilgiSonraki() {
+  const p = $('bk-pencere'), eski = p.lastElementChild;
+  BLG.i = (BLG.i + 1) % BLG.liste.length; BLG.gecen = 0;
+  while (p.children.length > 1) p.firstElementChild.remove();   /* hızlı basmada yarım kalan geçiş */
+  const yeni = bilgiOge(BLG.liste[BLG.i]);
+  yeni.style.transform = 'translateY(-110%)'; yeni.style.opacity = '0';
+  p.appendChild(yeni); void yeni.offsetHeight;
+  yeni.style.transform = ''; yeni.style.opacity = '';
+  if (eski) { eski.style.transform = `translateY(${Math.max(p.offsetHeight, yeni.offsetHeight) + 4}px)`; eski.style.opacity = '0'; setTimeout(() => eski.remove(), 600); }
+  bilgiBoy();
+}
+function bilgiAc() {
+  const x = BLG.liste[BLG.i]; if (!x) return;
+  BLG.pencere = true;
+  const hedef = x.modul ? notHedefBul(x.modul) : null;
+  const ad = !hedef ? '' : x.modul[0] === 'u' ? UYG[x.modul.slice(2)].ad : DIZIN_MAP[x.modul.slice(2)].ad;
+  const dugmeler = [{ ad: 'Kapat', tik: modalKapat }];
+  if (hedef) dugmeler.push({ ad: ad + ' →', sinif: 'btn-hayalet', tik: () => { modalKapat(); hedef.git(); } });
+  if (BLG.liste.length > 1) dugmeler.push({ ad: 'Sonraki bilgi ›', sinif: 'btn-dolu', tik: () => { bilgiSonraki(); bilgiAc(); } });
+  modalAc('📢 Bunu biliyor muydunuz?', `<p style="margin:0;font-size:16px;font-weight:700;line-height:1.45">${kacis(x.cumle)}</p>
+    ${x.aciklama ? `<p style="margin:10px 0 0">${kacis(x.aciklama)}</p>` : ''}
+    ${x.not ? `<div class="ortak-not" style="margin-top:10px">📝 ${kacis(x.not)}</div>` : ''}
+    ${x.kaynak ? `<p class="bk-kaynak"><b>Kaynak:</b> ${kacis(x.kaynak)}</p>` : ''}`, dugmeler);
+}
+
 /* ---------- başlat ---------- */
 katalogBaslat();
 dizinKur();
 menuleriCiz();
 window.addEventListener('hashchange', () => yonlendir());
 yonlendir();
+bilgiBaslat();
 driveBaslat();
 driveTanitimPlanla();
 ortakTanitimPlanla();
