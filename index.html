@@ -352,7 +352,7 @@ body.uygulama-modu{overflow:hidden}
 .ks-dugmeler .btn{padding:9px 13px;font-size:13.5px}
 .ks-surukle{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--lacivert);color:var(--lacivert);border-radius:9px;padding:6px 11px;font-weight:700;font-size:13px;text-decoration:none;cursor:grab;margin-top:8px}
 .ks-not{font-size:12px;color:var(--soluk);margin:4px 0 0}
-body.kurulu #kisayol-btn{display:none}
+body.kurulu #kisayol-btn,body.kurulu #telefona-yukle,#telefona-yukle[hidden]{display:none}
 
 /* Geniş ekranda sohbet: sağda sabit dikey panel */
 @media (min-width:1200px){
@@ -544,6 +544,7 @@ body.kurulu #kisayol-btn{display:none}
         </div>
         <div class="hizli-yedek" id="hizli-yedek">
           <div id="drive-satir" class="drive-satir hy-drive" hidden></div>
+          <button class="hy-btn" id="telefona-yukle" onclick="telefonaYukle()" title="Siteyi telefonunuza uygulama gibi yükleyin" hidden>📲 Telefona yükle</button>
           <div class="hy-btnler">
             <button class="hy-btn" id="hy-al" onclick="topluYedekAl()" title="Tüm uygulamaların verilerini tek dosyada yedekle">⬇ Yedek al</button>
             <button class="hy-btn" onclick="document.getElementById('yedek-dosya').click()" title="Yedek dosyasından geri yükle">⬆ Geri yükle</button>
@@ -2935,15 +2936,15 @@ function sohbetSusturmaKaldir() {
 
 /* =====================================================================
    9) KISAYOL — uygulama olarak yükleme, masaüstü kısayolu, yer imi
-   Kendiliğinden hiçbir şey göstermez; yalnızca üst çubuktaki 📌 düğmesiyle açılır.
-   Site uygulama olarak açıldıysa düğme gizlenir.
+   Kendiliğinden pencere açmaz; üst çubuktaki 📌 ve (telefonda) başlıktaki 📲 düğmesiyle açılır.
+   Site uygulama olarak açıldıysa ya da bu tarayıcıdan yüklendiyse düğme gizlenir.
    ===================================================================== */
 let yuklemeIstemi = null;
 const kuruluMu = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 if (kuruluMu()) document.body.classList.add('kurulu');
-window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); yuklemeIstemi = e; });   /* Chrome'un kendi çubuğunu bastırır */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); yuklemeIstemi = e; yukluIsaret(false); telefonaYukleCiz(); });   /* Chrome'un kendi çubuğunu bastırır */
 window.addEventListener('appinstalled', () => {
-  yuklemeIstemi = null; document.body.classList.add('kurulu');
+  yuklemeIstemi = null; document.body.classList.add('kurulu'); yukluIsaret(true);
   sayacGonder({ path: 'kisayol/yuklendi', title: 'Uygulama olarak yüklendi', event: true });
 });
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
@@ -2954,6 +2955,32 @@ function cihazTuru() {
   const ios = /iPhone|iPad|iPod/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1);
   return { ios, android: /Android/.test(u), mobil: ios || /Android|Mobile/.test(u), windows: /Windows/.test(u), mac: /Macintosh/.test(u) && !ios };
 }
+/* ---------- 📲 Telefona yükle düğmesi ---------- */
+/* Yüklendi işareti bu cihaza özgüdür; "okulAsistani_drive" ile başlayan anahtarlar yedeğe girmediği için adı böyledir. Uygulama silinirse Chrome yeniden öneri gönderir, işaret kalkar. */
+function yukluIsaret(v) { try { v ? localStorage.setItem('okulAsistani_driveYuklendi', '1') : localStorage.removeItem('okulAsistani_driveYuklendi'); } catch (e) {} }
+function yukluIsaretli() { try { return localStorage.getItem('okulAsistani_driveYuklendi') === '1'; } catch (e) { return false; } }
+function telefonMu() { const c = cihazTuru(); return c.mobil || (/Linux/.test(navigator.userAgent) && navigator.maxTouchPoints > 0 && Math.min(screen.width, screen.height) < 700); }   /* ikincisi: Android'de "Masaüstü sitesi" açıkken; ekran boyu Pardus tahtaları ayırır */
+function telefonaYukleCiz() { $('telefona-yukle').hidden = !telefonMu() || kuruluMu() || yukluIsaretli(); }
+function telefonaYukle() {
+  if (yuklemeIstemi) return uygulamaYukle();
+  const c = cihazTuru(), u = navigator.userAgent || '';
+  const icTarayici = /Instagram|FBAN|FBAV|FB_IAB|WhatsApp|Snapchat|musical_ly|TikTok|; wv\)/i.test(u);
+  let adimlar, ek = '';
+  if (icTarayici) {
+    adimlar = [`Sağ üstteki <b>${c.ios ? '•••' : '⋮'}</b> menüsüne dokunun.`, `<b>${c.ios ? 'Safari\'de aç' : 'Chrome\'da aç'}</b> (ya da “Tarayıcıda aç”) seçeneğine dokunun.`, 'Açılan sayfada yeniden <b>📲 Telefona yükle</b> düğmesine dokunun.'];
+    ek = 'Siteyi başka bir uygulamanın içinden açtınız. Yükleme yalnızca telefonun kendi tarayıcısında yapılabilir.';
+  } else if (c.ios) {
+    adimlar = ['<b>Paylaş</b> düğmesine (□ içinden yukarı ok ↑) dokunun. Göremiyorsanız önce <b>•••</b> menüsünü açın.', 'Listeyi kaydırıp <b>Ana Ekrana Ekle</b>\'ye dokunun.', 'Sağ üstteki <b>Ekle</b>\'ye dokunun. Simge ana ekranınıza gelir.'];
+    ek = 'Sitede kayıtlı verileriniz varsa önce <b>⬇ Yedek al</b> deyin, uygulamayı açınca <b>⬆ Geri yükle</b> ile yükleyin. iPhone, ana ekrandaki uygulamanın verilerini Safari\'den ayrı tutar.';
+  } else {
+    adimlar = ['Tarayıcının sağ üstündeki <b>⋮</b> menüsüne dokunun.', '<b>Ana ekrana ekle</b> (ya da “Uygulamayı yükle”) seçeneğine dokunun.', '<b>Yükle</b>\'ye dokunun. Simge ana ekranınıza gelir, verileriniz aynı kalır.'];
+    ek = 'Menüde “Okul Asistanı uygulamasını aç” yazıyorsa zaten yüklüdür.';
+  }
+  modalAc('📲 Telefona yükle', `<p style="margin-top:0">Okul Asistanı ana ekranınıza simge olarak gelir ve uygulama gibi tam ekran açılır. Ücretsizdir, güncelleme gerektirmez.</p>
+    <div class="ortak-adimlar">${adimlar.map((a, i) => `<div><span>${i + 1}</span><div>${a}</div></div>`).join('')}</div>
+    <div class="ortak-not">${ek}</div>`, [{ ad: 'Tamam', sinif: 'btn-dolu', tik: modalKapat }]);
+}
+telefonaYukleCiz();
 /* Şu an açık sayfanın adı ve adresi (modül kartından açıldıysa modül adresi) */
 function sayfaBilgisi() {
   const p = (location.hash || '#/').replace(/^#\/?/, '').split('/').filter(Boolean);
@@ -2999,7 +3026,7 @@ function kisayolPenceresi() {
   else if (c.mobil) yukle = '<p class="ks-adim">Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Uygulamayı yükle</b> ya da <b>Ana ekrana ekle</b>\'ye dokunun.</p>';
   else yukle = '<p class="ks-adim">Chrome veya Edge\'de adres çubuğunun sağındaki <b>yükle</b> simgesine tıklayın ya da <b>⋮</b> menüsünde <b>Kaydet ve paylaş → Uygulama olarak yükle</b>\'yi seçin.</p>';
   kartlar.push(`<div class="ks-kart"><h4>📲 ${c.mobil ? 'Ana ekrana ekle' : 'Uygulama olarak yükle'}</h4>
-    <p>${c.mobil ? 'Ana ekranınıza simge gelir; site adres çubuğu olmadan tam ekran açılır.' : 'Masaüstüne ve görev çubuğuna simge gelir; site kendi penceresinde açılır.'} Verileriniz aynı kalır.</p>${yukle}</div>`);
+    <p>${c.mobil ? 'Ana ekranınıza simge gelir; site adres çubuğu olmadan tam ekran açılır.' : 'Masaüstüne ve görev çubuğuna simge gelir; site kendi penceresinde açılır.'} ${c.ios ? 'Uygulamanın verileri Safari\'den ayrı tutulur; önce “Yedek al” deyip uygulamada “Geri yükle” ile taşıyın.' : 'Verileriniz aynı kalır.'}</p>${yukle}</div>`);
   /* 2) Masaüstü kısayol dosyası (Windows) */
   if (c.windows) {
     kartlar.push(`<div class="ks-kart"><h4>🖥️ Masaüstü kısayolu</h4>
