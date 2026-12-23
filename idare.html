@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.6.3 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.6.4 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -1025,7 +1025,7 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.3</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.4</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
@@ -12515,6 +12515,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                 document.head.appendChild(styleEl);
             }
             styleEl.innerHTML = '@media print { @page { size: A4 landscape; margin: 8mm; } }';
+            styleEl.__zaman = Date.now();
 
             const wrapper = document.getElementById('main-content-wrapper');
             wrapper.classList.remove('print-all');
@@ -24171,6 +24172,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                 '}'
             ].join('\n');
 
+            styleEl.__zaman = Date.now();
             printRoot.innerHTML = htmlBody;
             printRoot.style.cssText = 'display:block;width:100%;max-width:100%;margin:0;padding:0;box-sizing:border-box;';
             document.body.classList.add('print-isolated');
@@ -24713,7 +24715,7 @@ window.okUpdateKulupAdi = function(idx, value) {
                 : `${makamUstSatir()}<br>İlçe Millî Eğitim Müdürlüğü`;
 
             const doc = `
-                <div class="official-letter-page text-black gt-print isci-tnr" id="gt-yazi-alani" style="max-width:100%;font-family:'Times New Roman',Times,serif;">
+                <div class="official-letter-page text-black gt-print isci-tnr" data-evrak-dikey="1" id="gt-yazi-alani" style="max-width:100%;font-family:'Times New Roman',Times,serif;">
                     <div style="border:1.5px solid black; text-align:center; padding:8px 4px; margin-bottom:10px;">
                         <p style="font-size:9.5pt; font-weight:bold; margin:0;">T.C.</p>
                         <p style="font-size:9.5pt; font-weight:bold; margin:0;">${makamSatiri}</p>
@@ -38441,7 +38443,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.6.3';
+        window.PORTAL_SURUM = '7.6.4';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -38721,6 +38723,7 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Düzeltme: İşçi İşlemleri’ndeki görev tebliğleri (Sürekli İşçi, TYP, İUP, Bahçe Görevlisi) geniş ekranda veya puantaj yazdırıldıktan sonra yatay çıkabiliyordu; artık her zaman dikey basılır. Sayfa yönü ekran genişliğine göre değil, belgenin dikey A4’e sığıp sığmadığına göre seçilir.',
             'İYEP Planlama v1.8.2’ye yükseltildi: Veli İzin Belgesi bir A4 sayfaya 2 öğrenci basılabilir, seçilen öğrencilere toplu basılabilir; boş kalan gerekli kutular ekranda kırmızı görünür (yalnız uyarı, çıktıya yansımaz); İYEP Rehberi’nde devamsızlık ve tema geçişi ifadeleri 16.11.2026 tarihli Yönerge ile uyumlu hâle getirildi.',
             'Yeni: Sivil Savunma → Tatbikatlar listesinde her tatbikata 📝 Plan ve 📊 Rapor düğmeleri. Deprem, yangın, KBRN, şüpheli paket, ikaz-alarm ve ilk yardım için türüne göre senaryo, uygulama aşamaları ve gözlem kontrol listesi hazır gelir; ekipler ve toplanma alanı plandan alınır.',
             'Yeni: Denetim Dosyası → 📋 Denetim Formları: Okul Servis Araçları, Pansiyon ve Temizlik-Hijyen denetim formları (Uygun / Uygun değil / Açıklama, her denetim ayrı kayıt, Taşımalı Eğitim araçlarından doldurma). Yemekhane denetimi için resmî EK-1 formuna kısayol.',
@@ -40387,7 +40390,15 @@ function isgPrint(kind){
        - body.print-isolated ile yalnızca bu klonu yazdırır
        - Personel Nakil Bildirimi için tek A4'e sığacak özel @page uygular
        - Baskı bittiğinde (afterprint) veya emniyet zaman aşımında temizler */
+    /* Puantaj / Yolluk yatay sayfa ayarı afterprint gelmeyen tarayıcılarda (Android) açık kalıp
+       sonraki belgeyi yatay bastırmasın: 3 saniyeden eskiyse silinir. */
+    window.eskiYatayTemizle = function () {
+        var s = document.getElementById('yol-landscape-style');
+        if (s && s.innerHTML && Date.now() - (s.__zaman || 0) > 3000) s.innerHTML = '';
+    };
+    ['pointerdown', 'keydown'].forEach(function (o) { document.addEventListener(o, window.eskiYatayTemizle, true); });
     window.portalPrint = function (ozelKaynaklar, ozelAyar) {
+        window.eskiYatayTemizle();
         var wrapper = document.getElementById('main-content-wrapper');
         var printRoot = document.getElementById('print-root');
         if (!wrapper || !printRoot) { window.print(); return; }
@@ -40511,8 +40522,16 @@ function isgPrint(kind){
         if (!el) return false;
         if (el.matches && el.matches(EVRAK_YATAY_SECICI)) return true;
         if (el.querySelector && el.querySelector(EVRAK_YATAY_SECICI)) return true;
-        /* Sığmayan geniş tablolar (31 günlük çizelgeler vb.) yatay basılır */
-        try { return el.scrollWidth > 1000; } catch (e) { return false; }
+        if (el.matches && el.matches('[data-evrak-dikey]')) return false;
+        /* Sığmayan geniş tablolar (31 günlük çizelgeler vb.) yatay basılır. Ekran genişliği yanıltmasın
+           diye ölçüm, belgenin dikey A4 genişliğindeki kopyasında yapılır. */
+        var sahne = null;
+        try {
+            if (el.scrollWidth <= 1000) return false;
+            sahne = evrakSahne(el, false);
+            return Math.max(sahne.scrollWidth, sahne.firstElementChild ? sahne.firstElementChild.scrollWidth : 0) > 1000;
+        } catch (e) { return false; }
+        finally { if (sahne && sahne.parentNode) sahne.parentNode.removeChild(sahne); }
     }
     function evrakCubukHtml(key, kapsam) {
         var ebysVar = kapsam === 'evrak' && document.querySelector('[onclick*="ebysKopyala(\'' + key + '\'"]');
