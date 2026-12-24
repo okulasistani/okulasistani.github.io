@@ -1,16 +1,18 @@
 {
-  "surum": "4.12",
-  "tarih": "2026-12-20",
+  "surum": "4.13",
+  "tarih": "2026-12-24",
   "yenilikler": [
-    "Sınav ekranında saat büyüdü: sınavı başlatırken iki yeni biçimden birini seçin. Yan yana (solda kalan süre, sağda saat) ya da Alt alta (üstte kalan süre, altta saat). İsteyen eski görünümü (Klasik) seçebilir; seçim hatırlanır ve sınav sürerken de değiştirilebilir",
-    "Yeni sınav ekranlarında kalan süre son 10 dakikada turuncu, son 5 dakikada kırmızı olur; başlangıç ve bitiş saatleri ortada, ayrı ayrı yazar",
-    "Uzak komut: her hazır komutun altında ne işe yaradığı ve ne zaman kullanılacağı yazar; komut kutusuna gelince açıklaması altında görünür. Kitaplığa kaydederken açıklama eklenebilir",
-    "Tahtayı Kapat düğmesi Sınıf araçları tutamağı genişliğinde ve onunla aynı hizada (hemen altında) durur; simge küçüldü, dokunma alanı biraz genişledi. Taşınmış düğmeler yerinde kalır, panelden Konumu sıfırla ile yeni hizaya gelir",
-    "Yeni sürüm denetimi program açılınca ve sonra 3 saatte bir yapılır (önceden günde bir); yeni sürüm uyarısı daha çabuk görünür"
+    "Yardım düğmesi: her sayfanın sağ üstünde. Sorun bildir'de konuyu seçip Gönder'e basın; tanı raporu kendiliğinden eklenir, seçtiğiniz tahta açıksa o anki durumu da alınır. İstek ve önerilerinizi de buradan yazabilirsiniz; durumları ve yanıtlar Taleplerim'de görünür. Şifre gönderilmez, öğretmen ve yönetici adları gizlenir",
+    "Panel hiç açılmıyorsa: Başlat menüsü › Tahta Yönetim Asistanı › Destek raporu gönder",
+    "Yeni tahta eklerken komutta 24 saat geçerli bir kurulum kodu bulunur; Tahta Ekle sayfası kodu komuta kendisi yazar. Eski kurulum komutları artık kod sorar. Kurulu tahtalar etkilenmez",
+    "Her tahtanın kendi güvenlik anahtarı var ve tahta, yönetim bilgisayarını doğruluyor: ağdaki başka bir cihaz tahtalara komut ya da sahte güncelleme gönderemez. Tahtalar buna kendiliğinden geçer. İkinci bir yönetim bilgisayarınız varsa onu da 4.13'e güncelleyin",
+    "Güvenli güncelleme: yeni tahta programı önce tek tahtada denenir, çalışırsa diğerlerine gider. Açılmazsa tahta önceki sürüme kendiliğinden döner, panelde nedeni yazar. Yönetim programı da güncellemeden sonra açılmazsa önceki sürüme döner",
+    "İkinci yedek (Ayarlar › Ayar yedeği): USB bellek ya da ağdaki başka bir klasör seçin; her gün şifreli bir kopya oraya da yazılır. Bilgisayar bozulursa yeni bilgisayara bu kopyadan dönersiniz",
+    "Yedeğe yıldız tabloları ve arıza kayıtları eklendi; ders programı, sınıf araçları, teneffüs ekranı, okul panosu ve sınav sayacı ayarları yedekten dönünce geri gelmiyordu, düzeltildi"
   ],
-  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.12/TahtaYonetimAsistani-4.12.zip",
-  "sha256": "e85313f6d02b59666b1a659b74774a5d7e6ecc56d041685a310529e264dee949",
-  "boyut": 17641055,
+  "indir": "https://github.com/okulasistani/tahta-yonetim-indir/releases/download/v4.13/TahtaYonetimAsistani-4.13.zip",
+  "sha256": "69a585d4c3bb1e3f7363e81b79494d344f50877ccc1e77ba03a99d9f70e6313a",
+  "boyut": 18066390,
   "mesaj": "",
   "iptal": [
     "1D464DE5",
