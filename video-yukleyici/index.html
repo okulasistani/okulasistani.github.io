@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; connect-src https://www.googleapis.com https://accounts.google.com/gsi/ https://oauth2.googleapis.com; frame-src https://accounts.google.com/gsi/; img-src 'self' https://*.ggpht.com https://*.googleusercontent.com https://i.ytimg.com; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>Video Yükleyici</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="theme-color" content="#0f1733">
+<style>
+:root{--gece:#0f1733;--murekkep:#17203d;--soluk:#5a6481;--cizgi:#d5dbea;--zemin:#eef1f8;--kart:#fff;--mavi:#2456c9;--sari:#f2c94c;--yesil:#1d7d43;--kirmizi:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:16px/1.5 Inter,"Segoe UI",Roboto,system-ui,sans-serif;padding-bottom:120px}
+[hidden]{display:none!important}
+header{background:var(--gece);color:#fff;padding:20px 16px 22px}
+.dar{max-width:720px;margin:0 auto}
+header h1{font-size:25px;line-height:1.2;margin:0;letter-spacing:-.4px}
+header p{margin:5px 0 0;color:#b9c9f2;font-size:15px}
+main{padding:0 16px}
+section{margin-top:26px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.2px}
+h3{font-size:16px;margin:0}
+.kutu{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;padding:16px}
+.kanal{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kanal img{width:46px;height:46px;border-radius:50%}
+.kanal div{flex:1;min-width:150px}
+.kanal b{display:block}
+small,.kucuk{font-size:14px;color:var(--soluk)}
+button,.dugme{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:48px;padding:12px 18px;border-radius:11px;border:1px solid var(--cizgi);background:#fff;color:var(--murekkep);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.ana{background:var(--mavi);border-color:var(--mavi);color:#fff}
+button.yalin{border-color:transparent;background:transparent;color:var(--mavi);padding:12px 8px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sari);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 5px}
+input[type=text],input[type=datetime-local],textarea,select{width:100%;font-family:inherit;font-size:16px;line-height:1.45;padding:11px 12px;border:1px solid #aab4cc;border-radius:10px;background:#fff;color:inherit;min-height:48px}
+textarea{resize:vertical;min-height:150px}
+.sayac{float:right;font-weight:400;color:var(--soluk);font-size:14px}.sayac.asti{color:var(--kirmizi);font-weight:700}
+.sec{display:block;border:2px dashed #93a4cf;border-radius:14px;background:#f8faff;text-align:center;padding:24px 16px;cursor:pointer;margin:0;font-weight:400}
+.sec b{display:block;font-size:17px;color:var(--mavi)}
+.sec:focus-within{outline:3px solid var(--sari);outline-offset:2px}
+.sec input{position:absolute;opacity:0;width:1px;height:1px}
+.video{background:var(--kart);border:1px solid var(--cizgi);border-radius:14px;margin-top:12px;overflow:hidden}
+.ust{display:flex;gap:13px;padding:13px;align-items:center}
+.onizle{width:96px;height:72px;flex:none;border-radius:8px;background:var(--gece);display:grid;place-items:center;overflow:hidden}
+.onizle canvas{max-width:96px;max-height:72px;width:auto;height:auto;display:block}
+.bilgi{flex:1;min-width:0}
+.bilgi b{display:block;overflow-wrap:anywhere;line-height:1.3}
+.durum{font-size:14px;color:var(--soluk);margin-top:3px}
+.durum.iyi{color:var(--yesil);font-weight:600}.durum.kotu{color:var(--kirmizi);font-weight:600}
+progress{width:100%;height:9px;accent-color:var(--mavi);display:block;margin-top:7px}
+details>summary{padding:0 13px 13px;min-height:36px;color:var(--mavi);font-weight:600;font-size:15px;cursor:pointer}
+.ic{padding:0 13px 15px}
+.islem .dugme,.islem button{padding:12px 14px}.islem{display:flex;gap:8px;flex-wrap:wrap;padding:0 13px 13px}
+.uyari{background:#fff5d6;border:1px solid #e8c653;border-radius:11px;padding:12px 14px;margin-top:12px}
+.uyari.kotu{background:#fdeceb;border-color:#e2a09b}
+.alt{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--cizgi);padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
+.alt .dar{display:flex;gap:12px;align-items:center}
+.alt span{flex:1;font-size:15px}
+ol{padding-left:22px;margin:0}ol li{margin-bottom:13px}
+code{background:#e8edf9;border-radius:6px;padding:2px 6px;font-size:14.5px;overflow-wrap:anywhere}
+dialog{border:0;border-radius:16px;padding:20px;width:min(520px,calc(100vw - 32px));color:inherit}
+dialog::backdrop{background:#0f1733a6}
+dialog ul{padding-left:20px;margin:10px 0}
+dialog .islem{padding:12px 0 0;justify-content:flex-end}
+.iki{display:grid;gap:16px}@media(min-width:620px){.iki{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="dar"><h1>Video Yükleyici</h1><p>Videoları ve Shorts'ları YouTube kanalınıza yükler.</p></div></header>
+<main class="dar">
+  <div id="genel" role="alert"></div>
+
+  <section id="kurulum" hidden>
+    <h2>Bir kez yapılacak Google ayarı</h2>
+    <div class="kutu">
+      <p style="margin-top:0">Google, kanalınıza yükleme izni verebilmek için bir "istemci kimliği" ister. Ücretsizdir. Kanalın bağlı olduğu Google hesabıyla yapın.</p>
+      <ol>
+        <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud'da yeni proje açın</a>. Adına <b>Video Yükleyici</b> yazın.</li>
+        <li><a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3 sayfasında</a> <b>Etkinleştir</b> (Enable) düğmesine basın. Üstte yeni projenin seçili olduğuna bakın.</li>
+        <li><a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Google Auth Platform</a> sayfasında <b>Başlayın</b> (Get started) deyin. Uygulama adı ve e-postanızı yazın, kitle olarak <b>Harici</b> (External) seçin.</li>
+        <li><a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Kitle</a> (Audience) sayfasında <b>Test kullanıcıları</b> altına kendi Gmail adresinizi ekleyin.</li>
+        <li><a href="https://console.cloud.google.com/auth/clients" target="_blank" rel="noopener">İstemciler</a> (Clients) sayfasında <b>İstemci oluştur</b> deyin, tür olarak <b>Web uygulaması</b> seçin. <b>Yetkilendirilmiş JavaScript kaynakları</b> altına şunu ekleyin:<br><code id="kaynak"></code> <button type="button" class="yalin" id="kaynakKopya">Kopyala</button></li>
+        <li>Verilen istemci kimliğini aşağıya yapıştırın. "İstemci gizli anahtarı" (secret) gerekmez, buraya yazmayın.</li>
+      </ol>
+      <label for="kimlik">İstemci kimliği</label>
+      <input type="text" id="kimlik" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
+      <div id="kimlikHata" class="uyari kotu" role="alert" hidden></div>
+      <div style="margin-top:14px"><button type="button" class="ana" id="kimlikKaydet">Kaydet</button></div>
+    </div>
+  </section>
+
+  <section id="hesap" hidden>
+    <h2>Kanal</h2>
+    <div class="kutu kanal">
+      <img id="kResim" alt="" hidden>
+      <div><b id="kAd">Giriş yapılmadı</b><small id="kNot">Şifreniz bu sayfaya gelmez, girişi Google'ın penceresinde yaparsınız.</small></div>
+      <button type="button" class="ana" id="giris">Google ile giriş yap</button>
+      <button type="button" id="cikis" hidden>Çıkış</button>
+    </div>
+    <button type="button" class="yalin" id="ayarAc">Google ayarını değiştir</button>
+  </section>
+
+  <section id="secim" hidden>
+    <h2>Videolar</h2>
+    <label class="sec"><b>Dosyaları seçin</b>Videoları ve <span style="white-space:nowrap">videolar.json</span> metin dosyasını birlikte seçebilirsiniz.<input type="file" id="dosya" multiple accept="video/*,.mp4,.json,application/json,text/plain"></label>
+    <div id="liste"></div>
+  </section>
+
+  <section id="yayin" hidden>
+    <h2>Yayın</h2>
+    <div class="kutu iki">
+      <div><label for="gorunum" style="margin-top:0">Yüklenince</label>
+        <select id="gorunum"><option value="private">Gizli kalsın, sonra ben yayımlarım</option><option value="unlisted">Yalnızca bağlantısı olan görsün</option><option value="public">Hemen herkese açık olsun</option><option value="zaman">İleri bir tarihte yayımlansın</option></select>
+        <div id="zamanKutu" hidden><label for="zaman">Yayın zamanı (bu cihazın saatine göre)</label><input type="datetime-local" id="zaman"></div></div>
+      <div><label for="olist" style="margin-top:0">Oynatma listesi (yatay videolar)</label>
+        <select id="olist"><option value="">Listeye ekleme</option></select>
+        <div id="yeniListe" hidden><label for="olAd">Yeni listenin adı</label><input type="text" id="olAd" maxlength="150"></div></div>
+      <p class="kucuk" style="margin:0;grid-column:1/-1">Videolar "çocuklara özel değil" olarak, Eğitim kategorisinde ve Türkçe yüklenir.</p>
+    </div>
+  </section>
+</main>
+<div class="alt" id="alt" hidden><div class="dar"><span id="ozet"></span><button type="button" class="ana" id="yukle">Yükle</button></div></div>
+<dialog id="onay" aria-labelledby="onayB"><h2 id="onayB"></h2><div id="onayM"></div><div class="islem"><button type="button" id="onayH">Vazgeç</button><button type="button" class="ana" id="onayE"></button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
