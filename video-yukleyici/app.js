@@ -123,7 +123,20 @@ function olc(v) {
     e.onerror = () => {if (!bitti && !v.en) v.okunamadi = true; son()}; e.src = url;
   });
 }
-const shorts = v => v.en > 0 && v.boy >= v.en && v.sure <= 180;
+const shorts = v => v.en > 0 ? v.boy >= v.en && v.sure <= 180 : /-shorts$/.test(kok(v.dosya.name));
+/* Shorts'un uzun hali: "1-Tanitim-Shorts" → "1-Tanitim". API "İlgili video"yu ayarlayamaz, kullanıcı Studio'da seçer. */
+function uzunu(v) {
+  const a = kok(v.dosya.name).replace(/-shorts$/, ""); if (a === kok(v.dosya.name)) return null;
+  const u = videolar.find(x => kok(x.dosya.name) === a), m = metinler.find(x => kok(x.dosya) === a);
+  return u || m ? {baslik: u ? u.baslik : String(m.baslik || ""), kapali: !!(u && u.id && (u.gorunum === "private" || u.gorunum === "zaman")), yok: !!(u && !u.id && !u.onceki)} : null;
+}
+function bagNotu(v) {
+  const u = uzunu(v), ad = u && u.baslik ? "“" + u.baslik + "”" : "uzun videoyu";
+  if (u && u.yok) return "Uzun video henüz yüklenmedi. Önce onu yükleyin, sonra buradan bağlayın.";
+  if (u && u.kapali) return "Uzun video henüz gizli. YouTube gizli videoyu bağlamaz, önce onu yayımlayın.";
+  return "Açılan sayfada “İlgili video” alanından " + ad + (u && u.baslik ? " videosunu" : "") + " seçip kaydedin. Uzun video gizliyse önce yayımlayın.";
+}
+const studio = (id, metin) => el("a", {sinif: "dugme", href: "https://studio.youtube.com/video/" + encodeURIComponent(id) + "/edit", target: "_blank", rel: "noopener", metin});
 async function dosyaAl(dosyalar) {
   genel("");
   const yeni = [];
@@ -141,8 +154,8 @@ async function dosyaAl(dosyalar) {
     metinUygula(v); onceki(v); videolar.push(v); yeni.push(olc(v));
   }
   await Promise.all(yeni);
-  /* 1, 1-Shorts, 2, 2-Shorts…: önce yatay, sonra onun Shorts'u */
-  videolar.sort((a, b) => kok(a.dosya.name).localeCompare(kok(b.dosya.name), "tr", {numeric: true}));
+  /* önce bütün uzun videolar, sonra Shorts'lar: Shorts'a bağlanacak video hazır olsun */
+  videolar.sort((a, b) => shorts(a) - shorts(b) || kok(a.dosya.name).localeCompare(kok(b.dosya.name), "tr", {numeric: true}));
   ciz();
 }
 function denetle(v) {
@@ -163,11 +176,11 @@ function kart(v) {
   const bas = el("b", {metin: v.baslik || "(başlıksız)"});
   const k = el("article", {sinif: "video", "data-no": v.no}, el("div", {sinif: "ust"}, el("div", {sinif: "onizle"}, v.goruntu), el("div", {sinif: "bilgi"}, bas, el("small", {metin: tur + boyut(v.dosya.size)}), dur, cub)));
   if (v.onceki && !v.id) k.append(el("div", {sinif: "ic"}, el("div", {sinif: "uyari", style: "margin:0"}, "Bu dosya bu kanala daha önce yüklenmiş. ", el("a", {href: "https://youtu.be/" + encodeURIComponent(v.onceki), target: "_blank", rel: "noopener", metin: "Videoyu aç"}),
-    el("label", {style: "display:flex;gap:9px;align-items:center;margin:8px 0 0;font-weight:500"}, (() => {const c = el("input", {type: "checkbox", style: "width:22px;height:22px", checked: v.yine, onchange: e => {v.yine = e.target.checked; altCiz()}}); c.disabled = mesgul; return c})(), "Yine de yükle"))));
+    el("label", {style: "display:flex;gap:9px;align-items:center;margin:8px 0 0;font-weight:500"}, (() => {const c = el("input", {type: "checkbox", style: "width:22px;height:22px", checked: v.yine, onchange: e => {v.yine = e.target.checked; altCiz()}}); c.disabled = mesgul; return c})(), "Yine de yükle"), shorts(v) ? el("div", {style: "margin-top:10px"}, studio(v.onceki, "İlgili videoyu bağla"), el("div", {sinif: "kucuk", style: "margin-top:7px", metin: bagNotu(v)})) : null)));
   if (v.id) {
-    const i = el("div", {sinif: "islem"}, el("a", {sinif: "dugme", href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener", metin: "Videoyu aç"}), el("a", {sinif: "dugme", href: "https://studio.youtube.com/video/" + v.id + "/edit", target: "_blank", rel: "noopener", metin: "Studio'da aç"}));
+    const i = el("div", {sinif: "islem"}, el("a", {sinif: "dugme", href: "https://youtu.be/" + v.id, target: "_blank", rel: "noopener", metin: "Videoyu aç"}), studio(v.id, shorts(v) ? "İlgili videoyu bağla" : "Studio'da aç"));
     if (v.gorunum === "private" || v.gorunum === "unlisted") i.prepend(el("button", {type: "button", sinif: "ana", metin: "Yayımla", onclick: () => yayimla(v)}));
-    k.append(i); return k;
+    k.append(i); if (shorts(v)) k.append(el("div", {sinif: "ic kucuk", metin: bagNotu(v)})); return k;
   }
   const alan = (ad, no, tag, sinir, olcu, deg, gir) => {
     const id = no + v.no, s = el("span", {sinif: "sayac"}), g = el(tag, {id, ...(tag === "input" ? {type: "text"} : {rows: 8})}); g.value = deg; g.disabled = kilit;
