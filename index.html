@@ -893,6 +893,10 @@ function literalAl(src, desen) {
 }
 const ilkSatir = s => String(s || '').split('\n')[0].replace(/^Ne işe yarar:\s*/, '').trim();
 
+/* Dosyada geçmeyen ama aynı işi anlatan yaygın adlar */
+const PROJE_ES_ANLAM = { okulumtemiz: ['Beyaz Bayrak'], sifiratik: ['Geri dönüşüm'], beslenme: ['Okul gıdası'], etwinning: ['Quality Label'], erasmus: ['Mobility'] };
+/* Okuyucu değişince sayıyı artırın: dosya aynı kalsa da kayıtlı liste cihazlarda bir kez yeniden okunur */
+const OKUYUCU_SURUM = { mebprojeleri: 2 };
 const OKUYUCULAR = {
   /* İdare Asistanı: site haritası kategorileri + sol menü listesi */
   idare(src) {
@@ -926,10 +930,17 @@ const OKUYUCULAR = {
   mebprojeleri(src) {
     const bas = src.search(/const\s+projects\s*=\s*\[/);
     if (bas < 0) return null;
-    const metin = src.slice(bas);
+    const son = src.indexOf('\n];', bas);
+    const metin = src.slice(bas, son < 0 ? undefined : son);   /* yalnız proje dizisi; sonrasındaki şablonlar aşağıda ayrıca bağlanır */
     const kayitlar = metin.split(/\n\s*\{\s*id\s*:\s*'/).slice(1);
     const al = (k, ad) => { const m = k.match(new RegExp(ad + "\\s*:\\s*'((?:[^'\\\\]|\\\\.)*)'")); return m ? m[1].replace(/\\'/g, "'") : ''; };
-    const kats = new Map();
+    const kats = new Map(), kodlar = {}, moduller = {}, kelime = {};
+    /* Tırnak içindeki metinlerin kelimelerini (etiketsiz, yalın, tekrarsız) projelere ekler */
+    const ekle = (idler, parca) => {
+      const t = (parca.match(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`/g) || []).join(' ')
+        .replace(/\$\{[^}]*\}/g, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ');
+      (norm(t).match(/[a-z0-9]{3,}/g) || []).forEach(w => idler.forEach(id => kelime[id] && kelime[id].add(w)));
+    };
     kayitlar.forEach(k => {
       const id = (k.match(/^([A-Za-z0-9_\-]+)'/) || [])[1];
       const ad = al(k, 'name');
@@ -937,8 +948,28 @@ const OKUYUCULAR = {
       const kat = al(k, 'kategori') || 'Projeler';
       const etiket = ((k.match(/tags\s*:\s*\[([^\]]*)\]/) || [])[1] || '').split(',').map(x => x.trim().replace(/^'|'$/g, '')).filter(Boolean);
       if (!kats.has(kat)) kats.set(kat, []);
-      kats.get(kat).push({ id, ico: '🏆', ad, alt: etiket, acik: al(k, 'short') });
+      const evrak = [...k.matchAll(/code\s*:\s*'(\w+)'\s*,\s*label\s*:\s*'((?:[^'\\]|\\.)*)'/g)].map(m => ({ kod: m[1], ad: m[2].replace(/\\'/g, "'").replace(/^\d+\.\s*/, '') }));
+      evrak.forEach(e => (kodlar[e.kod] = kodlar[e.kod] || []).push(id));
+      const modul = { id, ico: '🏆', ad, alt: etiket, acik: al(k, 'short'), ev: [...new Set(evrak.map(e => e.ad))], es: PROJE_ES_ANLAM[id] || [], kel: '' };
+      kelime[id] = new Set(); ekle([id], "'" + k);   /* kayıt tırnağın içinden başlıyor */
+      moduller[id] = modul; kats.get(kat).push(modul);
     });
+    /* Evrak şablonlarında geçen kavramlar (lavabo, dezenfektan…): şablonu tek ya da iki projenin kullandığı belgeler o projeye yazılır */
+    const gb = src.indexOf('function generateDoc()');
+    if (gb > 0) {
+      /* "yesilvatan: {…}" biçimindeki proje bazlı plan ve görev metinleri */
+      const ara = src.slice(son < 0 ? bas : son, gb), yer = [...ara.matchAll(/\n\s*(\w+)\s*:\s*[\[{]/g)];
+      yer.forEach((m, i) => { if (moduller[m[1]]) ekle([m[1]], ara.slice(m.index, i + 1 < yer.length ? yer[i + 1].index : m.index + 6000)); });
+      const gs = src.indexOf('\nfunction ', gb + 10), govde = src.slice(gb, gs < 0 ? undefined : gs);
+      const isaret = [...govde.matchAll(/===?\s*'(\w+)'/g)];
+      isaret.forEach((m, i) => {
+        const hedef = moduller[m[1]] ? [m[1]] : (kodlar[m[1]] || []);
+        if (hedef.length && hedef.length <= 2) ekle(hedef, govde.slice(m.index + m[0].length, i + 1 < isaret.length ? isaret[i + 1].index : undefined));
+      });
+    }
+    const sb = src.search(/const\s+SBFR059_ROWS\s*=/);
+    if (sb > 0 && moduller.okulumtemiz) ekle(['okulumtemiz'], src.slice(sb, src.indexOf('<\/script>', sb)));
+    Object.keys(moduller).forEach(id => { moduller[id].kel = [...kelime[id]].join(' '); });
     const KAT_ICO = { 'Belgelendirme & İSG': '🧼', 'Bilim & Araştırma': '🔬', 'Değerler & Kültür': '💛', 'Çevre & Sürdürülebilirlik': '🌿', 'Uluslararası': '🌍', 'Okuma & Dil': '📚', 'Aile & Esenlik': '👨‍👩‍👧' };
     const l = [...kats].map(([ad, moduller]) => ({ ad, ico: KAT_ICO[ad] || '🏆', moduller }));
     return l.length ? l : null;
@@ -974,6 +1005,7 @@ function katalogTazele(appId) {
         const h = await fetch(u.dosya, { method: 'HEAD', cache: 'no-store' });
         if (h.ok) anahtar = h.headers.get('etag') || h.headers.get('last-modified') || h.headers.get('content-length') || '';
       } catch (e) {}
+      if (anahtar && OKUYUCU_SURUM[appId]) anahtar += '|o' + OKUYUCU_SURUM[appId];
       const kayit = kayitliKatalog[appId];
       if (anahtar && kayit && kayit.anahtar === anahtar && kayit.dosya === u.dosya) return;
       const r = await fetch(u.dosya, { cache: 'no-cache' });
@@ -1018,13 +1050,22 @@ function ara(sorgu, sadeceApp) {
     let puan = 0; const altEslesme = [];
     for (const p of parcalar) {
       let p1 = 0;
+      const py = p.length > 3 && p.endsWith('k') ? p.slice(0, -1) + 'g' : p;   /* tutanak → tutanağı */
       if (ad.startsWith(p)) p1 = 100; else if (ad.includes(p)) p1 = 60;
       const ae = m.alt.filter((a, i) => alt[i].includes(p));
       if (ae.length) { p1 = Math.max(p1, 35); altEslesme.push(...ae); }
       if (kat.includes(p)) p1 = Math.max(p1, 20);
       if (acik.includes(p)) p1 = Math.max(p1, 15);
+      if (m.es) { const e = m.es.filter(x => norm(x).includes(p)); if (e.length) { p1 = Math.max(p1, 30); altEslesme.push(...e); } }
+      if (!p1 && m.ev) { const e = m.ev.filter(x => { const y = norm(x); return y.includes(p) || y.includes(py); }); if (e.length) { p1 = 8; altEslesme.push(...e.map(x => 'Evrak: ' + x)); } }
+      if (!p1 && m.kel && p.length >= 3 && ((' ' + m.kel).includes(' ' + p) || (' ' + m.kel).includes(' ' + py))) { p1 = 2; altEslesme.push('Proje içeriğinde geçiyor'); }
       if (!p1) return;
       puan += p1;
+    }
+    /* Birden çok kelime yan yana geçiyorsa öne al: "öz değerlendirme" */
+    if (parcalar.length > 1) {
+      const tam = parcalar.join(' ');
+      if ([ad, acik, ...alt, ...(m.ev || []).map(norm)].some(x => (' ' + x).includes(' ' + tam))) puan += 50;
     }
     sonuc.push({ m, puan, altEslesme: [...new Set(altEslesme)] });
   });
