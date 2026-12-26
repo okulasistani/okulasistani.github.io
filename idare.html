@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İdare Asistanı 7.6.6 — MEB Yönetim Portalı & Resmi Evrak</title>
+    <title>İdare Asistanı 7.6.7 — MEB Yönetim Portalı & Resmi Evrak</title>
     <!-- Tailwind CSS -->
     
 <style id="critical-offline-css">
@@ -101,10 +101,6 @@ return this.parent.children[i-1]},XMLNode.prototype.next=function(){var i;if(i=t
         #tur-katman .tur-dugmeler { display:flex; gap:6px; }
         #tur-katman .tur-dugmeler button { border-radius:8px; font-size:13px; font-weight:700; padding:7px 12px; cursor:pointer; border:1px solid #cbd5e1; background:#fff; color:#334155; }
         #tur-katman .tur-dugmeler .tur-ileri { background:#4f46e5; border-color:#4f46e5; color:#fff; }
-        .tur-serit { display:flex; align-items:center; justify-content:flex-end; gap:8px; margin:-4px 0 8px; }
-        .tur-serit button { background:#fffbeb; color:#b45309; border:1px solid #fcd34d; border-radius:999px; font-size:12px; font-weight:700; padding:4px 12px; cursor:pointer; }
-        .tur-serit button:hover { background:#fef3c7; }
-        .tur-serit span { font-size:10.5px; color:#94a3b8; }
         #tur-menu { position:fixed; inset:0; z-index:10040; background:rgba(15,23,42,.45); display:flex; align-items:center; justify-content:center; padding:12px; }
         #tur-menu .tur-menu-kutu { background:#fff; border-radius:16px; width:100%; max-width:520px; max-height:88vh; overflow:auto; padding:14px; box-shadow:0 20px 60px rgba(0,0,0,.3); font-family: system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; }
         #tur-menu .tur-menu-ust { display:flex; justify-content:space-between; align-items:center; font-size:16px; margin-bottom:4px; }
@@ -121,7 +117,7 @@ return this.parent.children[i-1]},XMLNode.prototype.next=function(){var i;if(i=t
         #tur-davet button { border-radius:8px; padding:6px 10px; font-size:12px; font-weight:700; border:1px solid #475569; background:transparent; color:#e2e8f0; cursor:pointer; }
         #tur-davet button.evet { background:#fbbf24; color:#1e293b; border-color:#fbbf24; }
         @media (max-width: 480px) { #tur-davet { left:12px; right:12px; max-width:none; } }
-        @media print { #tur-katman, #tur-menu, #tur-davet, .tur-serit { display:none !important; } }
+        @media print { #tur-katman, #tur-menu, #tur-davet { display:none !important; } }
         /* Evrak araç çubuğu (Yazdır · PDF · Word · EBYS) — her evrakın hemen üstünde */
         .evrak-arac { display:flex; flex-wrap:wrap; align-items:center; gap:6px; width:100%; grid-column:1 / -1; margin:6px 0 6px; padding:6px 8px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
         .evrak-arac-etiket { font-size:11px; font-weight:700; color:#475569; margin-right:4px; display:inline-flex; align-items:center; gap:4px; }
@@ -1027,17 +1023,12 @@ body.evd-acik{overflow:hidden!important}
             <p id="son-yedek-bilgi" class="text-[9px] text-center text-slate-500"></p>
         </div>
         <div class="px-2.5 py-2 border-t border-slate-800 text-center flex-shrink-0">
-            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.6</span></span></p>
+            <p class="text-[9px] text-slate-500 truncate">Mehmet Can Öztürk-Cuma Çetinkaya <span class="text-slate-400 font-normal" style="cursor:pointer;text-decoration:underline dotted" title="Yenilikleri göster" onclick="portalSurumPopupGoster(true)">· v<span id="portal-surum-etiket">7.6.7</span></span></p>
             <p class="text-[9px] text-slate-400 font-semibold mt-1 uppercase tracking-wide">İletişim</p>
             <div class="flex items-center justify-center gap-2 flex-wrap text-[9px] text-slate-500 mt-0.5">
                 <a href="mailto:cann201921@gmail.com" class="text-sky-400 hover:text-sky-300 underline" title="E-posta gönder"><i class="fa-solid fa-envelope mr-0.5"></i>cann201921@gmail.com</a>
                 <span class="text-slate-700">·</span>
                 <a href="https://t.me/okulprogram" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline" title="Telegram"><i class="fa-brands fa-telegram mr-0.5"></i>Telegram</a>
-            </div>
-            <div class="flex items-center justify-center text-[9px] text-slate-500 mt-0.5 px-1">
-                <a href="https://drive.google.com/drive/folders/1yFnt--u3U5IsJy8FU6sYUu1FlQqIC6qi?usp=drive_link" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline text-center" title="Güncel dosyayı Drive'da aç">
-                    <i class="fa-solid fa-folder-open mr-0.5"></i>Güncel dosya
-                </a>
             </div>
         </div>
     </aside>
@@ -1073,9 +1064,6 @@ body.evd-acik{overflow:hidden!important}
                         </button>
                         <div id="hatirlatici-panel" class="hidden absolute right-0 mt-2 w-80 max-w-[90vw] bg-white border border-slate-200 rounded-xl shadow-xl z-30 no-print"></div>
                     </div>
-                    <button onclick="toggleKilavuzModal()" title="Kısa Kullanım Kılavuzu" class="bg-slate-50 border border-slate-300 text-slate-600 w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm hover:bg-slate-100 transition flex items-center justify-center flex-shrink-0 no-print">
-                        <i class="fa-solid fa-circle-question text-xs sm:text-sm"></i>
-                    </button>
                     <button type="button" id="tur-baslat-btn" onclick="turMenuAc()" title="Tanıtımlar: programı ve modülleri adım adım tanıtır" class="bg-amber-50 border border-amber-300 text-amber-700 w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm hover:bg-amber-100 transition flex items-center justify-center flex-shrink-0 no-print text-base">🎓</button>
                     <button onclick="toggleHaritaModal()" title="Modül Haritası" class="bg-slate-50 border border-slate-300 text-slate-600 w-8 h-8 sm:w-9 sm:h-9 rounded-lg shadow-sm hover:bg-slate-100 transition flex items-center justify-center flex-shrink-0 no-print">
                         <i class="fa-solid fa-map text-xs sm:text-sm"></i>
@@ -1104,17 +1092,6 @@ body.evd-acik{overflow:hidden!important}
                     <button onclick="customPrint()" title="Yazdır / PDF Kaydet" class="bg-indigo-600 text-white px-2.5 sm:px-4 py-1.5 rounded-lg shadow hover:bg-indigo-700 transition flex items-center gap-1.5 font-medium text-[11px] sm:text-xs flex-shrink-0">
                         <i class="fa-solid fa-print"></i><span class="hidden sm:inline">Yazdır</span>
                     </button>
-                </div>
-            </div>
-
-            <!-- Kısa Kullanım Kılavuzu (modal) -->
-            <div id="kilavuz-modal" class="hidden fixed inset-0 bg-black/40 z-40 flex items-center justify-center p-4 no-print" onclick="if(event.target===this) toggleKilavuzModal()">
-                <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[85vh] overflow-y-auto">
-                    <div class="sticky top-0 bg-white border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
-                        <h3 class="font-bold text-slate-800 text-sm">📖 Kısa Kullanım Kılavuzu</h3>
-                        <button onclick="toggleKilavuzModal()" class="text-slate-400 hover:text-slate-700 text-lg leading-none px-1">✕</button>
-                    </div>
-                    <div id="kilavuz-icerik" class="p-5 space-y-4 text-sm text-slate-700"></div>
                 </div>
             </div>
 
@@ -32131,37 +32108,6 @@ window.okUpdateKulupAdi = function(idx, value) {
         });
         /* ==================== /YAKLAŞAN TARİH HATIRLATICILARI ==================== */
 
-        /* ==================== KISA KULLANIM KILAVUZU ==================== */
-        const KILAVUZ_BOLUMLERI = [
-            { baslik: '🚀 Başlarken', icerik: 'Sol menüden istediğiniz modüle geçin. Üst kısımdaki "Kurum bilgileri" düğmesinden okul adı, il/ilçe bilgilerini bir kez girin — tüm belgelere otomatik yansır. Tüm veriler bu cihazda otomatik olarak kaydedilir; internet gerekmez.' },
-            { baslik: '👥 Personel Havuzu', icerik: 'Önce Personel Havuzu\'na okul personelini ekleyin. Diğer birçok modül (İSG, Nöbet, Öğrenci İşleri, Doğum İzni vb.) kişileri buradan seçtirir — bir kez girip her yerde kullanırsınız.' },
-            { baslik: '🖨️ Yazdırma', icerik: 'Sağ üstteki "Yazdır" düğmesi aktif sayfayı veya (açılır listeden "Tüm Evraklar" seçerek) tüm modülleri tek seferde yazdırır/PDF olarak kaydeder. Yazdırma sırasında ekran görüşü değişebilir, bu normaldir.' },
-            { baslik: '💾 Yedekleme', icerik: 'Sol menü altındaki "Verileri Yedekle" tüm verilerinizi tek bir .json dosyası olarak indirir. Telefon değiştirdiğinizde veya tarayıcı verisi silindiğinde "Yedekten Geri Yükle" ile aynı dosyadan geri getirebilirsiniz. Ayda bir yedek almanız önerilir.' },
-            { baslik: '🔔 Hatırlatıcılar', icerik: 'Üst menüdeki zil ikonu, eklediğiniz hatırlatıcıları ve bazı modüllerden (Doğum İzni, Öğrenci İşleri) otomatik tespit edilen takip gerektiren durumları gösterir. "+ Ekle" ile kendi hatırlatıcınızı oluşturabilirsiniz.' },
-            { baslik: '🎓 Öğrenci İşleri', icerik: 'Önce "Öğrenciler" sekmesinden öğrenci ekleyin. "Devamsızlık" sekmesinde tarih aralığı girip veli bildirim yazısını görüntüleyebilir, "Disiplin/Davranış" sekmesinde uyarı, veli görüşmesi veya kurul kararı belgesi oluşturabilirsiniz.' },
-            { baslik: '🔄 Nöbet Çizelgesi', icerik: 'Kurulum sekmesinde nöbet yerlerini ve nöbetçi öğretmenleri seçin, "Çizelge Üret" ile otomatik adil dağıtım yapılır. "Adalet Sayacı" yıl boyunca kimin kaç nöbet tuttuğunu ve hangi günlere denk geldiğini gösterir.' },
-            { baslik: '🦺 İSG Modülü', icerik: 'Kategorilere ayrılmış hazır belgeler arasından istediğinizi açıp kişileri seçin; önizleme alanına dokunarak metni de özelleştirebilirsiniz. 50 ve üzeri personelde Kurul belgeleri de listeye eklenir.' },
-            { baslik: '❓ Bir modül hata verirse', icerik: 'Bir modülde sorun oluşursa yalnızca o modül "Bu modül yüklenirken bir sorun oluştu" uyarısı gösterir — diğer tüm modüller ve verileriniz etkilenmeden çalışmaya devam eder.' }
-        ];
-        window.toggleKilavuzModal = function() {
-            const modal = document.getElementById('kilavuz-modal');
-            if (!modal) return;
-            if (modal.classList.contains('hidden')) {
-                const icerik = document.getElementById('kilavuz-icerik');
-                if (icerik) {
-                    icerik.innerHTML = KILAVUZ_BOLUMLERI.map(b => `
-                        <div>
-                            <p class="font-bold text-slate-800 text-sm mb-1">${b.baslik}</p>
-                            <p class="text-xs text-slate-600 leading-relaxed">${b.icerik}</p>
-                        </div>
-                    `).join('');
-                }
-                modal.classList.remove('hidden');
-            } else {
-                modal.classList.add('hidden');
-            }
-        };
-
         /* ==================== MODÜL HARİTASI ====================
            BAKIM NOTU: Portala yeni bir sekme (tabsDef'e) veya mevcut bir modüle yeni
            bir alt sekme/görünüm eklendiğinde, bu liste de güncellenmelidir — aksi
@@ -38152,7 +38098,7 @@ function isgPrint(kind){
         /* TEK SÜRÜM KAYNAĞI — bu değeri değiştir, her yer (sekme başlığı + sol menü
            etiketi) otomatik güncellenir. Dosya adı da hep bu numarayla aynı olmalı:
            İDARE ASİSTANI v<PORTAL_SURUM>. Sıralama: v6.5.0, v6.5.1 … v6.5.9, v6.6.0 … */
-        window.PORTAL_SURUM = '7.6.6';
+        window.PORTAL_SURUM = '7.6.7';
 
         /* ==================== GENEL BELGE DÜZENLEME ====================
            Programdaki evrakların çoğu salt çıktıydı (yalnızca bazılarında
@@ -38432,6 +38378,9 @@ function isgPrint(kind){
             } catch(e){}
         })();
         window.PORTAL_SURUM_NOTLARI = [
+            'Yenilendi: “▶ Nasıl kullanılır?” artık bütün modüllerde adım adım anlatıyor: ne işe yarar, neleri hazırlamalı, hangi düğme ne yapar, çıktı nasıl alınır, sık yapılan hatalar ve bağlantılı modüller. Düğme, Yazdır / PDF İndir satırının sağına taşındı.',
+            'Yenilendi: “İlgili mevzuat” açılır kapanır düğme oldu ve bağlantılı modüllerle aynı satıra geldi. Dokununca açılır, başka yere dokununca kapanır.',
+            'Kaldırıldı: üstteki “?” kısa kullanım kılavuzu ve menünün altındaki “Güncel dosya” bağlantısı.',
             'Yenilendi: Okul Güvenliği → Yönetim Ekibi Toplantı Tutanağı, Aralık 2026 Uygulama Kılavuzundaki 12 maddelik gündeme göre. Her karara sorumlu ve süre yazılır, her ay ayrı toplantı açılır, önceki kararların durumu izlenir, ilçe İSG bürosuna özet yazısı hazırdır. Eski tutanağınız olduğu gibi korunur.',
             'Yeni: İSG → Fiziki Risk Takibi ve Acil Durum Planı güvenlik bölümü. Tatbikatlar artık tek kayıt: Sivil Savunma, İSG ve Okul Güvenliği aynı kaydı gösterir; olay ve tatbikattan sonra planın güncellenmesi hatırlatılır.',
             'Yeni belgeler: bahçeye araç girişi izin kaydı, kamera kayıtlarına erişim defteri, öğrenciyle iletişim kuralları tebliği, Seviye 3 vakada 24 / 48 saat süre takibi (öğrenci bilgisi yazılmadan), okul risk değerlendirme kronolojisi (EK-1).',
@@ -40404,20 +40353,26 @@ function isgPrint(kind){
                 var kop = d[1].map(function (b, j) { var key = tab + '|' + j; window.__kopruIdx = window.__kopruIdx || {}; var i = window.__kopruIdx[key]; if (i == null) { i = window.__kopruIdx[key] = window.__kopruler.length; window.__kopruler.push(b); } return '<button type="button" onclick="portalKopruGit(' + i + ')">' + esc(b[1] || tabAd(b[0])) + '</button>'; });
                 var s = document.createElement('div');
                 s.className = 'mevzuat-serit no-print';
-                s.innerHTML = (mev.length ? '<div class="mv-satir"><span class="mv-et">📚 İlgili mevzuat:</span> ' + mev.join('<span class="mv-ayr">·</span>') + '</div>' : '') +
-                    (kop.length ? '<div class="mv-satir"><span class="mv-et">🔗 Bağlantılı:</span> ' + kop.join('') + '</div>' : '');
+                s.innerHTML = '<div class="mv-bar">' + (mev.length ? '<div class="mv-kap"><button type="button" class="mv-ac" aria-expanded="false" onclick="mevzuatAcKapa(this)">📚 İlgili mevzuat (' + mev.length + ') <span class="mv-ok">▾</span></button><div class="mv-kutu">' + mev.join('') + '</div></div>' : '') +
+                    (kop.length ? '<div class="mv-kop"><span class="mv-et">🔗 <span>Bağlantılı:</span></span>' + kop.join('') + '</div>' : '') + '</div>';
                 var ref = pane.firstElementChild;
                 while (ref && (ref.classList.contains('tur-serit') || ref.classList.contains('eksik-serit'))) ref = ref.nextElementSibling;
                 pane.insertBefore(s, ref || null);
             } catch (e) { console.warn('mevzuat şerit', e); }
         };
         var st = document.createElement('style');
-        st.textContent = '.mevzuat-serit{margin:0 0 12px;padding:8px 10px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;font-size:11.5px;line-height:1.7;color:#334155}' +
-            '.mevzuat-serit .mv-satir+.mv-satir{margin-top:4px;padding-top:4px;border-top:1px dashed #c7d2fe}' +
-            '.mevzuat-serit .mv-et{font-weight:700;color:#3730a3;margin-right:2px}' +
-            '.mevzuat-serit a{color:#1d4ed8;text-decoration:underline;text-underline-offset:2px;font-weight:600}' +
-            '.mevzuat-serit .mv-ayr{color:#94a3b8;margin:0 6px}' +
-            '.mevzuat-serit button{display:inline-block;margin:2px 4px 2px 0;padding:2px 9px;border-radius:999px;border:1px solid #a5b4fc;background:#fff;color:#4338ca;font-weight:700;font-size:11px}' +
+        st.textContent = '.mevzuat-serit{margin:0 0 12px;padding:6px 8px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;font-size:11.5px;color:#334155}' +
+            '.mv-bar{display:flex;align-items:center;gap:8px;min-width:0}' +
+            '.mv-kap{position:relative;flex-shrink:0}' +
+            '.mv-ac{padding:5px 11px;border-radius:999px;border:1px solid #4338ca;background:#4338ca;color:#fff;font-weight:700;font-size:11.5px;white-space:nowrap;cursor:pointer}' +
+            '.mv-ok{display:inline-block;transition:transform .15s}.mv-kap.acik .mv-ok{transform:rotate(180deg)}' +
+            '.mv-kutu{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:60;width:max-content;max-width:min(420px,calc(100vw - 48px));background:#fff;border:1px solid #c7d2fe;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.22);padding:6px}' +
+            '.mv-kap.acik .mv-kutu{display:block}' +
+            '.mv-kutu a{display:block;padding:9px 11px;border-radius:8px;color:#1d4ed8;font-weight:600;font-size:12.5px;line-height:1.35;text-decoration:none}.mv-kutu a+a{border-top:1px solid #eef2ff}.mv-kutu a:hover{background:#eef2ff}' +
+            '.mv-kop{display:flex;align-items:center;gap:5px;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:thin;padding:1px 0}' +
+            '.mv-et{font-weight:700;color:#3730a3;white-space:nowrap;flex-shrink:0}' +
+            '.mv-kop button{flex-shrink:0;white-space:nowrap;padding:4px 10px;border-radius:999px;border:1px solid #a5b4fc;background:#fff;color:#4338ca;font-weight:700;font-size:11px;cursor:pointer}' +
+            '@media (max-width:640px){.mv-et>span{display:none}.mv-bar.mv-turlu{flex-wrap:wrap}.mv-bar.mv-turlu .mv-kop{order:3;flex-basis:100%}}' +
             '@media print{.mevzuat-serit{display:none!important}}';
         document.head.appendChild(st);
     })();
@@ -40426,11 +40381,11 @@ function isgPrint(kind){
             var pane = document.querySelector('#main-content-wrapper .tab-pane:not(.hidden)') || document.querySelector('.tab-pane:not(.hidden)');
             if (!pane) return;
             /* Gömülü araçlar (iframe) kendi düğmelerini kullanır */
-            try { if (typeof turSeritYerlestir === 'function') turSeritYerlestir(pane); } catch (e) {}
             try { if (typeof eksikSeritYerlestir === 'function') eksikSeritYerlestir(pane); } catch (e) {}
             try { if (typeof mevzuatSeritYerlestir === 'function') mevzuatSeritYerlestir(pane); } catch (e) {}
             if (pane.querySelector('iframe#typ-iup-frame, iframe#iyep-frame')) {
                 Array.prototype.slice.call(pane.querySelectorAll('.evrak-arac')).forEach(function (n) { n.remove(); });
+                try { turSeritYerlestir(pane); } catch (e) {}
                 return;
             }
             var adaylar = evrakAdaylari(pane);
@@ -40463,6 +40418,7 @@ function isgPrint(kind){
             Array.prototype.slice.call(pane.querySelectorAll('.evrak-arac')).forEach(function (n) {
                 if (!gecerli[n.getAttribute('data-evrak-icin')]) n.remove();
             });
+            try { if (typeof turSeritYerlestir === 'function') turSeritYerlestir(pane); } catch (e) {}
             try { if (typeof evdUygula === 'function') evdUygula(pane); } catch (e) { console.warn('evd', e); }
             try { if (typeof secimAraUygula === 'function') secimAraUygula(pane); } catch (e) {}
         } catch (e) { console.warn('evrak araç çubuğu', e); }
@@ -40477,7 +40433,7 @@ function isgPrint(kind){
                     /* Yalnızca kendi çubuklarımızdan kaynaklanan değişiklikleri yok say */
                     var dis = muts.some(function (m) {
                         var n = m.target;
-                        if (n && n.closest && (n.closest('.evrak-arac') || n.closest('.eksik-serit'))) return false;
+                        if (n && n.closest && (n.closest('.evrak-arac') || n.closest('.eksik-serit') || n.closest('.mevzuat-serit'))) return false;
                         var eklenen = Array.prototype.slice.call(m.addedNodes || []).concat(Array.prototype.slice.call(m.removedNodes || []));
                         if (eklenen.length && eklenen.every(function (x) { return x.nodeType === 1 && x.classList && (x.classList.contains('evrak-arac') || x.classList.contains('tur-serit') || x.classList.contains('eksik-serit')); })) return false;
                         return true;
@@ -40972,78 +40928,12 @@ function isgPrint(kind){
             { s: '#global-year-select', b: 'Eğitim-öğretim yılı', m: 'Seçilen yıl tüm planlara, tutanaklara ve tarihlere yansır.' },
             { s: '#hatirlatici-btn', b: 'Hatırlatıcılar', m: 'Yaklaşan toplantı, rapor ve görev tarihleri burada listelenir.' },
             { s: 'button[onclick="toggleHaritaModal()"]', b: 'Site haritası ve arama', m: 'Tüm modülleri ağaç hâlinde gösterir. Arama kutusuna program içindeki herhangi bir kelimeyi yazarak ilgili sayfaya gidebilir, haritayı görsel olarak indirebilirsiniz.' },
-            { s: 'button[onclick="toggleKilavuzModal()"]', b: 'Kısa kullanım kılavuzu', m: 'Modüllerin ne işe yaradığına ve nasıl kullanıldığına dair kısa açıklamalar.' },
             { s: TUR_P('.evrak-arac'), b: 'Evrak düğmeleri', m: 'Her evrakın hemen üstünde: <b>Yazdır</b> (yalnızca o evrak), <b>PDF İndir</b>, <b>Word İndir</b> (telefonda açılan .docx) ve gerekiyorsa <b>EBYS’ye Kopyala</b>. Dosyalar evrakın adıyla iner.', once: function () { switchTab('tebligTebellugTab'); }, bekle: 500 },
-            { s: TUR_P('.tur-serit button'), b: 'Her modülün kendi tanıtımı', m: 'Her modülün başındaki <b>▶ Nasıl kullanılır?</b> düğmesi o modülü adım adım anlatır.' },
+            { s: TUR_P('.tur-btn'), b: 'Her modülün kendi tanıtımı', m: 'Üst satırın sağındaki <b>▶ Nasıl kullanılır?</b> düğmesi o modülü adım adım anlatır: hazırlık, düğmeler, çıktı alma ve sık yapılan hatalar.' },
             { s: '#tur-baslat-btn', b: 'Tanıtımlar her zaman burada', m: 'Bu düğmeden başlangıç turunu veya istediğiniz modülün tanıtımını dilediğiniz zaman yeniden izleyebilirsiniz.' },
+            { s: 'button[onclick="exportAllData()"]', b: 'Yedek alma', m: 'Bilgiler yalnız bu tarayıcıda saklanır. <b>Yedekle</b> hepsini tek dosya olarak indirir; telefon değişince veya tarayıcı verisi silinince <b>Geri Yükle</b> ile alırsınız. Ayda bir yedek alın.' },
             { b: 'Hazırsınız ✅', m: 'Girdiğiniz bilgiler otomatik olarak kaydedilir. İyi çalışmalar!' }
         ], bitis: function () { if (TUR.__donusSekme) { try { switchTab(TUR.__donusSekme); } catch (e) {} } } },
-        havuz: { ad: 'Personel Havuzu', adimlar: [
-            { s: TUR_P('[onclick^="setHavuzTab"]'), b: 'Öğretmenler / Diğer personel', m: 'Personel iki grupta tutulur. Kurullar, nöbet ve görevlendirmeler öğretmenlerden; işçi ve yardımcı personel işlemleri diğer personelden beslenir.' },
-            { s: TUR_P('[onclick^="addStaff"]'), b: 'Personel ekleme', m: 'Adı soyadı ve unvanı girerek yeni personel ekleyin. Bu liste programın tamamında seçim listelerine gelir.' },
-            { s: TUR_P('[onclick^="downloadStaffTemplate"]'), b: 'Excel ile toplu yükleme', m: 'Hazır Excel şablonunu indirip doldurun, sonra yükleyin; tüm personel tek seferde eklenir.' },
-            { s: TUR_P('[onclick^="editStaff"]'), b: 'Düzenle / sil', m: 'Personel bilgilerini buradan güncelleyebilirsiniz.' },
-            { s: TUR_P('[onclick^="toggleOgrRaporModal"]'), b: 'Raporlar', m: 'Personel bazında görev raporu alabilirsiniz.' }
-        ] },
-        komisyonlar: { ad: 'Kurul ve Komisyonlar', adimlar: [
-            { s: TUR_P('[onclick^="komisyonKademeSec"]'), b: 'Kademe seçimi', m: 'Okul öncesi, ilkokul, ortaokul veya ortaöğretimi seçin; yalnızca o kademeyi ilgilendiren kurullar listelenir.' },
-            { s: TUR_P('[data-acc-id="kurul-kutuphane"]'), b: 'Kurul ve komisyon kütüphanesi', m: 'Yaklaşık 90 kurul/komisyon hazır. Dokunarak ekleyin veya çıkarın; “temel kurulları ekle” ile o kademenin gerekli kurullarını tek seferde ekleyin.' },
-            { s: TUR_P('#komisyon-acc-root [data-acc]'), b: 'Kurul kartı', m: 'Karta dokununca açılır. Her görev satırındaki listeden üyeyi seçin. Kartın kademelerini de buradan değiştirebilirsiniz. Yeşil kart tamam, turuncu kart eksik demektir.' },
-            { s: TUR_P('[onclick^="commissionEqualDistribute"]'), b: 'Eşit dağıt', m: 'Boş görevleri öğretmenlere dengeli şekilde dağıtır; elle seçtiklerinize dokunmaz.' },
-            { s: TUR_P('[onclick^="addCommission"]'), b: 'Yeni kurul', m: 'Kütüphanede olmayan bir kurulu kendiniz ekleyebilirsiniz. Atanan üyeler ilgili tutanaklara otomatik gelir.' }
-        ] },
-        kurulToplanti: { ad: 'Öğretmenler Kurulu', adimlar: [
-            { s: TUR_P('[onclick^="boardSetKademe"]'), b: 'Kademe ve okul türü', m: 'Okulunuzun kademesini seçin; gündem maddeleri ve karar önerileri buna göre gelir.' },
-            { s: TUR_P('[onclick^="boardSetDonem"]'), b: 'Toplantı dönemi', m: 'Sene başı, ikinci dönem başı veya sene sonu toplantısını seçin.' },
-            { s: TUR_P('[onclick^="boardSetView"]'), b: 'Belge türü', m: 'Çağrı yazısı, gündem, kararlar ve tutanak arasında geçiş yapın.' },
-            { s: TUR_P('#board-gundem-acc'), b: 'Gündem maddeleri', m: 'Her maddeyi açıp açıklamasını ve kararını düzenleyin. Sürükleyerek sıralayabilirsiniz.' },
-            { s: [TUR_P('[onclick^="boardOneriPanelToggle"]'), TUR_P('#board-gundem-acc [onclick^="portalAccToggle"]')], b: 'Hazır karar önerileri', m: 'Bir gündem maddesini açtığınızda “Hazır Karar Önerileri” bölümü çıkar; mevzuata dayalı karar cümlelerini tek dokunuşla ekleyebilirsiniz.' },
-            { s: TUR_P('[onclick^="boardOpenAddModal"]'), b: 'Yeni gündem', m: 'Okulunuza özgü gündem maddesi ekleyin.' }
-        ] },
-        sosyalEtkinlik: { ad: 'Sosyal Etkinlikler', adimlar: [
-            { s: TUR_P('[onclick^="sosyalEtkinlikSetSub"]'), b: 'Alt bölümler', m: 'Etkinlik kütüphanesi, yıllık plan, toplum hizmeti, okul temelli eylem planı, SE Kurulu tutanağı, öğrenci kulüpleri ve Maarifin Kalbinde Oyun buradan açılır.', once: function () { sosyalEtkinlikSetSub('kutuphane'); } },
-            { s: [TUR_P('[onclick^="sekSetKademe"]'), TUR_P('[onclick^="portalAccToggle"]')], b: 'Etkinlik kütüphanesi', m: 'Kütüphaneyi açıp kademenizi seçin; hazır etkinlikleri ilgili aya tek dokunuşla ekleyin.' },
-            { s: TUR_P('[onclick^="sosyalGundemEkle"]'), b: 'SE Kurulu tutanağı', m: 'Gündem ve kararlar yeni Politika Belgesine göre hazır gelir; madde ekleyebilir, düzenleyebilir veya güncel hazır metne döndürebilirsiniz.', once: function () { sosyalEtkinlikSetSub('tutanak'); } },
-            { s: TUR_P('[onclick^="mkoSetView"]'), b: 'Maarifin Kalbinde Oyun', m: 'Yürütme komisyonu, yıllık plan, aylık rapor ve yıl sonu raporu buradadır.', once: function () { sosyalEtkinlikSetSub('mko'); } }
-        ] },
-        ogrenciIsleri: { ad: 'Öğrenci İşleri', adimlar: [
-            { s: TUR_P('[onclick^="oiSetView"]'), b: 'Bölümler', m: 'Öğrenciler, kayıt, nakil, şube işlemleri, devamsızlık, disiplin ve dilekçeler arasında geçiş yapın.' },
-            { s: TUR_P('[onclick^="oiOgrenciEkle"]'), b: 'Öğrenci ekleme', m: 'Öğrenciyi bir kez ekleyin; dilekçe ve yazılarda bilgileri otomatik gelir.' },
-            { s: TUR_P('[onclick^="oiTopluOgrenciEkle"]'), b: 'Toplu yapıştır', m: 'e-Okul veya Excel’den kopyaladığınız listeyi yapıştırarak çok sayıda öğrenciyi bir anda ekleyin.' }
-        ] },
-        gorevDagilimi: { ad: 'Görev Dağılımı', adimlar: [
-            { s: TUR_P('[onclick^="gdSetSub"]'), b: 'Görev sahipleri', m: 'Müdür, müdür yardımcısı, rehber öğretmen, sayman, memur vb. için ayrı görev listeleri.' },
-            { s: TUR_P('[onclick^="gdAddTask"]'), b: 'Görev ekle', m: 'Hazır görev maddelerine ekleme yapın veya düzenleyin.' },
-            { s: TUR_P('[onchange^="gdQuickAssign"], [onclick^="gdQuickAssign"]'), b: 'Hızlı atama', m: 'Görevi bir müdür yardımcısına tek seçimle atayın.' },
-            { s: TUR_P('[onclick^="gdToggleTebellug"]'), b: 'Tebliğ–tebellüğ', m: 'Görev dağılımını ilgiliye imzalatmak için tebliğ–tebellüğ belgesini açın.' }
-        ] },
-        okulGuvenligi: { ad: 'Okul Güvenliği Dosyası', adimlar: [
-            { s: TUR_P('[onclick^="ogView"]'), b: 'Altı bölüm', m: 'Genel bilgiler, 75 soruluk denetim formu, kurul kararları, görevliler, müfettiş denetimi hazırlığı ve 43 belge.', once: function () { ogView('genel'); } },
-            { s: [TUR_P('[onclick^="ogTakvimToggle"]'), TUR_P('[onclick^="ogView(\'belge\'"]')], b: 'Yükümlülük takvimi', m: 'EK-7 güvenlik ölçeğinin Temmuz son tarihi, ağustos, kasım, şubat ve mayıs kurul hazırlığı, görevli bildirimi ve aylık ekip toplantısı burada geri sayımla görünür. Yaptığınızı “✓ Yapıldı” ile işaretleyin.' },
-            { s: TUR_P('select'), b: 'Okul ve kolluk bilgileri', m: 'Öncelik derecesi, kolluk görevlisi, kamera bilgileri gibi alanlar bir kez girilir ve belgelere kendiliğinden yazılır.' },
-            { s: TUR_P('[onclick^="ogCevap"]'), b: 'Denetim formu', m: 'Her soruyu Evet / Kısmen / Hayır olarak işaretleyin. “Hayır” ve “Kısmen” işaretlenenler eksik listesine ve güvenlik eylem planına otomatik aktarılır.', once: function () { ogView('denetim'); } },
-            { s: [TUR_P('[onclick^="ogKurulSablon"]'), TUR_P('[onclick^="ogKurulYeni"]')], b: 'Kurul kararları', m: 'Kaymakamlıktan gelen İlçe Yürütme Kurulu kararlarını girin veya kılavuz gündemiyle doldurun. Okulu ilgilendiren kararlara okulda yapılan işlemi yazın; uygulama raporu kendiliğinden oluşur.', once: function () { ogView('kurul'); } },
-            { s: [TUR_P('[onclick^="ogDenetimDosyasiYazdir"]'), TUR_P('[onclick^="ogMufSekme"]')], b: 'Müfettiş denetimi', m: 'Denetim Rehberinin 25 maddesi: her maddede müfettişin isteyebileceği belgeler ve portaldaki karşılıkları. Durum portal kayıtlarından önerilir; “Denetim dosyasını yazdır” tüm belgeleri rehber sırasıyla tek çıktı yapar.', once: function () { ogView('mufettis'); } },
-            { s: [TUR_P('[onclick^="ogGorusmeEkle"]'), TUR_P('[onclick^="ogGorevliEkle"]')], b: 'Görevliler ve görüşmeler', m: 'Kolluk / koordinasyon / özel güvenlik görevlisini bir kez girin; bildirim yazısı ve acil iletişim kartı bu bilgiyle dolar. “Bugün telefonla görüşüldü” ile görüşmeleri tek dokunuşla kaydedin.', once: function () { ogView('gorevli'); } },
-            { s: TUR_P('[onclick^="ogView(\'belge\'"]'), b: 'Belgeler', m: 'Ziyaretçi defteri, olay kayıt formu, siber olay prosedürü, görev talimatları ve diğer belgeler. Birine dokunup bilgileri doldurun.', once: function () { ogView('belgeler'); } },
-            { s: TUR_P('.evrak-arac'), b: 'Yazdır / PDF / Word', m: 'Doldurduğunuz belgeyi buradan yazdırın veya indirin.', once: function () { ogView('belge', 'ziyaretci'); }, bekle: 500 }
-        ] },
-        tebligTebellugTab: { ad: 'Tebliğ–Tebellüğ Belgesi', adimlar: [
-            { s: TUR_P('[onchange^="ttUpdate"], [oninput^="ttUpdate"]'), b: 'Belge bilgileri', m: 'Tebliğ edilecek yazının türü, sayısı, tarihi ve konusunu girin.' },
-            { s: TUR_P('#tt-alici-select-tab'), b: 'Tebellüğ edecek personel', m: 'Listeden seçtiğiniz anda personel belgeye eklenir; adı ve unvanı otomatik gelir.' },
-            { s: TUR_P('[onclick^="ttAddAllStaff"]'), b: 'Tüm personel', m: 'Genelge gibi herkese tebliğ edilecek yazılarda tüm personeli tek dokunuşla ekleyin.' },
-            { s: TUR_P('.evrak-arac'), b: 'Belge', m: 'Belgeyi yazdırın, PDF/Word indirin veya EBYS’ye kopyalayın.' }
-        ] },
-        nobet: { ad: 'Nöbet Çizelgesi', adimlar: [
-            { s: TUR_P('[onclick^="nbSetView"]'), b: 'Kurulum ve çizelge', m: 'Önce nöbet yerlerini ve öğretmenleri ayarlayın, sonra çizelgeyi üretin.' },
-            { s: TUR_P('[onclick^="nbYerEkle"]'), b: 'Nöbet yerleri', m: 'Bahçe, koridor, kat gibi nöbet yerlerini ekleyin.' },
-            { s: TUR_P('[onclick^="nbCizelgeUret"]'), b: 'Çizelge üret', m: 'Nöbetler öğretmenlere dengeli şekilde dağıtılır; tatil günleri atlanır.' }
-        ] },
-        sivilSavunma: { ad: 'Sivil Savunma & Sabotaj Koruma Planı', adimlar: [
-            { s: TUR_P('[onclick^="ssSetView"]'), b: 'Bölümler', m: 'Genel bilgiler, ekipler, makamlar, tedbirler, tatbikatlar ve planlar.' },
-            { s: TUR_P('[onclick^="ssAutoFillFromPool"]'), b: 'İsimleri otomatik doldur', m: 'Ekip ve servis görevlileri personel havuzu ve komisyonlardan doldurulur.' },
-            { s: TUR_P('[onclick^="ssTahliyeKattanOlustur"]'), b: 'Tahliye sorumluları', m: 'Kat sayısından tahliye sorumlusu satırlarını otomatik oluşturun.' }
-        ] }
     };
     /* Özel turu olmayan modüller için yardım metninden kısa tur */
     function turGenel(tabId) {
@@ -41054,7 +40944,7 @@ function isgPrint(kind){
         adim.push({ s: TUR_P('.evrak-arac'), b: 'Evrak düğmeleri', m: 'Hazırlanan evrakı buradan yazdırın, PDF veya Word olarak indirin.' });
         return { ad: td.title, adimlar: adim };
     }
-    function turTanimi(id) { return TUR_TANIMLARI[id] || turGenel(id); }
+    function turTanimi(id) { return TUR_TANIMLARI[id] || (window.turAyrintili && window.turAyrintili(id)) || turGenel(id); }
 
     var TUR = window.TUR = { aktif: null, i: 0 };
     function turEl(s) {
@@ -41085,7 +40975,7 @@ function isgPrint(kind){
         var k = document.getElementById('tur-katman'); if (!k || !TUR.aktif) return;
         var adim = TUR.aktif.adimlar[TUR.i] || {};
         var el = TUR.__hedef;
-        if (el && !el.isConnected) { el = TUR.__hedef = turEl(adim.s); }
+        if (el && !el.isConnected) { el = TUR.__hedef = adim.f ? turHedefBul(adim.f) : turEl(adim.s); }
         var isik = k.querySelector('.tur-isik'), balon = k.querySelector('.tur-balon'), perde = k.querySelector('.tur-perde');
         var vw = window.innerWidth, vh = window.innerHeight, pay = 8;
         if (el && el.isConnected) {
@@ -41114,10 +41004,11 @@ function isgPrint(kind){
         k.querySelector('.tur-sayac').textContent = t.ad + ' · ' + (TUR.i + 1) + ' / ' + t.adimlar.length;
         k.querySelector('.tur-baslik').innerHTML = adim.b || '';
         k.querySelector('.tur-metin').innerHTML = adim.m || '';
+        if (adim.f && !turHedefBul(adim.f)) k.querySelector('.tur-metin').innerHTML += '<p style="margin-top:8px;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:6px 8px">Bu bölüm şu an ekranda yok; ilgili kaydı ekleyince görünür.</p>';
         k.querySelector('.tur-geri').style.visibility = TUR.i > 0 ? 'visible' : 'hidden';
         k.querySelector('.tur-ileri').textContent = TUR.i === t.adimlar.length - 1 ? 'Bitir ✓' : 'İleri ›';
         k.querySelector('.tur-noktalar').innerHTML = t.adimlar.map(function (_, j) { return '<span class="' + (j === TUR.i ? 'on' : '') + '"></span>'; }).join('');
-        var el = turEl(adim.s);
+        var el = adim.f ? turHedefBul(adim.f) : turEl(adim.s);
         TUR.__hedef = el;
         if (el) { try { el.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (e) {} }
         turKonumla();
@@ -41129,7 +41020,7 @@ function isgPrint(kind){
         if (eski && eski.sonra && yeni !== TUR.i) { try { eski.sonra(); } catch (e) {} }
         TUR.i = Math.max(0, Math.min(yeni, t.adimlar.length - 1));
         var adim = t.adimlar[TUR.i];
-        if (adim.once) { try { adim.once(); } catch (e) { console.warn('tur', e); } setTimeout(turGoster, adim.bekle || 320); }
+        if (adim.once) { var gOnce = TUR.__gorunum ? turDurumAl() : null; try { adim.once(); } catch (e) { console.warn('tur', e); } if (gOnce) gOnce.forEach(function (x) { if (x[0][x[1]] !== x[2] && !TUR.__gorunum.some(function (y) { return y[0] === x[0] && y[1] === x[1]; })) TUR.__gorunum.push(x); }); setTimeout(turGoster, adim.bekle || 320); }
         else turGoster();
     }
     window.turBaslat = function (id) {
@@ -41138,6 +41029,7 @@ function isgPrint(kind){
         var tabId = id === 'baslangic' ? null : id;
         TUR.__donusSekme = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : null;
         TUR.aktif = turTanimi(id); TUR.id = id; TUR.i = 0;
+        TUR.__gorunum = tabId ? [] : null;
         turKatman();
         document.body.classList.add('tur-aktif');
         if (tabId && typeof state !== 'undefined' && state.activeTab !== tabId) { try { switchTab(tabId); } catch (e) {} setTimeout(function () { turAdimaGit(0); }, 450); }
@@ -41153,6 +41045,7 @@ function isgPrint(kind){
             if (t.bitis) { try { t.bitis(!!tamamlandi); } catch (e) {} }
         }
         TUR.aktif = null; TUR.__hedef = null;
+        if (TUR.__gorunum) { var gv = TUR.__gorunum; TUR.__gorunum = null; turDurumVer(gv); }
         var k = document.getElementById('tur-katman'); if (k) k.remove();
         document.body.classList.remove('tur-aktif');
     };
@@ -41171,7 +41064,6 @@ function isgPrint(kind){
         var aktifSekme = (typeof state !== 'undefined' && state.activeTab) || '';
         var td = (typeof tabsDef !== 'undefined' ? tabsDef : []);
         var bu = td.find(function (t) { return t.id === aktifSekme; });
-        var ozel = Object.keys(TUR_TANIMLARI).filter(function (k) { return k !== 'baslangic'; });
         var esc = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
         var satir = function (id, ikon, ad, ek) { return '<button type="button" onclick="turBaslat(\'' + id + '\')" class="tur-menu-satir">' + '<span class="ikon">' + ikon + '</span><span class="ad">' + esc(ad) + (ek ? ' <small>' + ek + '</small>' : '') + '</span><span class="ok">▶</span></button>'; };
         var m = document.createElement('div');
@@ -41182,27 +41074,12 @@ function isgPrint(kind){
             '<p class="tur-menu-not">İstediğiniz tanıtımı başlatın. Tanıtımın ortasında <b>✕ Tanıtımı kapat</b> düğmesi veya Esc tuşuyla çıkabilirsiniz.</p>' +
             satir('baslangic', '🚀', 'Programı Tanıyalım', 'başlangıç turu') +
             (bu ? satir(bu.id, bu.icon || '📄', bu.title, 'açık olan modül') : '') +
-            '<p class="tur-menu-bolum">Ayrıntılı modül tanıtımları</p>' +
-            ozel.map(function (id) { var t = td.find(function (x) { return x.id === id; }) || {}; return satir(id, t.icon || '📄', TUR_TANIMLARI[id].ad); }).join('') +
-            '<p class="tur-menu-bolum">Diğer modüller (kısa tanıtım)</p>' +
-            td.filter(function (t) { return ozel.indexOf(t.id) === -1; }).map(function (t) { return satir(t.id, t.icon || '📄', t.title); }).join('') +
+            '<p class="tur-menu-bolum">Bütün modüller</p>' +
+            td.filter(function (t) { return t.id !== aktifSekme; }).map(function (t) { return satir(t.id, t.icon || '📄', t.title); }).join('') +
             '</div>';
         document.body.appendChild(m);
     };
     window.turMenuKapat = function () { var m = document.getElementById('tur-menu'); if (m) m.remove(); };
-
-    /* ---- Her modülün başında "▶ Nasıl kullanılır?" şeridi ---- */
-    window.turSeritYerlestir = function (pane) {
-        if (!pane || pane.querySelector('iframe#typ-iup-frame, iframe#iyep-frame')) return;
-        var ilk = pane.firstElementChild;
-        if (ilk && ilk.classList.contains('tur-serit')) return;
-        var tabId = String(pane.id || '').replace(/^tab-/, '');
-        var t = turTanimi(tabId);
-        var s = document.createElement('div');
-        s.className = 'tur-serit no-print';
-        s.innerHTML = '<button type="button" onclick="turBaslat(\'' + tabId + '\')" title="Bu modülün adım adım tanıtımı">▶ Nasıl kullanılır?</button><span>' + (TUR_TANIMLARI[tabId] ? t.adimlar.length + ' adımlık tanıtım' : 'kısa tanıtım') + '</span>';
-        pane.insertBefore(s, pane.firstChild);
-    };
 
 
     /* ==== v6.9.7: EKSİK VERİ ASİSTANI ====
@@ -49895,6 +49772,538 @@ window.bilsemGoster = function () {
     try { OG_REHBER.forEach(function (r) { if (r[0] === '2.1.4') r[4] = ['fizikRisk', 'acilPlan'].concat(r[4]); if (r[0] === '3.6.1') r[4] = r[4].concat(['iletisimTeblig']); if (r[0] === '2.4.1') r[4] = r[4].concat(['kameraErisim']); }); } catch (e) {}
 })();
 /* ==================== /v7.6.6 ==================== */
+/* ==================== v7.6.7 AYRINTILI TANITIMLAR ====================
+   Her modül: n = ne işe yarar, h = başlamadan önce, a = adımlar [hedef, başlık, metin, önce?],
+   c = çıktı adımı (boşsa standart), i = ipuçları, b = bağlantılı modüller [sekme, açıklama].
+   Hedef: '=Metin' → açık modülde bu yazıyı taşıyan düğme/başlık; '@fn(' → onclick başlangıcı; diğerleri CSS seçici. */
+window.TUR_ICERIK = {
+havuz: { n: 'Okuldaki bütün personelin tek listesi. Kurullar, nöbet, görev dağılımı, tebliğ, İSG ve diğer modüller isimleri buradan alır; bir kez girdiğiniz kişi her yerde seçilebilir.',
+  h: ['Personelin ad soyad ve unvan listesi (isterseniz Excel dosyası)', 'Müdür ve müdür yardımcılarının unvanları doğru yazılmalı: imza yerleri unvana göre dolar'],
+  a: [
+    ["@setHavuzTab('ogretmen'", 'İki ayrı havuz', '<b>Öğretmenler</b> sekmesine idareci ve öğretmenleri, <b>Diğer Personel</b> sekmesine memur, hizmetli, işçi, güvenlik görevlisi gibi çalışanları girin. İşçi İşlemleri yalnız Diğer Personel’den beslenir.'],
+    ['@addStaff(', 'Tek tek ekleme', 'Açık olan sekmeye yeni kişi ekler. Ad soyad ve unvanı yazın. Unvanda branş veya sınıf da belirtebilirsiniz: “Sınıf Öğretmeni (2/A)”.'],
+    ['@downloadStaffTemplate(', 'Excel ile toplu ekleme', 'Şablonu indirip doldurun, sonra <b>Excel’den Toplu Ekle</b> ile yükleyin. Sütunlar: Ad Soyad, Unvan, T.C. Kimlik No, Telefon. Liste, o an açık olan sekmeye eklenir.'],
+    ['@editStaff(', 'Düzenleme ve silme', 'Görevi değişen kişiyi silip yeniden eklemek yerine <b>Düzenle</b> ile güncelleyin; böylece kurul ve nöbet atamaları bozulmaz.'],
+    ['@havuzListeAc(', 'Liste yazdırma', 'Personel listesini yazdırılabilir çizelge olarak hazırlar.'],
+    ['@toggleOgrRaporModal(', 'Görev raporu', 'Bir kişinin hangi kurulda, hangi görevde yer aldığını tek sayfada gösterir. Görev yükünü karşılaştırmak için kullanışlıdır.'] ],
+  i: ['Unvanı “Okul Müdürü” olan biri yoksa bütün belgelerde müdür imzası boş kalır.', 'Excel’i yüklemeden önce doğru sekmede olduğunuzu kontrol edin.', 'T.C. kimlik no ve telefon zorunlu değildir; yalnız gereken belgelerde kullanılır ve bu cihazda saklanır.'],
+  b: [['komisyonlar', 'kurul üyeleri'], ['gorevDagilimi', 'idareci görevleri'], ['nobet', 'nöbetçi öğretmenler'], ['imzaCizelgesi', 'işçi belgeleri']] },
+
+ebysDonustur: { n: 'Okul idaresinde kullanılan resmî evrakların tam listesi ve dosya dönüştürücü. Aradığınız evrak programda hazırsa sizi oraya götürür, değilse burada form olarak açar. Word, Excel veya PDF dosyanızı EBYS’ye yapıştırılacak hâle de getirir.',
+  h: ['Okul adı, il ve ilçe girilmiş olmalı', 'Personel Havuzu dolu olmalı: isim ve unvanlar oradan gelir'],
+  a: [
+    ['input[oninput^="ebAra("]', 'Evrak arama', 'Evrakın adını veya konusunu yazın: “izin”, “tebliğ”, “ödeme” gibi. Liste yazdıkça süzülür.'],
+    ["@ebEnsure().filtre='olan'", 'Süzgeçler', '<b>↗ Programda</b> olanlar başka bir modülde hazırdır; dokununca oraya gidersiniz, sol altta geri dönüş düğmesi çıkar. <b>✚ Bu sayfada</b> olanlar burada form olarak açılır.'],
+    ['summary', 'Konu başlıkları', 'Evraklar personel, kurul, öğrenci, mali işler gibi başlıklara ayrılmıştır. Başlığa dokununca listesi açılır.'],
+    ['=Dosya → EBYS', 'Kendi dosyanızı dönüştürme', 'Word, Excel, PDF, ODT, RTF, TXT, HTML veya görsel seçin. Dosya internete gönderilmeden bu cihazda dönüştürülür.'],
+    ['@ebysYapAc(', 'Metin yapıştırma', 'Dosya yerine kopyaladığınız metni de dönüştürebilirsiniz.'] ],
+  c: ['.evrak-arac', 'EBYS’ye aktarma', 'Formu açınca belgenin üstünde çıkan <b>EBYS’ye Kopyala</b> düğmesine basın, EBYS yazı editöründe boş alana dokunup yapıştırın. Biçim bozulursa <b>HTML Kodu</b> ile kopyalayıp editörün Kaynak görünümüne yapıştırın; harfler “?” çıkarsa <b>Düz Metin</b>’i deneyin.'],
+  i: ['Sayıyı portal vermez; belge EBYS’te kaydedilince oluşur.', 'Taranmış (resim) PDF’lerde metin çıkmaz, sayfa görsel olarak gelir.', 'Yapıştırdıktan sonra tabloları ve imza bölümünü EBYS’te bir kez gözden geçirin.'],
+  b: [['tebligTebellugTab', 'yazıyı personele tebliğ'], ['ekEvraklar', 'tutanak ve formlar'], ['dosyaSirtlik', 'dosya etiketi']] },
+
+yillikPlan: { n: 'Okul idaresinin ay ay yapacağı işlerin listesi. Okulunuzun kademesine ve imkânlarına göre hazırlanır; uygulanmayan işler plana girmez.',
+  h: ['Okul Profili: kademe, taşımalı, kantin, yemek, pansiyon gibi bilgiler', 'Okulda yürütülen bakanlık projeleri'],
+  a: [
+    ['summary', 'Okul Profili', 'Kademeyi ve okulunuzda bulunanları (taşımalı, kantin, pansiyon, okul sütü…) işaretleyin. Bu profil başka modüllerde de kullanılır, bir kez girmeniz yeter.'],
+    ['@idpProje(', 'Projeler', 'Okulda yürüttüğünüz projeleri seçin; o projelerin işleri ilgili aylara eklenir.'],
+    ['@idpVarsayilan(', 'Önerilen işaretler', 'Profile göre önerilen maddeleri işaretler. Kendi değişikliklerinizi yapmadan önce bir kez kullanın; sonradan basarsanız işaretler öneriye döner.'],
+    ['input[onchange^="idpTik("]', 'Madde seçme', 'Plana girecek işleri işaretleyin. İşaretsizler ekranda soluk görünür, yazdırılmaz.'],
+    ["@idpEkle('HER'", 'Kendi maddenizi ekleme', 'Her ayın başında <b>+ Madde</b> düğmesi vardır. Okulunuza özgü işleri buradan ekleyin; <b>Düzenle</b> ile hazır maddeyi de değiştirebilirsiniz.'],
+    ['@idpGunDuzenle(', 'Gün ve haftalar', 'O aya düşen belirli gün ve haftaları düzenler.'],
+    ['input[onchange^="idpAyar("]', 'Görünüm ayarları', 'İşaretsiz maddeleri gizleyebilir, sorumlu sütununu açıp kapatabilirsiniz.'] ],
+  i: ['“Her ay düzenli yapılacaklar” bölümü ayrı bir listedir; aylara tekrar yazmayın.', 'Okul Profili yanlışsa plan da yanlış çıkar; önce onu düzeltin.', 'Tarihleri yıl değişince yeniden gözden geçirin.'],
+  b: [['kurulToplanti', 'kurul gündemi'], ['rehberlikCerceve', 'rehberlik planı'], ['belirliGunler', 'kutlama görevlileri']] },
+
+rehberlikCerceve: { n: 'Rehberlik hizmetlerinin yıllık çerçeve planını, görevlendirmesini ve aylık faaliyetlerini hazırlar. Rehber öğretmeni olmayan okullar için ayrı düzen vardır.',
+  h: ['Rehber öğretmen varsa Personel Havuzu’nda unvanıyla kayıtlı olmalı', 'Okulun kademesi'],
+  a: [
+    ['@rcSetSub(', 'Rehber öğretmen var mı?', 'Okulunuza uygun sekmeyi seçin. “Olmayan” seçeneğinde görevler okul idaresi ve sınıf öğretmenlerine göre düzenlenir.'],
+    ['@rcSetKademe(', 'Kademe', 'Okul öncesi, ilkokul, ortaokul, lise veya HEM. Aylık faaliyetler kademeye göre değişir.'],
+    ['select[onchange*="rehberId"]', 'Sorumlu kişi', 'Planı yürütecek rehber öğretmeni veya görevlendirilen kişiyi havuzdan seçin; imza yerine kendiliğinden yazılır.'],
+    ['[onchange*="genelHedef"], [oninput*="genelHedef"]', 'Genel hedef', 'Okulunuzun risk ve ihtiyaçlarına göre yılın genel hedefini yazın.'],
+    ['=Aylık faaliyetler', 'Aylık faaliyetler', 'Aya dokununca maddeler açılır. Yapılmayacak olanı silin, okulunuza özgü çalışmayı ekleyin.'] ],
+  i: ['Planda öğrenci adı yer almaz; görüşme kayıtlarını buraya yazmayın.', 'Aylık faaliyetleri yıllık çalışma planıyla karşılaştırın, aynı iş iki farklı tarihte görünmesin.'],
+  b: [['yillikPlan', 'idareci planı'], ['okulGuvenligi', 'ekip toplantısı ve vaka süreleri'], ['koruyucuTedbir', 'danışmanlık tedbiri'], ['destekEgitim', 'BEP ve RPD tutanağı']] },
+
+gorevDagilimi: { n: 'Okul müdürü, müdür yardımcıları, rehber öğretmen, hemşire, sayman ve memurun görev listelerini hazırlar; müdür yardımcıları arasında işi paylaştırır ve tebliğ belgesini çıkarır.',
+  h: ['Müdür yardımcıları Personel Havuzu’nda kayıtlı olmalı', 'Okul Profili doğru olmalı: öneriler ona göre gelir'],
+  a: [
+    ['@gdSetSub(', 'Görev sahibi', 'Önce kimin görev listesini hazırlayacağınızı seçin. Pansiyon müdür yardımcısı, pansiyon işaretliyse görünür.', function () { gdSetSub('my'); }],
+    ['=Profile göre görev önerileri', 'Profile göre öneriler', 'Okulunuzda bulunan hizmetlere göre eksik görevleri önerir, okulda olmayan hizmetlerin görevlerini de “uyumsuz” diye gösterir.'],
+    ['@gdAddTask(', 'Görev havuzu', 'Hazır görevlere yenisini ekleyin veya kalem simgesiyle metnini değiştirin.'],
+    ['[onchange^="gdQuickAssign"]', 'Hızlı atama', 'Görevin yanındaki listeden müdür yardımcısını seçin. Bilgisayarda görevi sürükleyip kişinin kutusuna da bırakabilirsiniz.'],
+    ['@gdOneriDagit(', 'Önerilen dağılım', 'Görevleri müdür yardımcısı sayısına göre dengeli paylaştırır. Sonra elle değiştirebilirsiniz.'],
+    ['@gdToggleTebellug(', 'Tebliğ–tebellüğ belgesi', 'Dağılım tamamlanınca ilgiliye imzalatılacak belgeyi açar.'] ],
+  i: ['Havuzda atanmamış görev kalırsa belgede kimsenin üzerinde görünmez; yazdırmadan önce havuzun boşaldığını kontrol edin.', 'Yeni müdür yardımcısı gelince önce Personel Havuzu’na ekleyin, sonra dağılımı yenileyin.', 'Dağılım değiştiğinde yeni tebliğ belgesi imzalatın.'],
+  b: [['havuz', 'personel'], ['komisyonlar', 'kurul görevleri'], ['tebligTebellugTab', 'başka yazıların tebliği']] },
+
+belirliGunler: { n: 'Belirli gün ve haftalar için kutlama görevlendirme çizelgesi. Her gün için sorumlu öğretmen atanır ve tek çizelge olarak ilan edilir.',
+  h: ['Öğretmenler Personel Havuzu’nda kayıtlı olmalı'],
+  a: [
+    ['@bghKutAyar(', 'Kütüphane', 'Hazır gün ve haftalar listesi. Okulunuzda kutlanacakları buradan ekleyin.'],
+    ['@addSpecialDay(', 'Elle ekleme', 'Kütüphanede olmayan yerel günleri (kurtuluş günü gibi) ad ve tarihiyle ekleyin.'],
+    ['select[id^="sel-day-"]', 'Görevli atama', 'Satırdaki listeden öğretmeni seçip <b>Ata</b>’ya basın. Aynı güne birden çok öğretmen atayabilirsiniz.'],
+    ['@bghAySirala(', 'Sıralama', 'Sonradan eklediğiniz günleri eğitim yılı sırasına dizer.'],
+    ['@editSpecialDay(', 'Düzenleme', 'Günün adını veya tarihini değiştirir.'] ],
+  i: ['Yazdırmadan önce “Personel atanmamış” yazan satır kalmadığını kontrol edin.', '“Listeyi boşalt” bütün satırları ve atamaları siler.', 'Görevleri öğretmenler arasında dengeli dağıtmak için Personel Havuzu’ndaki görev raporuna bakın.'],
+  b: [['sosyalEtkinlik', 'yıllık etkinlik planı'], ['degerlerEgitimi', 'aylık değerler'], ['tebligTebellugTab', 'görevin tebliği']] },
+
+komisyonlar: { n: 'Okuldaki bütün kurul, komisyon ve ekiplerin üyelerini tek yerden yönetir. Buradaki üyeler ilgili tutanak, plan ve belgelere kendiliğinden gelir.',
+  h: ['Personel Havuzu dolu olmalı', 'Okul Profili’nde kademe ve okulda bulunan hizmetler işaretli olmalı'],
+  a: [
+    ['@komisyonKademeSec(', 'Kademe süzgeci', '“Okul Profili” seçiliyken yalnız okulunuzu ilgilendiren kurullar görünür. Başka kademenin kurullarını da görebilirsiniz.'],
+    ['=Kurul ve Komisyon Kütüphanesi', 'Kütüphane', 'Hazır kurul ve komisyonların tam listesi. Dokunarak listenize ekleyin veya çıkarın; dayanağı ve üye yapısı hazır gelir.'],
+    ['#komisyon-acc-root [data-acc]', 'Kurul kartı', 'Karta dokununca görev satırları açılır. Her satırdaki listeden üyeyi seçin. <b>Yeşil</b> kart tamam, <b>turuncu</b> kart eksik demektir.'],
+    ['@commissionEqualDistribute(', 'Eşit dağıtım', 'Boş görevleri öğretmenlere dengeli dağıtır. Elle seçtiklerinize dokunmaz; beğenmezseniz <b>Otomatikleri sil</b> ile geri alırsınız.'],
+    ['@event.stopPropagation();kurulModuleGit(', 'Kurulun belgesine geçiş', '<b>↗</b> düğmesi, o kurulun tutanağını veya kullanıldığı modülü açar.'],
+    ['@addCommission(', 'Yeni kurul', 'Kütüphanede bulunmayan bir komisyonu adını ve görevlerini yazarak oluşturun.'] ],
+  i: ['Otomatik dağıtımdan sonra başkan ve seçimle gelen üyeleri mutlaka elle kontrol edin.', 'Veli ve öğrenci üyeler havuzda yoksa adını elle yazabilirsiniz.', 'Üye değişince belgeleri yeniden yazdırın; eski çıktı kendiliğinden değişmez.'],
+  b: [['kurulToplanti', 'öğretmenler kurulu'], ['sivilSavunma', 'afet ekipleri'], ['okulGuvenligi', 'yönetim ekibi'], ['kantinKira', 'kantin denetimi']] },
+
+sosyalEtkinlik: { n: 'Sosyal etkinliklerin tamamı: hazır etkinlik kütüphanesi, yıllık plan, toplum hizmeti, okul temelli program, kurul tutanağı, öğrenci kulüpleri, etkinlik öneri formları, Maarifin Kalbinde Oyun ve Yaşam Becerileri.',
+  h: ['Sosyal Etkinlikler Kurulu üyeleri Kurul ve Komisyonlar’da atanmış olmalı', 'Okulun kademesi seçilmiş olmalı'],
+  a: [
+    ['@sosyalEtkinlikSetSub(', 'On bölüm', 'Numaralı düğmelerle bölümler arasında geçilir. Önerilen sıra: kulüpler → kütüphane → yıllık plan → kurul tutanağı.', function () { sosyalEtkinlikSetSub('kutuphane'); }],
+    ['=Etkinlik Kütüphanesi', 'Etkinlik kütüphanesi', 'Bölümü açıp kademenizi seçin. Ayı belirleyip hazır etkinliği plana ekleyin.'],
+    ["@sosyalEtkinlikSetSub('yillik'", 'Yıllık çalışma planı', 'Eklediğiniz etkinlikler burada aylara göre dizilir. Sorumlu ve tarihleri tamamlayın.', function () { sosyalEtkinlikSetSub('yillik'); }],
+    ["@sosyalEtkinlikSetSub('okulTemelli'", 'Okul Temelli Program', 'Kademe seçince temalara göre eylem planı gelir; okulunuza uygun olanları bırakın.', function () { sosyalEtkinlikSetSub('okulTemelli'); }],
+    ["@sosyalEtkinlikSetSub('tutanak'", 'Kurul tutanağı', 'Gündem ve kararlar hazır gelir. Toplantıda konuşulana göre düzeltin; üyeler kuruldan çekilir.', function () { sosyalEtkinlikSetSub('tutanak'); }],
+    ["@sosyalEtkinlikSetSub('kulupler'", 'Öğrenci kulüpleri', 'Kulübü kütüphaneden ekleyip danışman atayın. Kulüp adları e-Okul listesiyle aynıdır. Yazdırınca yalnız danışmanı olan kulüpler çıkar.', function () { sosyalEtkinlikSetSub('kulupler'); }],
+    ["@sosyalEtkinlikSetSub('oneriOkul'", 'Etkinlik önerisi ve onay', 'Öneri formunu doldurun: tema, alt hedef, alan ve kategori listeden seçilir. Kurul imzaladıktan sonra EBYS’ten olur alınır; onayın tarih ve sayısı e-Okul’a girilir.', function () { sosyalEtkinlikSetSub('oneriOkul'); }],
+    ["@sosyalEtkinlikSetSub('oneriDisi'", 'Okul dışı etkinlik', 'Öğrencinin başka bir kurumda katıldığı etkinlikler için ayrı form kullanılır.'],
+    ["@sosyalEtkinlikSetSub('mko'", 'Oyun ve Yaşam Becerileri', '<b>Maarifin Kalbinde Oyun</b> bölümünde komisyon, plan ve raporlar; <b>Yaşam Becerileri</b> bölümünde faaliyet havuzu, yıllık plan ve gözlem formu bulunur.', function () { sosyalEtkinlikSetSub('mko'); }] ],
+  i: ['Planı hazırlamadan tutanak yazmayın; tutanaktaki kararlar plana dayanır.', 'Bir öğretmen bir kulübe atanınca diğer kulüplerin listesinden düşer.', 'Geziler için ayrıca Gezi Planı modülünü kullanın.'],
+  b: [['komisyonlar', 'kurul üyeleri'], ['gezi', 'gezi planı ve veli izni'], ['belirliGunler', 'kutlama görevlileri'], ['degerlerEgitimi', 'aylık değerler']] },
+
+cocukKulubu: { n: 'Çocuk kulübünün kuruluşundan aylık ödemesine kadar bütün belgeleri: onay, sözleşme, başvuru, acil durum, denetim, yönetim kurulu, gruplar, yoklama, ücret ve mali işler.',
+  h: ['Kulüp yönetim kurulu üyeleri', 'Kayıt olacak öğrenciler ve veli bilgileri', 'Ücret hesabı için güncel katsayı ve gösterge'],
+  a: [
+    ["@ckSetSub('kurulus'", 'EK-1 kuruluş onayı', 'Teklif tarihini, kurul bilgilerini ve etkinlik günlerini girin; onay belgesi kendiliğinden dolar.', function () { ckSetSub('kurulus'); }],
+    ["@ckSetSub('yonetim'", 'Yönetim kurulu', 'Üyeleri ve alınan kararları buradan hazırlayın.'],
+    ["@ckSetSub('gruplar'", 'Gruplar ve kayıt', 'Önce grubu açın, sonra öğrencileri kaydedin. Yoklama, ücret ve mali işler bu listeyi kullanır.', function () { ckSetSub('gruplar'); }],
+    ["@ckSetSub('basvuru'", 'Veli belgeleri', 'EK-2 sözleşme, EK-4 başvuru ve EK-5 acil durum formu veliye imzalatılır.'],
+    ["@ckSetSub('ucret'", 'Ücret ve ödeme planı', 'Katsayı, gösterge ve günlük saatten saat ücretini ve aylık planı hesaplar.', function () { ckSetSub('ucret'); }],
+    ["@ckSetSub('mali'", 'Mali işler', 'Ayı seçin, tatil günlerini ve fiilen tahsil edilen geliri yazın. Gelir dağılımı, puantaj, bordro ve aidat takibi buradan çıkar.', function () { ckSetSub('mali'); }],
+    ["@ckSetSub('denetim'", 'EK-6 denetim', 'Kulüp denetim formu.'] ],
+  i: ['Mali işlere geçmeden önce Gruplar ve Ücret bölümlerini tamamlayın; yoksa tutarlar sıfır görünür.', 'Katsayı ve vergi oranları değişince güncelleyin.', 'Tahsil edilen geliri boş bırakırsanız kayıtlı öğrenci sayısından hesaplanır; gerçek tahsilatla karşılaştırın.'],
+  b: [['komisyonlar', 'kurul üyeleri'], ['aileBirligi', 'birlik işlemleri']] },
+
+ogrenciIsleri: { n: 'Öğrenci listesi, kayıt ve nakil dilekçeleri, şube açma/kapama, sınıf yükseltme, devamsızlık takibi ve dosyası, davranış belgeleri ve BİLSEM aday gösterme.',
+  h: ['e-Okul’dan alınmış öğrenci listesi', 'Devamsızlık dosyası için e-Okul mektup PDF’i'],
+  a: [
+    ['@oiSetView(', 'Bölümler', 'Önce <b>Öğrenciler</b> bölümünü doldurun. Diğer bölümler öğrenciyi bu listeden seçer.', function () { oiSetView('ogrenciler'); }],
+    ['@oiTopluOgrenciEkle(', 'Listeyi toplu aktarma', '<b>Şablon İndir</b> ile Excel şablonunu alıp doldurun veya e-Okul’dan kopyaladığınız satırları <b>Toplu Yapıştır</b> ile ekleyin.'],
+    ['@oiOgrenciDetayAc(', 'Ek bilgiler', 'Dilekçelerde gereken T.C. kimlik no, doğum tarihi, veli ve adres bilgileri burada açılır. Yalnız gerektiğinde doldurun.'],
+    ["@oiSetView('kayit'", 'Kayıt işlemleri', 'Kayıt erteleme, isteğe bağlı kayıt ve adres değişikliği dilekçeleri. Çocuğun yaşı 30 Eylül’e göre ay olarak hesaplanır.', function () { oiSetView('kayit'); }],
+    ["@oiSetView('sube'", 'Şube açma ve kapama', 'Derslik, şube ve öğrenci sayılarını girin; kademeye uygun resmî form hazırlanır.', function () { oiSetView('sube'); }],
+    ["@oiSetView('yukseltme'", 'Sınıf yükseltme', 'İlkokul 1, 2 ve 3. sınıflar için velinin yazılı talebiyle, ders yılının ilk ayında yapılan sınavın belgeleri.', function () { oiSetView('yukseltme'); }],
+    ["@oiSetView('devamsizlik'", 'Devamsızlık kaydı', 'Tek tek kayıt ekleyip yazıları hazırlayın. EK-1 ve EK-2 çizelgeleri de buradadır.', function () { oiSetView('devamsizlik'); }],
+    ["@oiSetView('devDosya'", 'Devamsızlık dosyası', 'e-Okul’dan aldığınız toplu mektup PDF’ini yükleyin. Öğrenciler, gün sayıları ve sıradaki adım tabloda görünür; gereken yazılar dolu gelir.', function () { oiSetView('devDosya'); }],
+    ["@oiSetView('bilsem'", 'BİLSEM', 'Aday seçimi, gözlem formu, evraklar ve takvim.', function () { oiSetView('bilsem'); }] ],
+  i: ['Devamsızlık mektubunu göndermeden e-Okul’da “gönderildi” olarak işaretlemeyin.', 'Öğrenci bilgileri yalnız bu cihazda saklanır. Cihazı başkasıyla paylaşıyorsanız işiniz bitince listeyi boşaltın.', 'Sınıfı “2/A” biçiminde yazın; kademe ve süzgeç buna göre çalışır.', 'Yıl sonunda yedek alıp eski listeyi temizleyin.'],
+  b: [['disiplinIslemleri', 'davranış kurulu'], ['koruyucuTedbir', 'tedbir dosyaları'], ['sorumlulukSinavi', 'lise sınavları'], ['tasimaliEgitim', 'taşınan öğrenciler']] },
+
+kantinKira: { n: 'Kantinin yeni yıl kirasını TÜFE oranına göre hesaplar, payları dağıtır, aylık tahsilatı izler ve kira sözleşmesini hazırlar.',
+  h: ['Önceki yılın yıllık kira tutarı', 'Sözleşmede uygulanacak TÜFE oranı', 'İşletmeci adı ve sözleşme tarihi'],
+  a: [
+    ['=İşletme Detayları', 'İşletme bilgileri', 'Kantin adını, işletmeciyi ve sözleşme tarihini girin. Bunlar sözleşmeye ve denetim formuna da gider.'],
+    ['=İhale ve Kira Parametreleri', 'Kira hesabı', 'Önceki yıl kirasını (kuruşlu yazabilirsiniz) ve TÜFE oranını girin. Yeni kira ve kurum payları anında hesaplanır.'],
+    ['=Resmi Kira Dağılım Payları', 'Pay dağılımı', 'Arz bedeli, il ve ilçe payları ile birlik payını aylık ve yıllık gösterir.'],
+    ['=Aylık Kira Tahsilat Defteri', 'Tahsilat defteri', 'Kantinin çalıştığı ayları işaretleyin. Tam veya yarım ay seçin, ödeme gelince durumu, dekont numarasını ve tarihi girin.'],
+    ['@abKantinSetView(', 'Kira sözleşmesi', 'Girdiğiniz bilgilerle sözleşmeyi açar. İmzadan önce bütün maddeleri okuyun.'] ],
+  i: ['İşaretli olmayan ay hesaba katılmaz; hangi ayların kira dışı olduğunu sözleşmeye göre belirleyin.', 'TÜFE oranını resmî kaynaktan alın, tahmini oran yazmayın.', 'Pay oranlarını ödeme yapmadan önce güncel mevzuatla karşılaştırın.'],
+  b: [['aileBirligi', 'birlik gelirleri'], ['komisyonlar', 'kantin denetim formu'], ['isg', 'kantin talimatları']] },
+
+kurulToplanti: { n: 'Öğretmenler kurulunun davetiyesi, gündemi, kararları, imza çizelgesi ve tam tutanağı. Şube öğretmenler kurulu tutanağı da buradadır.',
+  h: ['Toplantı tarihi, saati ve yeri', 'Yazman öğretmen', 'Öğretmenler Personel Havuzu’nda kayıtlı olmalı'],
+  a: [
+    ['@boardSetDonem(', 'Toplantı dönemi', 'Sene başı, 2. dönem başı veya yıl sonu. Gündem döneme göre değişir.'],
+    ['@boardSetKademe(', 'Kademe', 'Okul türünüzü seçin; gündem maddeleri ve hazır kararlar buna göre uyarlanır.'],
+    ["@boardSetView('davetiye'", 'Davetiye ve gündem', 'Toplantıdan önce öğretmenlere duyurulacak iki sayfalık belge.', function () { boardSetView('davetiye'); }],
+    ["@boardSetView('tutanak'", 'Kararlar', 'Gündem maddesini açıp kararını yazın. Madde içindeki <b>Hazır Karar Önerileri</b>’nden cümle ekleyebilirsiniz.', function () { boardSetView('tutanak'); }],
+    ['@boardOpenAddModal(', 'Kendi gündeminiz', 'Okulunuza özgü madde ekleyin. Maddeleri sürükleyerek sıralayabilirsiniz.'],
+    ["@boardSetView('tamTutanak'", 'Tam tutanak', 'Tarih, yazman ve görüşülecek maddeleri seçip tutanağı oluşturun. Sizin yazdığınız kararlar aynen kullanılır, kalanlar için hazır metin gelir.', function () { boardSetView('tamTutanak'); }],
+    ["@boardSetView('imza'", 'İmza ve özet', '<b>İmza Çizelgesi</b> katılanlar için, <b>Karar Özeti</b> tek sayfalık ilan için kullanılır.'],
+    ["@boardSetView('subeKurul'", 'Şube öğretmenler kurulu', 'Ortaokul ve lisede şube bazında yapılan toplantının tutanağı.'] ],
+  i: ['Hazır tutanak taslaktır: toplantıda görüşülmeyen konuyu ve alınmayan kararı çıkarın.', 'Toplantıya katılmayanları imza çizelgesinde belirtin.', 'Tutanağı elle düzenledikten sonra yeniden oluşturursanız düzenlemeleriniz değişebilir; önce Word olarak indirin.'],
+  b: [['komisyonlar', 'seçilen kurullar'], ['yillikPlan', 'yıllık işler'], ['nobet', 'nöbet görevleri'], ['belirliGunler', 'kutlama görevleri']] },
+
+aileBirligi: { n: 'Okul-aile birliğinin yönetim ve denetleme kurulları, toplantı evrakları, tahmini bütçesi, personel sözleşmesi, banka yazıları ve denetim formu.',
+  h: ['Seçilen yönetim ve denetleme kurulu üyeleri', 'Banka şubesi ve hesap bilgisi', 'Gelir ve gider tahminleri'],
+  a: [
+    ["@abSetTab('ozet'", 'Özet', 'Başkan ve muhasip üyeyi, genel kurul tarihlerini girin. Diğer belgeler bu bilgileri kullanır.', function () { abSetTab('ozet'); }],
+    ["@abSetTab('yonetim'", 'Yönetim ve denetleme kurulu', 'Asıl ve yedek üyeleri görevleriyle yazın.', function () { abSetTab('yonetim'); }],
+    ["@abSetTab('toplanti'", 'Toplantı ve evraklar', '<b>Yeni Toplantı</b> ile tarih, gündem ve kararları girin; tutanak hazırlanır.', function () { abSetTab('toplanti'); }],
+    ["@abSetTab('butce'", 'Tahmini bütçe', 'Gelir ve gider kalemlerini ekleyin. Fark, bütçe dengesinde görünür.', function () { abSetTab('butce'); }],
+    ["@abSetTab('personel'", 'Personel', 'Birliğin çalıştırdığı personelin bilgileri ve iş sözleşmesi.'],
+    ["@abSetTab('banka'", 'Banka yazıları', 'Hesaptan başkan ve muhasip üye birlikte imzayla para çeker; yetki yazısı buna göre hazırlanır.', function () { abSetTab('banka'); }],
+    ["@abSetTab('denetimformu'", 'Denetim formu', 'Birlik hesap ve işlemlerinin denetiminde kullanılır.'] ],
+  i: ['Bütçedeki örnek tutarları kendi rakamlarınızla değiştirin.', 'Üye değişince banka yetki yazısını da yenileyin.', 'Yılı ve bütçe dönemini yazdırmadan önce kontrol edin.'],
+  b: [['kantinKira', 'kantin geliri'], ['proforma', 'teklif ve fiyat'], ['komisyonlar', 'birlik kurulları']] },
+
+imzaCizelgesi: { n: 'Hizmetli, sürekli işçi, TYP ve İUP personelinin imza çizelgesi, puantajı, görev tebliğleri ve izin istek formu.',
+  h: ['Çalışanlar Personel Havuzu → Diğer Personel sekmesinde kayıtlı olmalı', 'Ayın resmî tatilleri ve izin günleri'],
+  a: [
+    ['=İmza Çizelgesi', 'İmza çizelgesi', 'Ayı ve yılı seçin, çizelgeye girecek personeli işaretleyin. Takvimde güne dokunarak izin veya tatil girin.', function () { state.imzaCizelge.activeMainView = 'cizelge'; updateUI(); }],
+    ['=İşçi Puantaj Takvimi', 'Puantaj', 'Kişiyi seçip gün gün çalışma ve izin durumunu işaretleyin. Tek sayfa yatay yazdırılır.', function () { state.imzaCizelge.activeMainView = 'isci-puantaj'; updateUI(); }],
+    ["@gtSetType('surekliIsci'", 'Görev tebliğleri', 'Sürekli işçi, TYP, İUP ve bahçe görevlisi için ayrı görev listeleri vardır. Personeli seçin, tarihi girin, yazdırıp imzalatın.'],
+    ['=TYP/İUP İmza Çizelgesi', 'TYP / İUP çizelgesi', 'Bu programlardaki katılımcılar için ayrı çizelge kullanılır.'],
+    ['=İzin İstek Formu', 'İzin istek formu', 'İşçiyi, izin türünü ve ayrılış tarihini seçin. Dönüş tarihi hafta sonu ve resmî tatiller düşülerek hesaplanır.', function () { state.imzaCizelge.activeMainView = 'isci-izin'; updateUI(); }] ],
+  i: ['Kişi listede yoksa Diğer Personel sekmesine eklenmemiştir.', '“Bu Ayı Sıfırla” o aya girdiğiniz izin ve tatilleri siler.', 'Puantajı imzaya sunmadan önce izin formlarıyla karşılaştırın.'],
+  b: [['havuz', 'personel'], ['isg', 'iş güvenliği belgeleri'], ['okulGuvenligi', 'belge süreleri ve iletişim kuralları']] },
+
+dogumIzni: { n: 'Memurlar için doğum öncesi ve sonrası izin yazısını hazırlar, izin tarihlerini hesaplar.',
+  h: ['Doktor raporu ve muhtemel doğum tarihi', 'Personelin T.C. kimlik ve sicil numarası'],
+  a: [
+    ['@diSetTur(', 'Yazının türü', '<b>Doğum Öncesi</b> veya <b>Doğum Sonrası</b> seçin; alanlar ve metin değişir.'],
+    ['select[onchange^="diSetStaff"]', 'Personel', 'Havuzdan seçince ad ve unvan gelir. Kimlik, sicil ve adres bilgilerini tamamlayın.'],
+    ['input[onchange^="diToggleCogul"], input[onclick^="diToggleCogul"]', 'Çoğul gebelik', 'İşaretlerseniz doğum öncesi izne iki hafta eklenir.'],
+    ['[onchange^="diUpdateAndRefresh(\'mdt\'"]', 'Muhtemel doğum tarihi', 'Rapordaki tarihi girin. İzin başlangıcı ve bitişi otomatik hesaplanır.'],
+    ['select[onchange*="calismaDurumu"]', 'Çalışma durumu', 'Personel doktor raporuyla doğuma yaklaşana kadar çalışacaksa uygun seçeneği işaretleyin; kullanılmayan günler doğum sonrasına aktarılır.'] ],
+  i: ['Tarihleri rapordaki bilgiyle tek tek karşılaştırın.', 'Doğum gerçekleşince doğum sonrası yazıyı gerçek tarihle yeniden hazırlayın.', 'Sağlık bilgisi içerdiği için çıktıyı ilgilisi dışında kimseyle paylaşmayın.'],
+  b: [['havuz', 'personel bilgisi'], ['ebysDonustur', 'diğer izin olurları']] },
+
+degerlerEgitimi: { n: 'Eylülden hazirana aylık değer ve etkinlik planı hazırlar.',
+  h: ['Öğretmenler Personel Havuzu’nda kayıtlı olmalı', 'Okulun bu yıl işleyeceği değerler'],
+  a: [
+    ['select[onchange^="degerSetDeger"]', 'Ayın değeri', 'Her ay için bir değer seçin.'],
+    ['select[onchange^="degerSetSorumlu"]', 'Sorumlu öğretmen', 'O ayın çalışmasını yürütecek öğretmeni havuzdan atayın.'],
+    ['@degerAddEtkinlik(', 'Etkinlikler', 'Hazır etkinlik metinlerini düzenleyin, yeni satır ekleyin veya sınıf düzeyinize uymayanı silin.'] ],
+  i: ['Yönergeye göre dönemde iki, yılda en az dört değer işlenmesi asgari koşuldur.', 'Etkinlikleri sosyal etkinlik yıllık planına da ekleyin; iki plan çelişmesin.'],
+  b: [['sosyalEtkinlik', 'yıllık plan'], ['belirliGunler', 'özel günler']] },
+
+destekEgitim: { n: 'Destek eğitim odası ve evde eğitim için gereken bütün belgeler: BEP kararı, program, ücret onayı, çizelge, RPD tutanağı ve dilekçeler.',
+  h: ['Özel Eğitim Değerlendirme Kurulu raporu', 'BEP geliştirme birimi üyeleri', 'Öğrencinin ders ve saat planı'],
+  a: [
+    ['@destSetBranch(', 'Hizmet türü', '<b>Destek Eğitim</b> okulda, <b>Evde Eğitim</b> öğrencinin evinde verilir. Belgeleri farklıdır.', function () { destSetBranch('destek'); destSetView('veri'); }],
+    ['@event.stopPropagation();destAddStudent(', 'Öğrenci ekleme', 'Öğrenciyi ekleyin, satırına dokunup ayrıntısını açın.'],
+    ['=Öğrenci & Planlama', 'Planlama', 'Öğretmeni, günleri ve dersleri girin. Günlerin saat toplamı ile derslerin saat toplamı aynı olmalıdır.'],
+    ['=Komisyon ve Makam Bilgileri', 'Komisyon', 'BEP birimi üyeleri ve makam bilgileri belgelere buradan geçer.'],
+    ["@destSetView('bep'", 'Numaralı belgeler', '1’den 7’ye sırayla ilerleyin: karar → program → ücret onayı → çizelge → RPD tutanağı → veli ve öğretmen dilekçesi.', function () { destSetView('bep'); }],
+    ["@destSetView('toplu'", 'Toplu dilekçe', 'Birden çok öğrencinin dilekçelerini tek seferde hazırlar.'],
+    ["@destSetBranch('evde'", 'Evde eğitim', 'Üst yazı, ev ortamı formu, aylık ve haftalık çizelge, tutanak ve sözleşme.', function () { destSetBranch('evde'); }] ],
+  i: ['Saatler tutmuyorsa önce gün ve ders toplamlarını eşitleyin.', 'Tanı bilgisi hassastır; çıktıları yalnız ilgililere verin.', 'Öğretmen değişince program ve ücret onayını yenileyin.'],
+  b: [['rehberlikCerceve', 'rehberlik planı'], ['komisyonlar', 'BEP birimi'], ['iyepPlanlama', 'yetiştirme programı']] },
+
+sorumlulukSinavi: { n: 'Ortaöğretimde sorumluluk sınavlarının öğrenci listesi, programı, komisyonu, tutanakları ve duyurusu.',
+  h: ['Sorumlu öğrenci ve ders listesi', 'Sınavı yapacak alan öğretmenleri'],
+  a: [
+    ['@sorumlulukSetDonem(', 'Sınav dönemi', 'Eylül, şubat veya haziran dönemini seçin.'],
+    ['@sorumlulukOgrenciAdd(', 'Öğrenci ve ders', 'Her satıra bir öğrenci ve bir ders yazın. Birden çok dersi olan öğrenci için ayrı satır ekleyin.'],
+    ['select[onchange^="sorumlulukOgrenciField"]', 'Durum', 'Sorumlu, beklemeli veya devamsız durumunu belirtin.'],
+    ['=Sınav Programı', 'Program ve komisyon', 'Önce programı, sonra komisyon görevlendirmesini hazırlayın. Öğretmenler havuzdan seçilir.'],
+    ['=Sınav Tutanağı', 'Tutanaklar', 'Sınav, soru, cevap kâğıdı ve sınava girmeyenler tutanakları ayrı ayrı açılır.'],
+    ['=Duyuru Metni', 'Duyuru', 'Programı öğrencilere ilan etmek için kullanılır.'] ],
+  i: ['Aynı öğrencinin iki sınavını aynı saate koymayın.', 'Bu modül ortaöğretim içindir; ilkokul ve ortaokulda kullanılmaz.'],
+  b: [['ogrenciIsleri', 'öğrenci listesi'], ['komisyonlar', 'sınav komisyonu']] },
+
+disiplinIslemleri: { n: 'Kademeye göre davranış ve disiplin belgeleri. Ortaokulda Öğrenci Davranışlarını Değerlendirme Kurulu’nun olay dosyaları, süreleri ve toplantıları da izlenir.',
+  h: ['Okul Profili’nde kademe doğru seçilmiş olmalı', 'Ortaokulda kurul üyeleri Kurul ve Komisyonlar’da atanmış olmalı', 'Öğrenci, Öğrenci İşleri listesinde bulunmalı'],
+  a: [
+    ['=Ortaokul', 'Kademe', 'Belgeler kademeye göre değişir. İlkokulda yaptırım uygulanmaz; rehberlik ve veli iş birliği yürütülür.'],
+    ["@oiKopruAc(", 'Öğrenci listesi', 'Öğrenci listede yoksa buradan Öğrenci İşleri’ne geçip ekleyin.'],
+    [['[onchange^="disiplinOlayUpdate"], [oninput^="disiplinOlayUpdate"]', '=Olay dosyası'], 'Olay bilgileri', 'Tarih, yer ve olay özetini yazın. Yalnız görülen ve bilinen olguları, yorum katmadan yazın.'],
+    [['=Evraklar', '=Olay Dosyaları'], 'Belgeler', 'Bilgileri girdikten sonra gereken belgeyi listeden açın. Ortaokulda her olayın kendi dosyası ve süre takibi vardır.'] ],
+  i: ['Yaptırımdan önce uyarı, veli görüşmesi ve arabuluculuk adımlarını tamamlayın.', 'İfade, kurul başkanınca rehber öğretmen eşliğinde alınır.', 'Tebliğ ve itiraz tarihlerini boş bırakmayın; süreler bunlardan hesaplanır.', 'Belgeler gizlidir; açıkta bırakmayın.'],
+  b: [['ogrenciIsleri', 'öğrenci bilgisi'], ['komisyonlar', 'kurul üyeleri'], ['rehberlikCerceve', 'rehberlik'], ['okulGuvenligi', 'güvenlik olayları']] },
+
+koruyucuTedbir: { n: 'Mahkeme veya kolluk kararıyla okula gelen tedbir dosyalarını yürütür: danışmanlık ve eğitim tedbiri (5395), koruyucu/önleyici tedbir (6284) ve koruma kararı (2828).',
+  h: ['Okula ulaşan karar ve tebliğ tarihi', 'Dosyayı yürütecek rehber öğretmen veya idareci'],
+  a: [
+    ["@kdtView('ayar'", 'Önce gizlilik', 'Cihazı başkaları da kullanıyorsa bir PIN tanımlayın. PIN ekranı kilitler, veriyi şifrelemez.', function () { kdtView('ayar'); }],
+    ["@kdtYeni('danismanlik'", 'Dosya açma', 'Kararın türüne uygun düğmeyi seçin. Türü yanlış seçerseniz süreler ve belgeler de yanlış gelir.', function () { kdtView('liste'); }],
+    ["@kdtView('liste'", 'Dosyalar', 'Açtığınız dosyada karar bilgilerini, görevliyi ve tarihleri girin. Süreler, oturum takvimi ve yazışmalar bu tarihlerden oluşur.'],
+    ["@kdtView('bilgi'", 'Mevzuat özeti', 'Hangi tedbirde okulun ne yapacağını kısaca açıklar.', function () { kdtView('bilgi'); }] ],
+  i: ['Yedek dosyası bu bilgileri de içerir; yedeği güvenli yerde saklayın.', 'Dosyadaki bilgiler sınıf öğretmenine veya velilere gönderilmez; yalnız görevini yapması için gereken kişi bilgilendirilir.', '6284 dosyalarında okulun ve öğrencinin yerini açıklamayın.'],
+  b: [['rehberlikCerceve', 'rehberlik hizmetleri'], ['ogrenciIsleri', 'öğrenci kaydı'], ['okulGuvenligi', 'teslim formu ve giriş-çıkış']] },
+
+tasimaliEgitim: { n: 'Taşıma merkezi okullarda araç ve şoför kaydı, teslim tutanağı, taşıt denetimi, değişiklik formları, araç ve yemek puantajı ile aylık üst yazı.',
+  h: ['Taşıma firması, sözleşme numarası ve güzergâhlar', 'Araç ruhsatı, şoför ve rehber personel bilgileri'],
+  a: [
+    ["input[onchange^=\"tasimaUpdate('ay'\"], input[oninput^=\"tasimaUpdate('ay'\"]", 'Ay ve firma', 'Önce işlem yapacağınız ayı, firmayı ve sözleşme numarasını girin.'],
+    ['@tasimaAracEkle(', 'Araç kaydı', 'Her araç için plaka, kapasite, şoför, rehber personel ve taşınan öğrenci sayısını yazın. Bütün formlar bu kaydı kullanır.'],
+    ['=Teslim Alma', 'Günlük belgeler', 'Öğrenci teslim tutanağı ve günlük kontrol tutanağı sabah ve akşam kullanılır.'],
+    ['=Taşıt Denetleme Formu', 'Denetim ve değişiklik', 'Araçları denetlerken bu formu kullanın. Şoför veya araç değişince değişiklik formunu doldurun.'],
+    ['=Taşıt Puantajı', 'Ay sonu', 'Araç ve yemek puantajını tamamlayın, sonra ilçe üst yazısını hazırlayın.'] ],
+  i: ['Araç kapasitesini aşan öğrenci yazmayın.', 'Şoför ve rehber personelin belgelerini her değişiklikte yeniden kontrol edin.', 'Taşıma yapılmayan günleri puantaja çalışılmış gibi işlemeyin.'],
+  b: [['okulGuvenligi', 'servis kontrolü'], ['denetimDosyasi', 'servis denetim formu'], ['ogrenciIsleri', 'öğrenci listesi']] },
+
+gezi: { n: 'Okul gezilerinin planını, katılımcı listesini ve veli izin belgelerini hazırlar.',
+  h: ['Gezinin yeri, tarihi, saatleri ve izlenecek yol', 'Araç ve şoför bilgisi', 'Katılacak öğrenciler ve görevli öğretmenler'],
+  a: [
+    ['@geziSetTur(', 'Gezi türü', 'İl içi ve il dışı gezilerin izin makamı ve süreleri farklıdır. Önce türü seçin.', function () { geziSetView('veri'); }],
+    ['=Genel Bilgiler', 'Gezi bilgileri', 'Gezinin adı, tarihleri, çıkış ve dönüş saati, yeri ve güzergâhı.'],
+    ['=Araç ve Şoför Bilgisi', 'Araç', 'Plaka, model ve şoför bilgisini firmadan alıp girin.'],
+    ['=Görevli Öğretmenler', 'Görevliler', 'Görevli öğretmenleri havuzdan işaretleyin, içlerinden <b>kafile başkanını</b> seçin.'],
+    ['@geziAddOgrenci(', 'Öğrenciler', 'Katılacak öğrencileri okul numarasıyla ekleyin. Liste ve veli izin belgeleri buradan oluşur.'],
+    ["@geziSetView('plan'", 'Gezi planı', 'Planı açıp amaç ve kazanımları kontrol edin, imzaya sunun.', function () { geziSetView('plan'); }],
+    ["@geziSetView('veli'", 'Veli izin belgesi', 'Her öğrenci için ayrı belge hazırlanır; geziden önce imzalı toplanır.', function () { geziSetView('veli'); }] ],
+  i: ['İl içi gezide plan okul müdürlüğüne, il dışı gezide evrak İlçe Millî Eğitim’e en az 7 gün önce verilir.', 'Veli izni olmayan öğrenciyi listeden çıkarın.', 'Araç veya şoför değişirse planı yenileyin.'],
+  b: [['sosyalEtkinlik', 'yıllık plan ve öneri formu'], ['ebysDonustur', 'etkinlik oluru']] },
+
+personelNakil: { n: 'Atama kararnamesinden başlayarak nakil bildirimi, sürekli görev yolluğu ve ayrılış/başlayış evraklarını tek yerden hazırlar.',
+  h: ['MEBBİS’ten indirilen kararname PDF’i', 'Yolluk için derece, ek gösterge, aile bilgisi ve mesafe', 'O yılın yevmiye tutarları'],
+  a: [
+    ['=Kararname Ekle', 'Kararname', 'PDF’i seçin; bilgiler okunup formlara aktarılır. Dosya internete gönderilmez. PDF yoksa <b>Elle gir</b>’i kullanın.', function () { ayrSub('kararname'); }],
+    ["@ayrSub('nakil'", 'Nakil bildirimi', 'Personelin aylık ve özlük bilgilerini tamamlayın. Yeni okuluna gönderilecek belgedir.', function () { ayrSub('nakil'); }],
+    ["@ayrSub('yolluk'", 'Yolluk hesabı', 'Önce <b>Bütçe Yılı Yevmiye Ayarları</b>’nı kontrol edin. Sonra derece, mesafe ve aile fertlerini girin; tutar hesaplanır.', function () { ayrSub('yolluk'); }],
+    ["@ayrSub('evraklar'", 'Ayrılış ve başlayış', 'Ayrılış bildirimi, zimmet ve devir kontrol formu, göreve başlama bildirimi ve taşınır yetkilisi değişikliği.', function () { ayrSub('evraklar'); }] ],
+  i: ['PDF’ten gelen ad, tarih ve kurum bilgilerini kararnameyle karşılaştırın.', 'Yevmiye tutarları her yıl değişir; eski yılın rakamıyla hesap yapmayın.', 'Ayrılan personeli havuzdan silmeden önce kurul, nöbet ve zimmet görevlerini devredin.'],
+  b: [['havuz', 'personel kaydı'], ['ebysDonustur', 'ayrılış ve başlama yazıları'], ['ekEvraklar', 'yetki talep formu']] },
+
+sivilSavunma: { n: 'Sivil savunma planı ile sabotajlara karşı koruma planını bütün ekleriyle hazırlar; ekipleri, makamları, tedbirleri ve tatbikatları yönetir.',
+  h: ['Kat, derslik ve kapı bilgileri, toplanma alanı', 'Ekiplerde görev alacak personel', 'Yangın dolabı, tüp ve malzeme sayıları', 'Kat planı veya kroki görselleri'],
+  a: [
+    ["@ssSetView('genel'", 'Genel bilgiler', 'Okul türünü (personel 200’e kadar / 200’den fazla), plan tarihini, toplanma alanını ve sığınak durumunu girin.', function () { ssSetView('genel'); }],
+    ['@ssAutoFillFromPool(', 'İsimleri doldurma', 'Ekip ve görevlileri havuzdan ve komisyondan yerleştirir. Sonucu mutlaka gözden geçirin.'],
+    ['@ssTahliyeKattanOlustur(', 'Tahliye sorumluları', 'Kat sayısına göre satırları açar; her kata sorumlu seçin.'],
+    ["@ssSetView('komisyon-amirler'", 'Komisyon ve amirler', 'Koruma amiri, yardımcısı ve komisyon üyeleri.', function () { ssSetView('komisyon-amirler'); }],
+    ["@ssSetView('ss-ekipler'", 'Ekipler', 'Söndürme ve kurtarma en az üçer, koruma ve ilk yardım en az ikişer kişi olmalıdır. Aynı kişi iki ekibe yazılamaz.', function () { ssSetView('ss-ekipler'); }],
+    ["@ssSetView('makamlar'", 'Haber verilecek makamlar', 'Telefonları eksiksiz yazın; planların ihbar bölümü buradan dolar.'],
+    ["@ssSetView('tatbikatlar'", 'Tatbikatlar', 'Yıllık programı girin, tatbikatı yapınca <b>Plan</b> ve <b>Rapor</b>’unu doldurun. Aynı kayıt İSG ve Okul Güvenliği’nde de görünür.', function () { ssSetView('tatbikatlar'); }],
+    ["@ssSetView('ss-plani'", 'Sivil savunma planı', 'Üstteki <b>Tamamlanacak noktalar</b> listesinde “Git →” ile eksiği açın. Bitince belgeleri tek tek veya <b>Tümü</b> ile yazdırın.', function () { ssSetView('ss-plani'); }],
+    ["@ssSetView('sabotaj-plani'", 'Sabotaj koruma planı', 'Tedbirleri Var / Yok / Planlandı olarak işaretleyin, krokileri yükleyin. Belgelerde GİZLİ ibaresi bulunur.', function () { ssSetView('sabotaj-plani'); }] ],
+  c: ['.evrak-arac', 'Yazdırma', 'Planları <b>Yazdır</b> veya <b>PDF İndir</b> ile alın. Word çıktısında kroki resimleri yer almaz.'],
+  i: ['Onay zinciri ve sığınak malzeme miktarlarını ilçenizle teyit edin.', 'Ayrılan personelin yerine yenisini atamadan planı onaya göndermeyin.', 'Planı her yıl gözden geçirin; sabotaj planı yenilenince eskisi tutanakla imha edilir.', 'İşaretlenmeyen tedbir planda noktalı satır olarak çıkar.'],
+  b: [['isg', 'acil durum planı ve riskler'], ['okulGuvenligi', 'güvenlik dosyası'], ['komisyonlar', 'afet komisyonu']] },
+
+okulGuvenligi: { n: 'Okul güvenliği dosyası: denetim formu, yönetim ekibi toplantıları, kurul kararları, görevliler, müfettiş denetimi hazırlığı ve bütün güvenlik belgeleri.',
+  h: ['Okulun öncelik derecesi ve bağlı kolluk birimi', 'Kolluk veya koordinasyon görevlisinin adı ve telefonu', 'Yönetim ekibi üyeleri Kurul ve Komisyonlar’da atanmış olmalı'],
+  a: [
+    ["@ogView('genel'", 'Genel bilgiler', 'Derece, kolluk görevlisi, kamera ve kurum telefonlarını bir kez girin; belgeler bu bilgiyle dolar.', function () { ogView('genel'); }],
+    ['@ogTakvimToggle(', 'Yükümlülük takvimi', 'Ekip toplantısı, kurul hazırlığı, EK-7 ölçeği ve süresi dolan belgeler tarih sırasıyla görünür. Bitirdiğiniz işi <b>✓ Yapıldı</b> ile işaretleyin.'],
+    ["@ogView('denetim'", 'Denetim formu', '75 soruyu Evet / Kısmen / Hayır / Uygulanmaz olarak işaretleyin. Eksikler güvenlik eylem planına aktarılır.', function () { ogView('denetim'); }],
+    ["@ogView('belge','ekipTutanak'", 'Aylık ekip toplantısı', 'Her ay <b>+ Yeni toplantı</b> açın. 12 maddede kararı, sorumluyu ve süreyi yazın. Önceki toplantının kararları üstte izlenir, özet yazısı da hazırdır.', function () { ogView('genel'); }],
+    ["@ogView('kurul'", 'Kurul kararları', 'Yürütme Kurulu kararlarını girin, okulu ilgilendirenlere yapılan işlemi yazın.', function () { ogView('kurul'); }],
+    ["@ogView('gorevli'", 'Görevliler', 'Kolluk, koordinasyon ve özel güvenlik görevlilerini kaydedin; telefon ve yüz yüze görüşmeleri tek dokunuşla işleyin.', function () { ogView('gorevli'); }],
+    ["@ogView('mufettis'", 'Müfettiş denetimi', 'Denetimde istenebilecek belgeleri maddelere göre sıralar ve hangilerinin hazır olduğunu gösterir.', function () { ogView('mufettis'); }],
+    ["@ogView('belgeler'", 'Belgeler', 'Ziyaretçi defteri, olay kayıt formu, araç giriş izni, kamera erişim defteri, iletişim kuralları tebliği ve diğerleri.', function () { ogView('belgeler'); }],
+    ['=Belge Kontrol Çizelgesi', 'Süreli belgeler', 'Kantin, temizlik, bahçe ve güvenlik personelinin belgeleri altı ayda bir yenilenir. Çizelgeye tarihi girin, süre dolmadan uyarı çıkar.'] ],
+  i: ['Seviye 3 takibine öğrenci adı, sınıfı veya olay ayrıntısı yazmayın.', 'Örnek kararları toplantıda gerçekten konuşulanlara göre düzeltin.', 'Fiziki risk ve acil durum planı İSG modülünde düzenlenir, burada gösterilir.', 'Acil tehlikede belge doldurmayı beklemeyin, 112’yi arayın.'],
+  b: [['isg', 'riskler ve acil durum planı'], ['sivilSavunma', 'tatbikatlar'], ['nobet', 'nöbet düzeni'], ['rehberlikCerceve', 'önleyici çalışmalar']] },
+
+iyepPlanlama: { n: 'İlkokullarda Yetiştirme Programı’nın onay çizelgesi, dosyası, yazışmaları, değerlendirme raporu ve öğretmen planı.',
+  h: ['İYEP Komisyonu üyeleri Kurul ve Komisyonlar’da atanmış olmalı', 'Programa alınacak öğrenciler ve görevli öğretmenler'],
+  a: [
+    ['@iyepPortaldanYenile(', 'Portal bilgileri', 'Okul adı, idareciler ve öğretmenler portaldan gelir. Havuzda değişiklik yaptıysanız bu düğmeyle yenileyin.'],
+    ['iframe', 'İYEP araçları', 'Araç bu çerçevenin içinde çalışır. İlk açılışta okul adını ve eğitim yılını onaylayın. Kendi bölümleri vardır: onay, dosya, rapor ve öğretmen planı. Önce onay çizelgesini, sonra dosyayı hazırlayın.'],
+    [null, 'Önerilen sıra', '1. Komisyon üyelerini kontrol edin.<br>2. Öğrencileri ve grupları girin, veli izin belgelerini alın.<br>3. Onay çizelgesini hazırlayıp gönderin.<br>4. Öğretmen planlarını çıkarın.<br>5. Program bitince değerlendirme raporunu tamamlayın.'] ],
+  c: ['iframe', 'Çıktı alma', 'Yazdır, PDF ve Excel düğmeleri çerçevenin içindeki belgelerin üstündedir.'],
+  i: ['Komisyon üyesi değişince Kurul ve Komisyonlar’dan düzeltin; bütün belgeler oradan beslenir.', 'Veli izni olmayan öğrenciyi programa almayın.'],
+  b: [['komisyonlar', 'İYEP komisyonu'], ['havuz', 'öğretmenler'], ['destekEgitim', 'kaynaştırma öğrencileri']] },
+
+isg: { n: 'İş sağlığı ve güvenliği dosyası: atamalar, eğitim ve özlük formları, risk takibi, acil durum planı, cihaz talimatları ve kontrol listeleri.',
+  h: ['Personel sayısı: 50 ve üzerinde kurul belgeleri de gerekir', 'İSG uzmanı ve işyeri hekimi bilgileri', 'Okuldaki tehlikeli yer ve cihazların listesi'],
+  a: [
+    ['@isgSetMode(', 'Personel modu', '<b>Otomatik</b> bırakın; havuzdaki sayıya göre 50 altı veya üstü belgeler görünür. Gerekirse elle değiştirin.', function () { isgBackListe(); }],
+    ['@isgAutoFillFromPool(', 'İsimleri çekme', 'Müdür, müdür yardımcısı ve görevlileri havuzdan belgelere yerleştirir.'],
+    ["@og6Isg('og6risk'", 'Fiziki risk takibi', 'Merdiven, bahçe, tesisat gibi yerlerdeki tehlikeyi, önlemi, sorumluyu ve hedef tarihi yazın. MEBBİS’e giriş tarihini de işleyin; giriş portaldan yapılmaz.'],
+    ["@og6Isg('og6adp'", 'Acil durum planı', 'İhbar zinciri, tahliye, yerinde korunma ve veli bilgilendirme. Her olay ve tatbikattan sonra “Gözden geçirildi, kaydet” ile güncelleyin.'],
+    ['@isgTalimatAc(', 'Cihaz ve alan talimatları', 'Kazan dairesi, kantin, tost makinesi, buzdolabı ve çay ocağı talimatları. Yazdırıp yerine asın, çalışanlara imzalatın.'],
+    ['@isgOpenDoc(', 'Hazır belgeler', 'Belgeler konulara ayrılmıştır. Birini açıp kişileri seçin; metnine dokunarak düzenleyebilirsiniz.'] ],
+  i: ['Tehlike giderilince kaydı silmeyin, durumunu “Giderildi” yapın.', 'Talimatı astıktan sonra imzalı tebliğ tablosunu dosyada saklayın.', 'Okul Güvenliği Yönetim Ekibi ile İSG Kurulu ayrıdır; tutanakları karıştırmayın.'],
+  b: [['sivilSavunma', 'tatbikat ve ekipler'], ['okulGuvenligi', 'güvenlik dosyası'], ['imzaCizelgesi', 'işçi belgeleri'], ['kantinKira', 'kantin']] },
+
+egzersiz: { n: 'Ders dışı egzersiz çalışmalarının kota hesabı, planı, öğretmen ve veli dilekçeleri, öğrenci listesi ve bitiş raporu.',
+  h: ['Şube sayısı, haftalık ders saati ve öğretim şekli', 'Çalışmayı yürütecek öğretmen, gün ve saatler'],
+  a: [
+    ['=Okul Ders Yükü', 'Kota hesabı', 'Şube sayısı ve ders saatlerini girin. Yıllık toplam ders saatinin %6’sı bütün çalışmalar için üst sınırdır; kalan saat burada görünür.', function () { egSetView('kurulum'); }],
+    ['=Tatil Dönemleri', 'Tatiller', 'Ara tatil ve yarıyıl tarihlerini girin. Bu haftalar planda tatil olarak işaretlenir.'],
+    ['@egCalismaEkle(', 'Yeni çalışma', 'Çalışmanın adını, öğretmenini, günlerini ve saatlerini ekleyin.'],
+    ["@egSetView('plan'", 'Çalışma planı', 'Haftalara göre konuları düzenleyin.'],
+    ["@egSetView('dilekce'", 'Belgeler', 'Sırayla öğretmen dilekçesi, öğrenci listesi ve veli izin dilekçesini hazırlayın. Çalışma bitince bitiş raporunu doldurun.'] ],
+  i: ['Kalan saat eksiye düşmesin; çalışma saatlerini kotaya göre baştan planlayın.', 'Öğretmenin ders ve nöbet saatleriyle çakışma olmadığını kontrol edin.'],
+  b: [['sosyalEtkinlik', 'etkinlik planı'], ['havuz', 'öğretmenler']] },
+
+nobet: { n: 'Öğretmen nöbetlerini yıl boyu dengeli dağıtır; çizelge, görev talimatnamesi ve tebliğ belgesi hazırlar.',
+  h: ['Nöbet yerleri', 'Nöbet tutacak ve muaf olan öğretmenler', 'Resmî ve dinî tatil tarihleri'],
+  a: [
+    ["@nbSetView('kurulum'", 'Kurulum', 'Çizelge üretmeden önce bu sayfadaki üç bölümü tamamlayın.', function () { nbSetView('kurulum'); }],
+    ['@nbYerEkle(', 'Nöbet yerleri', 'Her yere bir öğretmen atanır. İki öğretmen gereken yeri iki satır yazın. “Çift nöbetliye verilmesin” işareti, o hafta iki nöbeti olanı o yere vermez.'],
+    ['input[onchange^="nbOgretmenToggle"]', 'Nöbetçiler', 'Nöbet tutacakları işaretleyin. Seçtikten sonra kişinin giremeyeceği yerleri de belirtebilirsiniz.'],
+    ['@nbTatilEkle(', 'Tatiller', 'Çalışma takvimi hazır gelir. <b>Dinî bayramları elle ekleyin.</b> Tek gün için başlangıç ve bitişi aynı yazın.'],
+    ['@nbCizelgeUret(', 'Çizelge üretme', 'Periyodu ve başlangıç tarihini seçip <b>Üret</b>’e basın. Önceki nöbetler de hesaba katılır.'],
+    ["@nbSetView('cizelge'", 'Çizelgeyi düzenleme', 'Üretilen çizelgede isimleri elle değiştirebilirsiniz.', function () { nbSetView('cizelge'); }],
+    ["@nbSetView('teblig'", 'Talimatname ve tebliğ', 'Nöbet görevlerini ve çizelgeyi öğretmenlere imza karşılığı duyurun.', function () { nbSetView('teblig'); }] ],
+  i: ['Müdür ve müdür yardımcılarını nöbetçi olarak işaretlemeyin.', 'Yıl içinde öğretmen değişirse yeni listeyle ileri tarihten başlayarak üretin; geçmiş çizelge kalsın.', '“Temizle” üretilen çizelgeyi siler.'],
+  b: [['kurulToplanti', 'nöbet kararları'], ['okulGuvenligi', 'giriş-çıkış düzeni'], ['dergi', 'nöbetçi kartları']] },
+
+pansiyonBellet: { n: 'Pansiyonlu okullarda aylık belletici nöbet çizelgesi, görev tebliği ve talep dilekçesi.',
+  h: ['Belleticilik isteyen öğretmenlerin listesi', 'Başka okuldan görevlendirilenlerin bilgileri'],
+  a: [
+    ['=Günlük belletici', 'Kişi sayısı ve ay', 'Bir gecede kaç belletici görev yapacağını, ayı ve yılı seçin.', function () { pbSetSub('cizelge'); }],
+    ['=Havuzdan istekli', 'İstekli öğretmenler', 'Belleticilik yapacak öğretmenleri işaretleyin.'],
+    ['=Başka okuldan', 'Dış okuldan gelenler', 'Adını ve unvanını yazıp ekleyin.'],
+    ['@pbAutoDagit(', 'Otomatik dağıtım', 'Nöbetleri dengeli dağıtır. Tek tek değiştirmek için günün listesinden isim seçin.'],
+    ["@pbSetSub('teblig'", 'Tebliğ ve dilekçe', 'Çizelge kesinleşince görev tebliğini imzalatın. Talep dilekçesi istekli öğretmenler içindir.'] ],
+  i: ['Kız ve erkek pansiyonunda görevlendirme kurallarını dağıtımdan sonra kontrol edin.', 'Aynı kişiye art arda nöbet düşmediğine bakın.', 'Okulda pansiyon yoksa bu modülü kullanmanız gerekmez.'],
+  b: [['nobet', 'gündüz nöbetleri'], ['havuz', 'öğretmenler'], ['denetimDosyasi', 'pansiyon denetim formu']] },
+
+proforma: { n: 'Ödenek talebi ekinde kullanılmak üzere proforma fatura düzenler ve KDV’yi hesaplar.',
+  h: ['Mal veya hizmet kalemleri, adet ve KDV hariç birim fiyat', 'KDV oranı'],
+  a: [
+    ['=Fatura Bilgileri', 'Fatura bilgileri', 'Kurumu, vergi numarasını ve tarihi yazın. Boş bırakırsanız okul adı ve bugünün tarihi kullanılır.'],
+    ['@pfKalemEkle(', 'Kalemler', 'Her mal için satır ekleyin: tanım, KDV oranı, adet ve <b>KDV hariç</b> birim fiyat.'],
+    ['@pfHesaplaAktar(', 'Hesaplama', 'Bütün kalemler bitince bu düğmeye basın. Toplamlar belgeye bu adımdan sonra yazılır.'] ],
+  i: ['Fiyat değiştirdiyseniz yeniden “Hesapla ve Belgeye Aktar” deyin.', 'Bu belge fatura değildir; ödeme için satıcının gerçek faturası gerekir.', 'Fiyatlar gerçek bir tekliften alınmalıdır.'],
+  b: [['aileBirligi', 'birlik harcamaları'], ['ebysDonustur', 'ödenek talep yazısı']] },
+
+bankaAktarma: { n: 'Maaş veya ödeme listesinin PDF’ini bankanın istediği Excel düzenine çevirir.',
+  h: ['Bordro sisteminden alınmış, metin içeren PDF', 'Ödemenin türü (maaş, fark, avans…)'],
+  a: [
+    ['select', 'Ödeme tipi', 'Excel’e yazılacak ödeme tipini PDF’i yüklemeden önce seçin.'],
+    ['=PDF Dosyasını', 'PDF yükleme', 'Kutuya dokunup dosyayı seçin. PDF bu cihazda okunur, internete gönderilmez.'],
+    ['=Excel (.xlsx)', 'Excel indirme', 'Liste okununca kontrol edip Excel dosyasını indirin.'] ],
+  c: [null, 'Bankaya göndermeden önce', 'İndirdiğiniz Excel’de <b>kişi sayısını</b>, <b>toplam tutarı</b> ve birkaç hesap numarasını PDF ile karşılaştırın. Bu modülün çıktısı Excel dosyasıdır; Yazdır ve PDF düğmelerine gerek yoktur.'],
+  i: ['Taranmış (resim) PDF okunmaz; sistemden yeniden PDF alın.', 'Düzen Yapı Kredi hesap numarasına göre ayarlıdır (en çok 9 hane); başka bankada biçimi bankadan teyit edin.', 'Dosyayı işiniz bitince cihazdan silin.'],
+  b: [['havuz', 'personel listesi']] },
+
+ekEvraklar: { n: 'Sık kullanılan idari belgeler: tutanak şablonları, müdür devir-teslim, sistem yetki formu, yönetici puan hesabı ve sosyal medya oluru.',
+  h: ['Belgede imzası olacak kişiler havuzda kayıtlı olmalı'],
+  a: [
+    ["@ekEvrakSetDoc('tutanakHazirla'", 'Tutanak hazırlama', 'Olay tespiti, teslim, toplantı, hasar, kayıp ve imzadan imtina gibi hazır şablonlardan seçin. Tarih, yer ve imzacıları ekleyin.'],
+    ["@ekEvrakSetDoc('devirTeslim'", 'Müdür devir-teslimi', 'Taşınır, mühür, defterler, diploma ve dijital erişimlerin teslim listesi.'],
+    ["@ekEvrakSetDoc('kbsYetki'", 'Sistem yetki formu', 'KBS, MYS ve KYS için yetki verme veya iptal talebi.'],
+    ["@ekEvrakSetDoc('yoneticiPuan'", 'Yönetici puanı', 'Hizmet süresi ve EK-1 ölçütlerine göre puan hesabı.'],
+    ["@ekEvrakSetDoc('sosyalMedyaOlur'", 'Sosyal medya oluru', 'Kurumsal hesap için üst makamdan alınacak olur yazısı.'] ],
+  c: [null, 'Yazdırma', 'Belgeyi açınca üstünde Düzenle, Yazdır, PDF, Word ve EBYS düğmeleri çıkar. <b>← Ek Evraklar</b> ile listeye dönersiniz.'],
+  i: ['Tutanakta yalnız görülen olguyu yazın; olay günü düzenleyip imzalatın.', 'Aradığınız evrak burada yoksa EBYS Evrak Oluştur’da arayın.', 'Puan hesabını başvurmadan önce belgelerinizle karşılaştırın.'],
+  b: [['ebysDonustur', 'tüm evraklar'], ['tebligTebellugTab', 'tebliğ'], ['personelNakil', 'ayrılış evrakları']] },
+
+tebligTebellugTab: { n: 'Genelge, görevlendirme veya herhangi bir yazıyı personele imza karşılığı duyurmak için tebliğ–tebellüğ belgesi hazırlar.',
+  h: ['Tebliğ edilecek yazının tarihi, sayısı ve konusu', 'Tebellüğ edecek personel havuzda kayıtlı olmalı'],
+  a: [
+    ['select[onchange*="belgeTuru"]', 'Belge türü', 'Görevlendirme, resmî yazı, genelge gibi türü seçin.'],
+    ["[onchange^=\"ttUpdate('sayi'\"], [oninput^=\"ttUpdate('sayi'\"]", 'Sayı, tarih ve konu', 'Yazının EBYS’teki bilgilerini aynen girin.'],
+    ["[onchange^=\"ttUpdate('ozet'\"], [oninput^=\"ttUpdate('ozet'\"]", 'Özet', 'Yazının ne istediğini bir iki cümleyle yazın; son tarih varsa belirtin.'],
+    ['=seçince listeye eklenir', 'Personel', 'Listeden seçtiğiniz kişi hemen belgeye eklenir.'],
+    ['@ttAddAllStaff(', 'Herkese tebliğ', 'Bütün personele duyurulacak yazılarda tek dokunuşla hepsini ekler.'] ],
+  i: ['Yazının kendisini de belgeye ekleyin; özet tek başına yetmez.', 'İzinli personele döndüğünde imzalatın, tarihini kendisi yazsın.', 'İmzadan kaçınan olursa Ek Evraklar’daki imtina tutanağını kullanın.'],
+  b: [['gorevDagilimi', 'görev tebliği'], ['ekEvraklar', 'imtina tutanağı'], ['ebysDonustur', 'yazı hazırlama']] },
+
+denetimDosyasi: { n: 'Denetim rehberlerine göre okulun kendini değerlendirmesi. Eksikleri, gelişim planını, evrak durumunu ve doldurulmuş raporu gösterir; denetim formları da buradadır.',
+  h: ['Okul Profili doğru olmalı: koşullu maddeler buna göre ayrılır', 'Dosyalarınızı elinizin altında bulundurun'],
+  a: [
+    ['@ddRehberSec(', 'Rehber seçimi', '★ işaretli rehber okul adınızdan seçilir. ● işaretli konu rehberleri (kantin, mali işler, okul-aile birliği…) okulunuzu ilgilendirenlerdir.'],
+    ['=Okul profili', 'Koşullu maddeler', 'Kantin, pansiyon, taşıma, ana sınıfı gibi durumları kontrol edin. Okulunuzda olmayanların maddeleri ayrılır.'],
+    ['@ddCevap(', 'Maddeleri işaretleme', '<b>✓ Hazır</b>, <b>✗ Eksik</b> veya kapsam dışı olarak işaretleyin. Belgeyi görmeden “Hazır” demeyin.'],
+    ['@ddKopru(', 'Belgeye geçiş', '<b>↗</b> düğmeleri, maddenin istediği belgeyi hazırlayan modülü açar.'],
+    ['input[oninput^="ddAra("]', 'Arama', '“tatbikat”, “nöbet”, “zümre” gibi bir kelimeyle ilgili maddeleri bulun.'],
+    ["@ddGorunum('rapor'", 'Rapor ve gelişim planı', 'İşaretleriniz müfettiş raporu düzenine ve gelişim planına kendiliğinden yazılır.'],
+    ['=Denetim Formları', 'Denetim formları', 'Yemekhane, pansiyon, servis araçları ve temizlik-hijyen için kontrol formları.'] ],
+  i: ['Denetimden önce “✗ Eksik” süzgeciyle yalnız eksiklere bakın.', '“Cevapları sıfırla” bütün işaretleri siler.', 'Rehberdeki mevzuat 01.09.2026 tarihlidir; sonraki değişiklikleri ayrıca izleyin.'],
+  b: [['okulGuvenligi', 'güvenlik maddeleri'], ['sivilSavunma', 'planlar'], ['ogretmenTakip', 'öğretmen evrakı ve ders izleme'], ['dergi', 'brifing dosyası']] },
+
+dergi: { n: 'Brifing dosyası, okul dergisi, kat planı levhası ve nöbetçi kartlarını hazırlar.',
+  h: ['Okul tarihçesi, fiziki durum ve donanım sayıları', 'Dergi için yazı ve fotoğraflar', 'Kartlar için nöbetçi isimleri'],
+  a: [
+    ["@bdSetSub('brifing'", 'Brifing dosyası', 'Denetim ve ziyaretlerde sunulan okul özeti.', function () { bdSetSub('brifing'); }],
+    ['@bdPortaldanDoldur(', 'Portaldan doldurma', 'Okul, personel ve öğrenci sayılarını portaldan alır. Sonra eksik alanları tamamlayın.'],
+    ['=Kurum kimlik', 'Bölümler', 'Kurum kimliği, idare, misyon-vizyon, tarihçe, fiziki durum ve donanım bölümlerini sırayla doldurun.'],
+    ["@bdSetSub('dergi'", 'Okul dergisi', 'Yazı ve görselleri ekleyip sayfaları düzenleyin.', function () { bdSetSub('dergi'); }],
+    ["@bdSetSub('kat'", 'Kat planı', 'Yönlendirme ve yerleşim levhası hazırlar.', function () { bdSetSub('kat'); }],
+    ["@bdSetSub('kart'", 'Nöbetçi kartları', 'Öğretmen ve öğrenci yaka kartları.', function () { bdSetSub('kart'); }] ],
+  c: ['.evrak-arac', 'Yazdırma', 'Brifing dosyasında <b>Çok sayfalı yazdır</b> düğmesini kullanın; sayfa sonları kendiliğinden ayarlanır. PDF ve Word için üstteki düğmelere basın.'],
+  i: ['Hazır misyon ve vizyon metni örnektir; okulunuza göre yazın.', 'Öğrenci fotoğrafı kullanmadan önce velinin yazılı iznini alın.', 'Büyük fotoğraflar dosyayı ağırlaştırır; küçültüp ekleyin.'],
+  b: [['denetimDosyasi', 'denetim hazırlığı'], ['nobet', 'nöbetçiler'], ['sosyalEtkinlik', 'etkinlikler']] },
+
+ogretmenTakip: { n: 'Öğretmenlerin teslim edeceği evrakı ve yapacağı görevleri tek çizelgede izler; müdürün ders izleme formlarını da tutar.',
+  h: ['Öğretmenler Personel Havuzu’nda kayıtlı olmalı', 'İstenecek evrakın listesi: yıllık plan, zümre tutanağı, ŞÖK tutanağı…'],
+  a: [
+    ["@otAltSec('cizelge'", 'İki bölüm', '<b>Evrak/Görev Çizelgesi</b> teslimleri, <b>Ders İzleme</b> müdürün ders denetimlerini izler.', function () { otAltSec('cizelge'); }],
+    ['@otSutunEkle(', 'Sütun ekleme', 'Her evrak veya görev için bir sütun açın, adını yazın. Oklarla sırasını değiştirin.'],
+    ['[onclick^="otHucreTikla("]', 'Durum işaretleme', 'Hücreye dokundukça değişir: 1. dokunuş yeşil ✓ (teslim), 2. dokunuş kırmızı ✗ (eksik), 3. dokunuş boş.'],
+    ['@otTumunuAyarla(', 'Toplu işaretleme', 'Çoğu teslim ettiyse önce “Tümü ✓” deyin, sonra eksikleri tek tek düzeltin.'],
+    ['@otCikar(', 'Öğretmen çıkarma', 'Satır başındaki − ile çizelgeden çıkarır; havuzdan silmez, alttan geri alabilirsiniz.'],
+    ["@otAltSec('izleme'", 'Ders izleme', 'Okul müdürü her öğretmenin dersini yılda en az bir kez izler. Öğretmenin formunu doldurun; bekleyenler üstte sayılır.', function () { otAltSec('izleme'); }] ],
+  i: ['Çizelge tek yatay sayfadır; çok sütun yazıyı küçültür. Gerekirse dönemlere ayırın.', 'Eksikleri ilan etmek yerine öğretmene ayrı bildirin.'],
+  b: [['havuz', 'öğretmen listesi'], ['ebysDonustur', 'evrak teslim tebliği'], ['denetimDosyasi', 'denetim maddeleri']] },
+
+dosyaSirtlik: { n: 'Klasör sırtına yapıştırılacak etiketleri hazırlar. Çok sayıda sırtlığı tek seferde üretir.',
+  h: ['Klasörün sırt genişliği (cetvelle ölçün)', 'Dosya adlarının listesi'],
+  a: [
+    ['@dsGenislikTipSec(', 'Sırtlık ölçüsü', 'İnce klasör için 3 cm, kalın klasör için 5 cm. Farklıysa <b>Özel</b> seçip ölçünüzü yazın.'],
+    ['[onchange^="dsAlanGuncelle"], [oninput^="dsAlanGuncelle"]', 'Yükseklik ve yazı', 'Etiketin boyunu ve başlık yazısının büyüklüğünü ayarlayın. Uzun adlarda yazıyı küçültün.'],
+    ['=Ortak Alanlar', 'Ortak alanlar', 'Üst alana okul adını, alt alana yılı yazın. Hazır sırtlıklara uygulamak için <b>TÜM sırtlıklara uygula</b>’ya basın.'],
+    ['@dsHazirBaslikEkle(', 'Hazır başlıklar', 'Dokunduğunuz başlık listeye eklenir. Kendi adlarınızı da her satıra bir tane gelecek şekilde yazabilirsiniz.'],
+    ['@dsHizliListeUygula(', 'Sırtlığa dönüştürme', 'Listedeki her satırdan bir sırtlık oluşturur ve alttaki listeye ekler.'],
+    ['=Sırtlıkları Düzenle', 'Tek tek düzeltme', 'Her sırtlığın kurum, başlık ve yıl alanını değiştirin. Kopyala simgesi aynısından bir tane daha ekler.'],
+    ['=A4 Yatay Yazdır', 'Yazdırma', 'Önizlemeyi kontrol edip yazdırın, kesip klasöre yapıştırın.'] ],
+  c: ['.evrak-arac', 'Diğer çıktılar', 'PDF veya Word olarak da indirebilirsiniz. Yazıcıda ölçek <b>%100 / gerçek boyut</b> seçili olmalı; “sayfaya sığdır” ölçüyü bozar.'],
+  i: ['Hepsini basmadan önce tek sayfa deneyin ve klasörde ölçün.', 'Başlıklar kendiliğinden büyük harfe çevrilir.', '“Tümünü Sil” geri alınmaz.'],
+  b: [['ebysDonustur', 'evrak hazırlama'], ['denetimDosyasi', 'dosya düzeni']] }
+};
+/* ==================== v7.6.7 Tanıtım motoru eki + üst satır düzeni ==================== */
+(function () {
+    var P = function () { return document.querySelector('#main-content-wrapper .tab-pane:not(.hidden)') || document.querySelector('.tab-pane:not(.hidden)'); };
+    var gor = function (e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2; };
+    var DISI = '.tur-btn,.mevzuat-serit,.eksik-serit';
+    var bul1 = function (s) {
+        var p = P(); if (!p || !s) return null;
+        if (s.charAt(0) === '=') {
+            var m = s.slice(1).toLocaleLowerCase('tr-TR'), en = null;
+            Array.prototype.forEach.call(p.querySelectorAll('button,summary,label,h2,h3,h4,h5,p,span,b,th,div[onclick],div,select'), function (e) {
+                var t = (e.textContent || '').replace(/\s+/g, ' ').trim(); if (t.length > 400 || t.toLocaleLowerCase('tr-TR').indexOf(m) < 0 || e.closest(DISI) || e.closest('[data-evrak],.official-letter-page') || !gor(e)) return;
+                if (!en || t.length < en.t.length) en = { e: e, t: t };
+            });
+            if (!en) return null;
+            return en.e.closest('button,summary,label,[onclick]') || en.e;
+        }
+        if (s.charAt(0) === '@') s = '[onclick^="' + s.slice(1) + '"]';
+        try { return Array.prototype.find.call(p.querySelectorAll(s), function (e) { return gor(e) && !e.closest('.tur-btn'); }) || null; } catch (e) { return null; }
+    };
+    window.turHedefBul = function (s) { var L = Array.isArray(s) ? s : [s]; for (var i = 0; i < L.length; i++) { var e = bul1(L[i]); if (e) return e; } return null; };
+    var liste = function (L) { return '<ul class="tur-liste">' + L.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+    var CIKTI = '<b>Düzenle</b> ile belgenin metnini değiştirebilirsiniz.<br><b>Yazdır</b> yalnız o belgeyi yazıcıya gönderir.<br><b>PDF İndir</b> ve <b>Word İndir</b> dosya olarak kaydeder.<br>Resmî yazılarda <b>EBYS’ye Kopyala</b> da bulunur.';
+    window.turAyrintili = function (id) {
+        var d = (window.TUR_ICERIK || {})[id]; if (!d) return null;
+        var td = tabsDef.find(function (t) { return t.id === id; }) || { title: id, icon: '' };
+        var A = [{ b: (td.icon ? td.icon + ' ' : '') + td.title, m: '<b>Ne işe yarar?</b><br>' + d.n + '<br><br><b>Başlamadan önce hazırlayın</b>' + liste(d.h) }];
+        d.a.forEach(function (x, i) { A.push({ f: x[0], b: (i + 1) + '. ' + x[1], m: x[2], once: x[3], bekle: 420 }); });
+        var c = d.c || ['.evrak-arac', 'Çıktı alma', CIKTI];
+        A.push({ f: c[0], b: '🖨️ ' + c[1], m: c[2] });
+        A.push({ b: '💡 İpuçları ve sık yapılan hatalar', m: liste(d.i) });
+        A.push({ b: '🔗 Bağlantılı modüller', m: 'Bir modüle dokunursanız tanıtım kapanır ve o sayfa açılır.' + '<div class="tur-bag">' + d.b.map(function (x) { var t = tabsDef.find(function (y) { return y.id === x[0]; }); return t ? '<button type="button" onclick="turKapat(true);switchTab(\'' + x[0] + '\')">' + (t.icon ? t.icon + ' ' : '') + t.title + '<small>' + x[1] + '</small></button>' : ''; }).join('') + '</div>' });
+        return { ad: td.title, adimlar: A };
+    };
+    /* Tanıtım bölümler arasında gezer; bitince yalnız tanıtımın değiştirdiği görünüm ayarları geri alınır, kullanıcı verisine dokunulmaz */
+    var AD = /view|sub|tab|gorunum|görünüm|branch|dal|^doc$|^tur$|^aktif|^active/i, HARIC = /^(tasarim|rapor)$/i;
+    window.turDurumAl = function () {
+        var L = [];
+        var gez = function (o, der) { if (!o || typeof o !== 'object' || Array.isArray(o) || der > 2) return; Object.keys(o).forEach(function (k) { var v = o[k]; if (AD.test(k) && !HARIC.test(k) && (typeof v === 'string' || v == null)) L.push([o, k, v]); else if (v && typeof v === 'object') gez(v, der + 1); }); };
+        try { gez(state, 0); } catch (e) {}
+        return L;
+    };
+    window.turDurumVer = function (L) { var d = false; (L || []).forEach(function (x) { if (!(x[0] === state && x[1] === 'activeTab') && x[0][x[1]] !== x[2]) { x[0][x[1]] = x[2]; d = true; } }); if (d) { try { saveAllData(); updateUI(); } catch (e) {} } };
+
+    /* "Nasıl kullanılır?" düğmesi: sayfa evrak satırının, yoksa mevzuat satırının en sağı */
+    window.turSeritYerlestir = function (pane) {
+        if (!pane || !pane.id) return;
+        Array.prototype.forEach.call(document.querySelectorAll('.mv-kap.acik'), function (k) { if (!pane.contains(k)) k.classList.remove('acik'); });
+        var id = pane.id.replace(/^tab-/, ''), hedef = pane.querySelector(':scope > .evrak-arac-sayfa') || pane.querySelector(':scope > .mevzuat-serit > .mv-bar');
+        var hepsi = pane.querySelectorAll('.tur-btn'), b = hepsi[0];
+        for (var i = 1; i < hepsi.length; i++) hepsi[i].remove();
+        if (!hedef) { if (b) b.remove(); return; }
+        if (b && b.parentNode === hedef && b === hedef.lastElementChild) return;
+        if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'tur-btn no-print'; b.title = 'Bu modülün adım adım tanıtımı'; b.textContent = '▶ Nasıl kullanılır?'; b.setAttribute('onclick', "turBaslat('" + id + "')"); }
+        hedef.appendChild(b);
+        var mb = pane.querySelector(':scope > .mevzuat-serit > .mv-bar'); if (mb) mb.classList.toggle('mv-turlu', b.parentNode === mb);
+    };
+
+    /* İlgili mevzuat: açılır kapanır kutu */
+    var kapat = function (haric) { Array.prototype.forEach.call(document.querySelectorAll('.mv-kap.acik'), function (k) { if (k === haric) return; k.classList.remove('acik'); var d = k.querySelector('.mv-ac'); if (d) d.setAttribute('aria-expanded', 'false'); }); };
+    window.mevzuatAcKapa = function (dugme) { var k = dugme.parentNode, ac = !k.classList.contains('acik'); kapat(); if (ac) { k.classList.add('acik'); dugme.setAttribute('aria-expanded', 'true'); var q = k.querySelector('.mv-kutu'); q.style.left = '0px'; var r = q.getBoundingClientRect(), t = r.right - (document.documentElement.clientWidth - 8); if (t > 0) q.style.left = -Math.min(t, r.left - 8) + 'px'; } };
+    document.addEventListener('click', function (e) { var k = e.target.closest && e.target.closest('.mv-kap'); if (k && !e.target.closest('.mv-kutu a')) return; kapat(); }, true);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
+
+    var st = document.createElement('style');
+    st.textContent = '.tur-btn{margin-left:auto;background:#fffbeb;color:#b45309;border:1px solid #fcd34d;border-radius:999px;font:700 12px system-ui,sans-serif;padding:5px 12px;cursor:pointer;white-space:nowrap;flex-shrink:0}.tur-btn:hover{background:#fef3c7}' +
+        '#tur-katman .tur-liste{margin:4px 0 0;padding-left:18px;list-style:disc}#tur-katman .tur-liste li{margin:3px 0}' +
+        '#tur-katman .tur-bag{display:grid;gap:6px;margin-top:8px}#tur-katman .tur-bag button{text-align:left;border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer}#tur-katman .tur-bag small{display:block;font-weight:400;font-size:11px;color:#64748b}' +
+        'body.tur-aktif #menu-tutamak,body:has(#tur-menu) #menu-tutamak{display:none!important}@media print{.tur-btn{display:none!important}}';
+    document.head.appendChild(st);
+})();
+/* ==================== /v7.6.7 ==================== */
 </script>
 </body>
 </html>
