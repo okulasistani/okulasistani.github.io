@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>ÖĞRETMEN ASİSTANI v2.6.7</title>
+<title>ÖĞRETMEN ASİSTANI v2.6.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comic+Neue:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
@@ -711,7 +711,7 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
         </div>
         <div class="flex-1 min-w-0">
           <div class="font-display font-semibold text-white text-[15.5px] leading-tight">Öğretmen Asistanı</div>
-          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.6.7</div>
+          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.6.8</div>
         </div>
         <button onclick="siteHaritasiAc()" class="p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Site Haritası"><i class="fa-solid fa-sitemap text-[15px]"></i></button><button type="button" onclick="turMenuAc()" class="tur-baslat-btn p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Tanıtımlar: programı ve modülleri adım adım tanıtır" aria-label="Tanıtımlar"><span style="font-size:16px;line-height:1;">🎓</span></button>
       </div>
@@ -804,10 +804,16 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
 
 /* Depolama: sürüm değişince eski iskelet kalıntıları (eski checklist, eski
    şema alanları vb.) temizlenir; okul/öğretmen bilgisi ve öğrenci havuzu korunur. */
-const APP_VERSION = '2.6.7';
+const APP_VERSION = '2.6.8';
 /* Sürüm dizisi: 1.2.1, 1.2.2, 1.2.3 ... — her sürümde SURUM_NOTLARI güncellenir */
 const SURUM_GORUNTULEME_KEY = 'oa_surumPopupGosterim'; /* { version, count } */
 const SURUM_NOTLARI = {
+  '2.6.8': [
+    'İYEP Plan Hazırlama: takvimli plan eklendi; ders günleri, saatleri ve işlenen tema aylık takvimde görünür, güne dokununca gün kapanır, plan ve bitiş tarihi hemen yenilenir',
+    'İYEP Plan Hazırlama: çıktıda yalnız plan, plan ve takvim ya da yalnız takvim seçilir',
+    'İYEP Plan Hazırlama: tatil ve karne sonrası hafta sonlarına ders yazılmaz, plan gerçek son ders gününde biter; bitiş tarihi Onay Formu’yla aynı kurala uyar',
+    'İYEP Plan Hazırlama: ders yılına sığmayan saat varsa uyarı çıkar, kapalı günler listelenir'
+  ],
   '2.6.7': [
     'Fotoğraf Çerçeve Baskısı: kâğıt yönü seçilir (Otomatik, Dikey, Yatay); Otomatik en az kâğıt harcayan yönü bulur, her yönün kaç sayfa tuttuğu düğmesinde yazar',
     'Fotoğraf Çerçeve Baskısı: her fotoğraftan kaç adet basılacağı seçilir, aynı fotoğrafı tekrar yüklemek gerekmez'
@@ -58102,7 +58108,155 @@ function iyepGunSaat(gun, deger){
   p.gunSaat[gun] = v;
   kaydet(); render();
 }
-function iyepPlanUret(){
+/* ---------- İYEP: kapalı günler ve takvimli plan (v2.6.8) ----------
+   Hafta bütünlüğü: ara tatil, yarıyıl tatili ve karne gününün ardından gelen hafta sonuna ders yazılmaz;
+   tatilden önceki hafta sonu açıktır. Onay Formu ile aynı kural, aynı bitiş tarihi. */
+const IYEP_KURAL = 268;
+function iyepIsoEkle(iso, n){ const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoTarihYerel(d); }
+/** Planlamaya kapalı günler, tarih sırasıyla: { ad, bas, bit, hs } (hs = tatil sonrası hafta sonu) */
+function iyepKapaliListe(){
+  const t = MEB_TAKVIM_2026_2027, l = [];
+  const ekle = function(ad, bas, bit, hs){ if(bas && bit && bas <= t.donem2Bitis) l.push({ ad: ad, bas: bas, bit: bit, hs: !!hs }); };
+  const hsEkle = function(ad, bit){ if(!bit) return; let c = iyepIsoEkle(bit, 1); while(new Date(c + 'T12:00:00').getDay() !== 6) c = iyepIsoEkle(c, 1); ekle(ad, c, iyepIsoEkle(c, 1), true); };
+  ekle('1. dönem ara tatili', t.donem1AraTatilBaslangic, t.donem1AraTatilBitis); hsEkle('Ara tatil sonrası hafta sonu', t.donem1AraTatilBitis);
+  ekle('1. dönem sonu (karne günü)', t.donem1Bitis, t.donem1Bitis); hsEkle('Karne sonrası hafta sonu', t.donem1Bitis);
+  ekle('Yarıyıl tatili', t.yariyilTatiliBaslangic, t.yariyilTatiliBitis); hsEkle('Yarıyıl tatili sonrası hafta sonu', t.yariyilTatiliBitis);
+  ekle('2. dönem ara tatili', t.donem2AraTatilBaslangic, t.donem2AraTatilBitis); hsEkle('Ara tatil sonrası hafta sonu', t.donem2AraTatilBitis);
+  ekle('2. dönem sonu (karne günü)', t.donem2Bitis, t.donem2Bitis);
+  /* art arda gelen bayram günleri tek satır */
+  const g = {};
+  (t.resmiTatiller || []).forEach(function(b){
+    if(!b || !b.tarih) return;
+    const ad = /^Cumhuriyet/.test(b.ad) ? 'Cumhuriyet Bayramı (arife dâhil)' : /^Ramazan/.test(b.ad) ? 'Ramazan Bayramı (arife dâhil)' : /^Kurban/.test(b.ad) ? 'Kurban Bayramı (arife dâhil)' : b.ad;
+    if(!g[ad]) g[ad] = [b.tarih, b.tarih];
+    if(b.tarih < g[ad][0]) g[ad][0] = b.tarih;
+    if(b.tarih > g[ad][1]) g[ad][1] = b.tarih;
+  });
+  Object.keys(g).forEach(function(ad){ ekle(ad, g[ad][0], g[ad][1]); });
+  return l.sort(function(a, b){ return a.bas < b.bas ? -1 : a.bas > b.bas ? 1 : 0; });
+}
+/** Gün kapalıysa kaydı, değilse null */
+function iyepKapaliGun(iso, liste){ return (liste || iyepKapaliListe()).find(function(x){ return iso >= x.bas && iso <= x.bit; }) || null; }
+/** Planı etkileyen ayarların özeti: ayar değişince eski plan ayırt edilir */
+function iyepAyarOzeti(p){
+  const gs = p.gunSaat || {};
+  return JSON.stringify([!!p.dersler.turkce, !!p.dersler.matematik, p.dersler.turkce ? (p.basModul.turkce || 2) : 0, p.dersler.matematik ? (p.basModul.matematik || 1) : 0,
+    p.dersler.turkce && p.dersler.matematik ? p.denge : '', p.baslangic || '', [0,1,2,3,4,5,6].map(function(d){ return parseInt(gs[d], 10) || 0; })]);
+}
+/** '' = güncel · 'kural' = eski hafta sonu kuralıyla yapılmış · 'ayar' = ayarlar sonradan değişmiş */
+function iyepPlanDurumu(p){
+  if(!(p.satirlar || []).length) return '';
+  if(p.kural !== IYEP_KURAL || !Array.isArray(p.gunler)) return 'kural';
+  return p.ayarOzeti === iyepAyarOzeti(p) ? '' : 'ayar';
+}
+function iyepBitisTarihi(p){ const g = p.gunler || []; return g.length ? g[g.length - 1].iso : ''; }
+/** Takvimde bir güne dokununca: ders gününü kapatır ya da kapatılmış günü açar, plan hemen yenilenir */
+function iyepTakvimGun(iso){
+  const p = iyepState(), k = iyepKapaliGun(iso);
+  if(k){ bildirimGoster(iyepTarihFmt(iso) + ' kapalı: ' + k.ad + '.', true); return; }
+  if(!Array.isArray(p.ozelKapali)) p.ozelKapali = [];
+  const i = p.ozelKapali.indexOf(iso);
+  if(i < 0){
+    if(!(p.gunler || []).some(function(g){ return g.iso === iso; })){
+      const d = new Date(iso + 'T12:00:00').getDay();
+      bildirimGoster(p.baslangic && iso < p.baslangic ? 'Kurs bu tarihte henüz başlamadı.' : (parseInt((p.gunSaat || {})[d], 10) || 0) > 0 ? 'Kurs bu tarihten önce bitiyor.' : 'Bu gün kurs günü değil.', true);
+      return;
+    }
+    p.ozelKapali.push(iso); p.ozelKapali.sort();
+  } else p.ozelKapali.splice(i, 1);
+  if(iyepPlanUret(true)) bildirimGoster(iyepTarihFmt(iso) + (i < 0 ? ' kapatıldı' : ' açıldı') + '. Bitiş: ' + (iyepTarihFmt(iyepBitisTarihi(p)) || '—'));
+}
+function iyepOzelKapaliTemizle(){
+  const p = iyepState();
+  if(!(p.ozelKapali || []).length || !confirm('Kapattığınız ' + p.ozelKapali.length + ' gün yeniden açılsın mı?')) return;
+  p.ozelKapali = []; iyepPlanUret(true);
+}
+const IYEP_TKV_AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+const IYEP_TKV_CSS = '.iytk{--iyt:#1B5E20;--iyz:#C8E6C9;--iyk:#2E7D32;color:inherit}.iytk-ay{break-inside:avoid;page-break-inside:avoid;min-width:0}.iytk-ay h4{margin:0 0 4px;font-weight:700;font-size:14px}' +
+  '.iytk-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.iytk-g>i{font-style:normal;font-size:11px;font-weight:600;opacity:.75}' +
+  '.iytk-d{border:1px solid #D7D7D7;border-radius:5px;min-height:50px;padding:2px 0;font-size:12.5px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:#5F6368;font-family:inherit;width:100%;box-sizing:border-box;overflow:hidden}' +
+  '.iytk-d b{font-weight:700}.iytk-d small{display:block;font-size:10px;line-height:1.15;white-space:nowrap}.iytk-b{border-color:transparent;background:transparent}' +
+  '.iytk-t{background:#C8E6C9;border-color:#2E7D32;color:#123F16}.iytk-m{background:#BBDEFB;border-color:#1565C0;color:#0B3C74}.iytk-tm{background:linear-gradient(135deg,#C8E6C9 50%,#BBDEFB 50%);border-color:#2E7D32;color:#12323F}' +
+  '.iytk-r{background:#FFCDD2;border-color:#C62828;color:#7F1414}.iytk-h{background:#FFE9A8;border-color:#B7860B;color:#5B4300}.iytk-o{background:#fff;border:1px dashed #C62828;color:#A31515}.iytk-o b{text-decoration:line-through}' +
+  '.iytk-s{outline:3px solid #111;outline-offset:-2px}.iytk-l{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}.iytk-l span{display:inline-flex;align-items:center;gap:5px}.iytk-l em{width:13px;height:13px;min-height:0;border-radius:3px;display:inline-block;padding:0;flex:none}' +
+  'button.iytk-d{cursor:pointer}';
+function iyepTkvEtiket(d, kisa){ return kisa ? (d.ders === 'turkce' ? 'T' : 'M') + d.modul : (d.ders === 'turkce' ? 'Tür ' : 'Tema ') + d.modul; }
+/** Aylık takvim. baski=true: tıklanmaz, ölçüler kâğıda göre */
+function iyepTakvimHtml(baski){
+  const p = iyepState(), gunler = p.gunler || []; if(!gunler.length) return '';
+  const bas = gunler[0].iso < (p.baslangic || '9') ? gunler[0].iso : (p.baslangic || gunler[0].iso), son = iyepBitisTarihi(p), liste = iyepKapaliListe();
+  const map = {}; gunler.forEach(function(g){ map[g.iso] = g; });
+  const ozel = {}; (p.ozelKapali || []).forEach(function(x){ ozel[x] = 1; });
+  const aylar = []; let y = +bas.slice(0, 4), a = +bas.slice(5, 7) - 1; const by = +son.slice(0, 4), ba = +son.slice(5, 7) - 1;
+  while(y < by || (y === by && a <= ba)){ aylar.push([y, a]); if(++a > 11){ a = 0; y++; } }
+  const cok = aylar.length > 6, satirAz = baski && cok, kisa = satirAz || new Set(gunler.flatMap(function(g){ return g.dersler.map(function(x){ return x.ders; }); })).size > 1, var_ = {};
+  const aylarHtml = aylar.map(function(m){
+    const n = new Date(m[0], m[1] + 1, 0, 12).getDate(), kay = (new Date(m[0], m[1], 1, 12).getDay() + 6) % 7;
+    let h = ['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(function(x){ return '<i>' + x + '</i>'; }).join('');
+    for(let i = 0; i < kay; i++) h += '<div class="iytk-d iytk-b"></div>';
+    for(let d = 1; d <= n; d++){
+      const iso = m[0] + '-' + String(m[1] + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0'), k = iyepKapaliGun(iso, liste), g = map[iso];
+      let c = '', alt = '', ad = iyepTarihFmt(iso);
+      if(k){ c = k.hs ? ' iytk-h' : ' iytk-r'; alt = '<small>' + (k.hs ? 'kapalı' : /karne/.test(k.ad) ? 'karne' : 'tatil') + '</small>'; ad += ' · ' + k.ad; var_[k.hs ? 'h' : 'r'] = 1; }
+      else if(ozel[iso]){ c = ' iytk-o'; alt = '<small>kapalı</small>'; ad += ' · sizin kapattığınız gün'; var_.o = 1; }
+      else if(g){
+        const tr = g.dersler.some(function(x){ return x.ders === 'turkce'; }), mt = g.dersler.some(function(x){ return x.ders === 'matematik'; });
+        c = tr && mt ? ' iytk-tm' : mt ? ' iytk-m' : ' iytk-t'; if(tr) var_.t = 1; if(mt) var_.m = 1;
+        /* iki ders aynı gündeyse ya da çok aylı çıktıda saat etiketin yanına yazılır */
+        alt = g.dersler.length > 1 || satirAz ? g.dersler.map(function(x){ return '<small>' + iyepTkvEtiket(x, kisa) + ' · ' + x.saat + '</small>'; }).join('')
+          : '<small>' + g.saat + ' sa</small><small>' + iyepTkvEtiket(g.dersler[0], kisa) + '</small>';
+        ad += ' · ' + g.dersler.map(function(x){ return iyepBolumKisa(x.ders, x.modul) + ' ' + x.saat + ' saat'; }).join(', ');
+      }
+      if(iso === son){ c += ' iytk-s'; ad += ' · son ders günü'; }
+      h += baski ? '<div class="iytk-d' + c + '"><b>' + d + '</b>' + alt + '</div>'
+                 : '<button type="button" class="iytk-d' + c + '" title="' + escapeHtml(ad) + '" aria-label="' + escapeHtml(ad) + '" onclick="iyepTakvimGun(\'' + iso + '\')"><b>' + d + '</b>' + alt + '</button>';
+    }
+    return '<div class="iytk-ay"><h4>' + IYEP_TKV_AY[m[1]] + ' ' + m[0] + '</h4><div class="iytk-g">' + h + '</div></div>';
+  }).join('');
+  const lg = function(c, ad){ return '<span><em class="iytk-d ' + c + '"></em>' + ad + '</span>'; };
+  const etk = {}; gunler.forEach(function(g){ g.dersler.forEach(function(x){ etk[x.ders + x.modul] = [iyepTkvEtiket(x, kisa), iyepBolumKisa(x.ders, x.modul)]; }); });
+  const lejant = '<div class="iytk-l">' + (var_.t ? lg('iytk-t', 'Türkçe') : '') + (var_.m ? lg('iytk-m', 'Matematik') : '') + (var_.r ? lg('iytk-r', 'Tatil, karne') : '') + (var_.h ? lg('iytk-h', 'Kapalı hafta sonu') : '') +
+    (var_.o ? lg('iytk-o', baski ? 'Ders yapılmayan gün' : 'Sizin kapattığınız gün') : '') + lg('iytk-s', 'Son ders günü') + '</div>' +
+    '<div class="iytk-l" style="margin-top:4px;opacity:.85;">' + Object.keys(etk).filter(function(k){ return etk[k][0].indexOf('Tema') !== 0; }).sort(function(x, y){ return (x[0] === 't' ? 0 : 1) - (y[0] === 't' ? 0 : 1) || (x < y ? -1 : 1); }).map(function(k){ return '<span><b>' + etk[k][0] + ':</b> ' + escapeHtml(etk[k][1]) + '</span>'; }).join('') + (satirAz ? '<span>Nokta sonrası sayı ders saatidir.</span>' : '') + '</div>';
+  const olcu = !baski ? '' : cok ? '.iytk-ay h4{font-size:9pt;margin-bottom:.6mm}.iytk-g{gap:.4mm}.iytk-g>i{font-size:6pt}' + '.iytk-d{height:' + (aylar.length > 9 ? 7.3 : 9.4) + 'mm;min-height:0;padding:0;font-size:7pt;line-height:1;border-radius:1mm}.iytk-d small{font-size:5.6pt;line-height:1.05}.iytk-l{font-size:7.5pt}.iytk-l em{height:3mm;width:3mm}.iytk-s{outline-width:.6mm}'
+    : '.iytk-ay h4{font-size:10.5pt;margin-bottom:1mm}.iytk-g{gap:.6mm}.iytk-g>i{font-size:7.5pt}.iytk-d{height:10mm;min-height:0;padding:0;font-size:8pt;line-height:1.05}.iytk-d small{font-size:6pt;line-height:1.05}.iytk-l{font-size:8pt}.iytk-l em{height:3.4mm;width:3.4mm}.iytk-s{outline-width:.7mm}';
+  return '<style>' + IYEP_TKV_CSS + olcu + '</style><div class="iytk">' + lejant + '<div style="display:grid;gap:' + (baski ? (cok ? '2.5mm 3mm' : '3mm 5mm') : '16px 18px') + ';margin-top:' + (baski ? '2.5mm' : '12px') + ';grid-template-columns:' +
+    (baski ? 'repeat(' + (cok ? 3 : 2) + ',minmax(0,1fr))' : 'repeat(auto-fit,minmax(min(100%,290px),1fr))') + ';">' + aylarHtml + '</div></div>';
+}
+/** Plan ekranındaki takvim bölümü */
+function iyepTakvimPanel(p){
+  if(!(p.satirlar || []).length) return '';
+  const kap = (p.ozelKapali || []).length;
+  return '<div class="evrak-panel p-3 mt-4"><div class="flex flex-wrap items-center justify-between gap-2 mb-2"><div class="bolum-baslik">Takvimli plan</div>' +
+    (iyepBitisTarihi(p) ? '<div class="text-[13px]">Bitiş: <b>' + iyepTarihFmt(iyepBitisTarihi(p)) + '</b></div>' : '') + '</div>' +
+    (iyepPlanDurumu(p) === 'kural' ? '<div class="bos-durum">Takvim, plan yenilenince görünür.</div>' :
+      '<p class="text-[12px] mb-2" style="color:var(--metin-soft);">Ders yapılamayacak güne dokunun (rapor, izin, gezi): gün kapanır, plan ve bitiş tarihi yenilenir. Yeniden dokununca açılır.' +
+      (kap ? ' <button type="button" class="btn-secondary text-[11.5px]" style="padding:2px 8px;" onclick="iyepOzelKapaliTemizle()">Kapattığım ' + kap + ' günü aç</button>' : '') + '</p>' + iyepTakvimHtml(false)) + '</div>';
+}
+/** Eski kural / değişen ayar / sığmayan saat uyarıları */
+function iyepPlanUyari(p){
+  const d = iyepPlanDurumu(p); let h = '';
+  const kutu = function(ic){ return '<div class="mt-4 p-3 rounded-lg text-[13px]" style="background:#FFF4E5;border:1px solid #E8A33D;color:#5F3B00;">' + ic + '</div>'; };
+  const dugme = ' <button type="button" class="btn-vurgu text-[12px]" style="margin-top:6px;" onclick="iyepPlanUret()"><i class="fa-solid fa-rotate"></i> Planı yenile</button>';
+  if(d === 'kural') h += kutu('<b>Bu plan eski kuralla yapılmış.</b> Tatil ve karne sonrası hafta sonları artık kapalı, son hafta da gerçek son ders gününde bitiyor. Yenilerseniz bitiş tarihi Onay Formu’yla aynı kurala göre hesaplanır.<br>' + dugme);
+  else if(d === 'ayar') h += kutu('<b>Ayarlar değişti.</b> Aşağıdaki plan ve takvim önceki ayarlara göre.<br>' + dugme);
+  if(!d && (p.satirlar || []).length && p.eksikSaat > 0) h += kutu('<b>' + p.eksikSaat + ' saat yerleşmedi.</b> Ders yılı ' + iyepTarihFmt(MEB_TAKVIM_2026_2027.donem2Bitis) + ' tarihinde bitiyor. Kurs günü ya da günlük saat ekleyin veya kursu daha erken başlatın.');
+  return h;
+}
+function iyepKapaliListeHtml(){
+  return '<details class="text-[12.5px]"><summary style="cursor:pointer;font-weight:600;">Planlamaya kapalı günler</summary><div class="mt-2" style="display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));">' +
+    iyepKapaliListe().map(function(x){ return '<div style="padding:4px 8px;border-left:3px solid ' + (x.hs ? '#B7860B' : '#C62828') + ';background:' + (x.hs ? '#FFF6D9' : '#FDECEC') + ';color:#3B2A00;"><b>' + iyepTarihFmt(x.bas) + (x.bas === x.bit ? '' : ' – ' + iyepTarihFmt(x.bit)) + '</b><br>' + escapeHtml(x.ad) + '</div>'; }).join('') + '</div></details>';
+}
+/** Takvimin çıktı sayfası */
+function iyepTakvimSayfasi(baslik, imza){
+  const p = iyepState(), g = p.gunler || [], top = g.reduce(function(t, x){ return t + x.saat; }, 0);
+  return '<div class="evrak-sayfa">' + baslik('KURS TAKVİMİ') +
+    '<div style="display:flex;flex-wrap:wrap;gap:1mm 7mm;font-size:9pt;margin:0 0 2mm;"><span>Başlangıç: <b>' + iyepTarihFmt(g[0].iso) + '</b></span><span>Bitiş: <b>' + iyepTarihFmt(iyepBitisTarihi(p)) + '</b></span><span>Ders günü: <b>' + g.length + '</b></span><span>Toplam: <b>' + top + '</b> saat</span></div>' +
+    iyepTakvimHtml(true) + (imza || '') + '</div>';
+}
+
+/** Planı üretir. sessiz=true: takvimden gün kapatınca bildirim göstermeden yeniler */
+function iyepPlanUret(sessiz){
   const p = iyepState();
   const a = state.ayarlar || {};
   const gunSaat = p.gunSaat || {};
@@ -58150,7 +58304,8 @@ function iyepPlanUret(){
     return Object.values(kuyruklar).reduce((s,arr)=>s+arr.reduce((a,x)=>a+x.kalanSaat,0),0);
   }
 
-  const satirlar = [];
+  const satirlar = [], gunler = [];
+  const kapaliListe = iyepKapaliListe(), ozelKapali = new Set(p.ozelKapali || []);
   let cursor = new Date((p.baslangic||MEB_TAKVIM_2026_2027.donem1Baslangic)+'T12:00:00');
   const bitisYil = new Date((MEB_TAKVIM_2026_2027.donem2Bitis||'2027-06-18')+'T12:00:00');
   let guvenlik = 0;
@@ -58173,7 +58328,7 @@ function iyepPlanUret(){
       if(g < bas0) continue;
       const gd = g.getDay();
       const gs = parseInt(gunSaat[gd],10)||0;
-      if(gs > 0 && !iyepTatilMi(iso) && g <= bitisYil){
+      if(gs > 0 && !iyepKapaliGun(iso, kapaliListe) && !ozelKapali.has(iso) && g <= bitisYil){
         haftaGunleri.push({iso, saat:gs, gun:gd});
       }
     }
@@ -58184,12 +58339,18 @@ function iyepPlanUret(){
       continue;
     }
 
+    /* Saatler hafta ortasında biterse sonraki günler yazılmaz: plan gerçek son ders gününde biter */
+    { let kal = kalanToplam();
+      for(let i = 0; i < haftaGunleri.length; i++){
+        if(kal <= 0){ haftaGunleri.length = i; break; }
+        haftaGunleri[i].saat = Math.min(haftaGunleri[i].saat, kal); kal -= haftaGunleri[i].saat;
+      } }
     const basT = haftaGunleri[0].iso;
     const bitT = haftaGunleri[haftaGunleri.length-1].iso;
     /* Bu haftanın gerçek kapasitesi = seçili günlerin saat toplamı (tatil günleri zaten yok) */
     const haftaKapasite = haftaGunleri.reduce((s,x)=>s+x.saat, 0);
     const hedefSaat = Math.min(haftaKapasite, kalanToplam());
-    const kazListe = [];
+    const kazListe = [], parcalar = [];
     let alinan = 0;
     while(alinan < hedefSaat){
       const is = sonrakiIs();
@@ -58199,10 +58360,22 @@ function iyepPlanUret(){
       if(ver <= 0) break;
       is.kalanSaat -= ver;
       alinan += ver;
+      parcalar.push({ders:is.ders, modul:is.modul, saat:ver});
       const varOlan = kazListe.find(x => x.kod === is.kod);
       if(varOlan) varOlan.saat += ver;
       else kazListe.push({ders:is.ders, modul:is.modul, kod:is.kod, saat:ver});
     }
+
+    /* Haftanın işleri günlere sırayla dağılır (takvim için) */
+    haftaGunleri.forEach(function(x){
+      const g = { iso:x.iso, saat:x.saat, dersler:[] }; let kal = x.saat;
+      while(kal > 0 && parcalar.length){
+        const k = parcalar[0], al = Math.min(kal, k.saat), v = g.dersler.find(d => d.ders === k.ders && d.modul === k.modul);
+        if(v) v.saat += al; else g.dersler.push({ders:k.ders, modul:k.modul, saat:al});
+        k.saat -= al; kal -= al; if(k.saat <= 0) parcalar.shift();
+      }
+      if(g.dersler.length) gunler.push(g);
+    });
 
     if(alinan > 0){
       const ayAd = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
@@ -58224,10 +58397,14 @@ function iyepPlanUret(){
     cursor.setDate(cursor.getDate()+7);
   }
 
-  p.satirlar = satirlar;
+  p.satirlar = satirlar; p.gunler = gunler; p.eksikSaat = kalanToplam();
+  p.kural = IYEP_KURAL; p.ayarOzeti = iyepAyarOzeti(p);
   kaydet();
-  render();
-  bildirimGoster('İYEP planı oluşturuldu: '+satirlar.length+' hafta.');
+  if(sessiz) render({ scrollTop:false }); else render();
+  if(sessiz) return true;
+  if(p.eksikSaat > 0) bildirimGoster('Plan oluşturuldu ama ' + p.eksikSaat + ' saat ders yılına sığmadı.', true);
+  else bildirimGoster('İYEP planı oluşturuldu: '+satirlar.length+' hafta, bitiş '+iyepTarihFmt(iyepBitisTarihi(p))+'.');
+  return true;
 }
 
 function renderIyepPlani(){
@@ -58270,7 +58447,7 @@ function renderIyepPlani(){
       Toplam planlanan: <b>${(p.satirlar||[]).reduce((a,s)=>a+s.saat,0)}</b> saat
       (hedef ${tSaat+mSaat}) · Araç-gereç: ${escapeHtml(p.aracGerec||'')}
     </div>
-  </div>`;
+  </div>${iyepTakvimPanel(p)}`;
 
   return `
   <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -58290,6 +58467,9 @@ function renderIyepPlani(){
     <div class="flex flex-wrap gap-2">
       <button class="btn-vurgu" onclick="iyepPlanUret()"><i class="fa-solid fa-calendar-plus"></i> Planı oluştur</button>
       <button class="btn-secondary" onclick="iyepYazdir()" ${!(p.satirlar||[]).length?'disabled':''}><i class="fa-solid fa-print"></i> Yazdır</button>
+      <select class="form-input text-[13px]" style="width:auto;" aria-label="Yazdırılacak bölüm" onchange="iyepState().ciktiTuru=this.value;kaydet();">
+        ${[['plan','Yalnız plan'],['ikisi','Plan + takvim'],['takvim','Yalnız takvim']].map(([v,l])=>`<option value="${v}" ${(p.ciktiTuru||'plan')===v?'selected':''}>${l}</option>`).join('')}
+      </select>
     </div>
   </div>
 
@@ -58342,7 +58522,7 @@ function renderIyepPlani(){
       <div>
         <label class="form-label">Kurs başlangıç tarihi</label>
         <input type="date" class="form-input" value="${p.baslangic||''}"
-          onchange="iyepState().baslangic=this.value;kaydet();">
+          onchange="iyepState().baslangic=this.value;kaydet();render({scrollTop:false});">
       </div>
       <div>
         <label class="form-label">Araç-gereç</label>
@@ -58375,9 +58555,11 @@ function renderIyepPlani(){
 
     <div class="text-[13px] p-2 rounded" style="background:var(--vurgu-soft);">
       Hedef süre: <b>Türkçe ${tSaat} s</b> + <b>Matematik ${mSaat} s</b> = <b>${tSaat+mSaat} saat</b>
-      · Öğrenme alanı / tema saatleri aşılmaz · MEB tatilleri ve bayramlar atlanır
+      · Öğrenme alanı / tema saatleri aşılmaz · MEB tatilleri, bayramlar ve tatil sonrası hafta sonları atlanır
     </div>
+    ${iyepKapaliListeHtml()}
   </div>
+  ${iyepPlanUyari(p)}
   ${tablo}
   `;
 }
@@ -58386,6 +58568,8 @@ function iyepYazdir(){
   const p = iyepState();
   const a = state.ayarlar || {};
   if(!(p.satirlar||[]).length){ bildirimGoster('Önce planı oluşturun.', true); return; }
+  const tur = p.ciktiTuru || 'plan';
+  if(tur !== 'plan' && (iyepPlanDurumu(p) === 'kural' || !(p.gunler||[]).length)){ bildirimGoster('Takvim için önce «Planı yenile» düğmesine basın.', true); return; }
   const dersAd = [p.dersler.turkce?'Türkçe':'', p.dersler.matematik?'Matematik':''].filter(Boolean).join(' + ');
   const rows = p.satirlar.map(s => `
     <tr>
@@ -58396,14 +58580,21 @@ function iyepYazdir(){
       <td>${escapeHtml(s.konular||'')}</td>
       <td style="font-size:8pt;">${escapeHtml(p.aracGerec||'')}</td>
     </tr>`).join('');
-  const html = `
-    <div class="evrak-sayfa">
+  const baslik = ad => `
       <div class="evrak-baslik-blok">
         <h1>${escapeHtml(a.okulAdi||'OKUL ADI')}</h1>
         <h2>${escapeHtml(a.egitimOgretimYili||'')} EĞİTİM-ÖĞRETİM YILI</h2>
-        <h2>İYEP ${escapeHtml(dersAd).toUpperCase()} KURS PLANI</h2>
+        <h2>İYEP ${escapeHtml(dersAd.toLocaleUpperCase('tr-TR'))} ${ad}</h2>
         <div style="font-size:9.5pt;margin-top:4px;">Öğretmen: ${escapeHtml(a.ogretmenAdi||'')}</div>
-      </div>
+      </div>`;
+  const imza = `
+      <div class="evrak-imza-alani" style="margin-top:22px;">
+        <div class="evrak-imza-kutu"><div class="cizgi">${escapeHtml(a.ogretmenAdi||'İYEP Öğretmeni')}<br>İYEP Öğretmeni</div></div>
+        <div class="evrak-imza-kutu"><div class="cizgi">OLUR<br>${escapeHtml(a.mudurAdi||'Okul Müdürü')}<br>Okul Müdürü</div></div>
+      </div>`;
+  if(tur === 'takvim'){ portalPrint(iyepTakvimSayfasi(baslik, imza)); return; }
+  const html = `
+    <div class="evrak-sayfa">${baslik('KURS PLANI')}
       <table class="evrak-tablo" style="font-size:8.5pt;">
         <thead><tr>
           <th>Ay</th><th>Hafta</th><th>Saat</th><th>Öğrenme Çıktıları</th><th>Öğrenme Alanı / Tema</th><th>Araç-Gereç</th>
@@ -58412,12 +58603,8 @@ function iyepYazdir(){
       </table>
       <div style="margin-top:10px;font-size:9pt;">
         Toplam: <b>${p.satirlar.reduce((a,s)=>a+s.saat,0)}</b> ders saati
-      </div>
-      <div class="evrak-imza-alani" style="margin-top:22px;">
-        <div class="evrak-imza-kutu"><div class="cizgi">${escapeHtml(a.ogretmenAdi||'İYEP Öğretmeni')}<br>İYEP Öğretmeni</div></div>
-        <div class="evrak-imza-kutu"><div class="cizgi">OLUR<br>${escapeHtml(a.mudurAdi||'Okul Müdürü')}<br>Okul Müdürü</div></div>
-      </div>
-    </div>`;
+      </div>${imza}
+    </div>${tur === 'ikisi' ? iyepTakvimSayfasi(baslik, '') : ''}`;
   portalPrint(html);
 }
 
