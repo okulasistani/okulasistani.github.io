@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>ÖĞRETMEN ASİSTANI v2.6.6</title>
+<title>ÖĞRETMEN ASİSTANI v2.6.7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comic+Neue:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
@@ -711,7 +711,7 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
         </div>
         <div class="flex-1 min-w-0">
           <div class="font-display font-semibold text-white text-[15.5px] leading-tight">Öğretmen Asistanı</div>
-          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.6.6</div>
+          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.6.7</div>
         </div>
         <button onclick="siteHaritasiAc()" class="p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Site Haritası"><i class="fa-solid fa-sitemap text-[15px]"></i></button><button type="button" onclick="turMenuAc()" class="tur-baslat-btn p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Tanıtımlar: programı ve modülleri adım adım tanıtır" aria-label="Tanıtımlar"><span style="font-size:16px;line-height:1;">🎓</span></button>
       </div>
@@ -804,10 +804,14 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
 
 /* Depolama: sürüm değişince eski iskelet kalıntıları (eski checklist, eski
    şema alanları vb.) temizlenir; okul/öğretmen bilgisi ve öğrenci havuzu korunur. */
-const APP_VERSION = '2.6.6';
+const APP_VERSION = '2.6.7';
 /* Sürüm dizisi: 1.2.1, 1.2.2, 1.2.3 ... — her sürümde SURUM_NOTLARI güncellenir */
 const SURUM_GORUNTULEME_KEY = 'oa_surumPopupGosterim'; /* { version, count } */
 const SURUM_NOTLARI = {
+  '2.6.7': [
+    'Fotoğraf Çerçeve Baskısı: kâğıt yönü seçilir (Otomatik, Dikey, Yatay); Otomatik en az kâğıt harcayan yönü bulur, her yönün kaç sayfa tuttuğu düğmesinde yazar',
+    'Fotoğraf Çerçeve Baskısı: her fotoğraftan kaç adet basılacağı seçilir, aynı fotoğrafı tekrar yüklemek gerekmez'
+  ],
   '2.6.6': [
     'İlk Defterim · Oku Yaz yenilendi: beş şablonun hepsinde okuma, noktalı yazının üzerinden geçme, yazma satırı ve boyama var; her harfte boş yer kalmıyor',
     'Oku Yaz: sayfaya 2 adet ya da 1 büyük basılır (Kukla Ağız ve Sihirli Katlama’da 4 adet de olur); ağız ve yumurta katlanınca gerçekten kapanır',
@@ -43918,6 +43922,8 @@ const FOTO_CERCEVE_OTURUM = {
   boslukCm: 0.4,
   kenarBoslukCm: 1.0,
   isimEkle: false,
+  kagit: 'oto',      /* oto = en az kâğıt | dikey | yatay (v2.6.7) */
+  adet: 1,           /* her fotoğraftan kaç adet basılacak */
   /* v1.8.9 — fotoğraf bütünlüğü: varsayılan olarak hiçbir kesme yapılmaz */
   kesim: 'sigdir',   /* sigdir = tamamı görünür | oranaUy = çerçeve fotoğrafa uyar | kirp = çerçeveyi doldurur */
   cerceveCizgisi: true, /* baskıda çerçeve kenarına ince çizgi (kesme kılavuzu) */
@@ -43944,7 +43950,7 @@ function fotoCerceveKartOlcu(f, d){
   const w = d.w;
   const dw = f && f.dogalW, dh = f && f.dogalH;
   if(!(dw > 0 && dh > 0)) return { w: w, h: d.h, oranli: false };
-  const enBuyukH = Math.max(1, d.sayfaH - 2 * d.kenar - 0.3 - d.isimPay);
+  const enBuyukH = Math.max(1, 29.7 - 2 * d.kenar - 0.3 - d.isimPay);
   let h = w * (dh / dw);
   h = Math.min(enBuyukH, Math.max(1, Math.round(h * 100) / 100));
   return { w: w, h: h, oranli: true };
@@ -43972,12 +43978,53 @@ function fotoCerceveOlcuSec(w, h){
   (o.fotograflar || []).forEach(fotoCerceveKonumBaslangic); o.kirli = true;
   render({ scrollTop:false });
 }
-/** Değişken yükseklikli kartları A4 sayfalarına taşırmadan dağıtır. */
-function fotoCerceveSayfalar(){
+/** Her fotoğraftan basılacak adet (1–50) */
+function fotoCerceveAdet(){ return Math.min(50, Math.max(1, parseInt(FOTO_CERCEVE_OTURUM.adet, 10) || 1)); }
+/** Dikey ve yatay A4'ü karşılaştırır, kullanılacak yönü verir. Otomatikte en az sayfa kazanır, eşitlikte dikey kalır. */
+function fotoCerceveKagitBilgi(olcu){
+  const o = FOTO_CERCEVE_OTURUM, foto = !olcu && (o.fotograflar || []).length > 0;
+  const bak = function(yatay){
+    if(foto){ const p = fotoCerceveSayfaDagit(yatay); return { sigar: p.sigar, n: p.sayfalar.length, paket: p }; }
+    const d = fotoCerceveDuzenHesapla(olcu, yatay);
+    return { sigar: d.w <= d.alanW + 0.001 && d.hucreH <= d.alanH + 0.001, n: (!olcu && o.kesim === 'oranaUy') ? 0 : d.sayfaBasina };
+  };
+  const dik = bak(false), yat = bak(true);
+  let yatay = o.kagit === 'yatay' || (o.kagit !== 'dikey' && (foto ? yat.n < dik.n : yat.n > dik.n));
+  if(yatay && !yat.sigar) yatay = false;                                              /* çerçeve yatay kâğıda sığmıyor */
+  else if(!yatay && !dik.sigar && yat.sigar && o.kagit !== 'dikey') yatay = true;
+  return { dik: dik, yat: yat, yatay: yatay, foto: foto };
+}
+function fotoCerceveSayfalar(){ const b = fotoCerceveKagitBilgi(); return (b.yatay ? b.yat : b.dik).paket || fotoCerceveSayfaDagit(b.yatay); }
+function fotoCerceveKagitSec(k){ FOTO_CERCEVE_OTURUM.kagit = k; render({ scrollTop:false }); }
+function fotoCerceveAdetSec(n){ FOTO_CERCEVE_OTURUM.adet = n; FOTO_CERCEVE_OTURUM.adet = fotoCerceveAdet(); render({ scrollTop:false }); }
+/** Kâğıt yönü + adet seçimi (ayar ve çalışma ekranında ortak) */
+function fotoCerceveKagitHtml(){
+  const o = FOTO_CERCEVE_OTURUM, b = fotoCerceveKagitBilgi(), n = fotoCerceveAdet(), sec = o.kagit === 'dikey' || o.kagit === 'yatay' ? o.kagit : 'oto';
+  const say = function(x){ return !x.sigar ? ' · sığmaz' : !x.n ? '' : b.foto ? ' · ' + x.n + ' sayfa' : ' · sayfada ' + x.n; };
+  const sim = function(w, hh){ return '<span style="display:inline-block;width:' + w + 'px;height:' + hh + 'px;border:1.5px solid currentColor;border-radius:2px;vertical-align:-2px;margin-right:5px;"></span>'; };
+  const dug = function(k, ic, kapali){ return '<button type="button" class="btn-' + (sec === k ? 'vurgu' : 'secondary') + ' text-[12px]" aria-pressed="' + (sec === k) + '" onclick="fotoCerceveKagitSec(\'' + k + '\')"' + (kapali ? ' disabled' : '') + '>' + ic + '</button>'; };
+  const fark = b.foto && b.dik.sigar && b.yat.sigar ? Math.abs(b.dik.n - b.yat.n) : 0, azYatay = b.yat.n < b.dik.n;
+  let not = 'Baskı: <b>' + (b.yatay ? 'yatay' : 'dikey') + ' A4</b>';
+  if(fark) not += (azYatay === b.yatay) ? ' · <span style="color:#2E7D32;font-weight:600;">' + (b.yatay ? 'dikeye' : 'yataya') + ' göre ' + fark + ' sayfa az</span>'
+                                       : ' · <span style="color:#B45309;font-weight:600;">' + (b.yatay ? 'dikey' : 'yatay') + ' seçilirse ' + fark + ' sayfa azalır</span>';
+  if(sec === 'yatay' && !b.yatay) not += ' · <span style="color:#B45309;font-weight:600;">çerçeve yatay kâğıda sığmadığı için dikey basılır</span>';
+  return '<div><label class="form-label">Kâğıt yönü</label><div class="flex flex-wrap gap-2">' +
+      dug('oto', '<i class="fa-solid fa-leaf" style="margin-right:4px;"></i>Otomatik (en az kâğıt)') +
+      dug('dikey', sim(10, 14) + 'Dikey' + say(b.dik)) + dug('yatay', sim(14, 10) + 'Yatay' + say(b.yat), !b.yat.sigar && sec !== 'yatay') +
+    '</div><p class="text-[11.5px] mt-1" style="color:var(--metin-soft);">' + not + '</p></div>' +
+    '<div><label class="form-label" for="foto-adet">Her fotoğraftan kaç adet?</label><div style="display:flex;align-items:center;gap:6px;">' +
+      '<button type="button" class="btn-secondary" aria-label="Azalt" style="min-width:40px;justify-content:center;" onclick="fotoCerceveAdetSec(' + (n - 1) + ')"' + (n <= 1 ? ' disabled' : '') + '>−</button>' +
+      '<input type="number" id="foto-adet" min="1" max="50" step="1" inputmode="numeric" class="form-input" style="width:64px;text-align:center;" value="' + n + '" onchange="fotoCerceveAdetSec(this.value)">' +
+      '<button type="button" class="btn-secondary" aria-label="Artır" style="min-width:40px;justify-content:center;" onclick="fotoCerceveAdetSec(' + (n + 1) + ')"' + (n >= 50 ? ' disabled' : '') + '>+</button>' +
+    '</div></div>';
+}
+/** Değişken yükseklikli kartları seçilen yöndeki A4 sayfalarına taşırmadan dağıtır. */
+function fotoCerceveSayfaDagit(yatay){
   const o = FOTO_CERCEVE_OTURUM;
-  const d = fotoCerceveDuzenHesapla();
-  const maxW = Math.max(1, d.sayfaW - 2 * d.kenar - 0.3);
-  const maxH = Math.max(1, d.sayfaH - 2 * d.kenar - 0.3);
+  const d = fotoCerceveDuzenHesapla(null, yatay), adet = fotoCerceveAdet();
+  let sigar = true;
+  const maxW = Math.max(1, d.alanW);
+  const maxH = Math.max(1, d.alanH);
   const sayfalar = [];
   let sayfa = [], sayfaH = 0, satir = [], satirW = 0, satirH = 0;
 
@@ -43998,15 +44045,17 @@ function fotoCerceveSayfalar(){
   (o.fotograflar || []).forEach(function(f, i){
     const k = fotoCerceveKartOlcu(f, d);
     const hucreH = k.h + d.isimPay;
-    const ekW = (satirW > 0 ? d.gap : 0) + k.w;
-    if(satirW > 0 && satirW + ekW > maxW + 0.001) satirKapat();
-    satir.push({ i: i, f: f, w: k.w, h: k.h });
-    satirW += ekW;
-    satirH = Math.max(satirH, hucreH);
+    if(k.w > maxW + 0.001 || hucreH > maxH + 0.001) sigar = false;
+    for(let a = 0; a < adet; a++){
+      if(satirW > 0 && satirW + d.gap + k.w > maxW + 0.001) satirKapat();
+      satirW += (satirW > 0 ? d.gap : 0) + k.w;
+      satir.push({ i: i, f: f, w: k.w, h: k.h });
+      satirH = Math.max(satirH, hucreH);
+    }
   });
   satirKapat();
   if(sayfa.length) sayfalar.push(sayfa);
-  return { sayfalar: sayfalar, d: d };
+  return { sayfalar: sayfalar, d: d, sigar: sigar };
 }
 
 /** Fotoğrafın çerçevedeki kutusu (çerçevenin oranı olarak).
@@ -44790,7 +44839,7 @@ function renderFotoCerceveKurulum(){
       <div class="sm:col-span-2">
         <label class="form-label">Hazır ölçüler (cm)</label>
         <div class="flex flex-wrap gap-2">
-          ${[[3.5,4.5],[5,7],[9,12]].map(([a,b])=>{ const w = yat?b:a, h = yat?a:b, d = fotoCerceveDuzenHesapla({w:w,h:h}); return `<button type="button" class="btn-${o.genislikCm===w&&o.yukseklikCm===h?'vurgu':'secondary'} text-[12px]" onclick="fotoCerceveOlcuSec(${w},${h})">${String(w).replace('.',',')} × ${String(h).replace('.',',')} <span style="opacity:.75;">· sayfada ${d.sayfaBasina}</span></button>`; }).join('')}
+          ${[[3.5,4.5],[5,7],[9,12]].map(([a,b])=>{ const w = yat?b:a, h = yat?a:b, kb = fotoCerceveKagitBilgi({w:w,h:h}), d = fotoCerceveDuzenHesapla({w:w,h:h}, kb.yatay); return `<button type="button" class="btn-${o.genislikCm===w&&o.yukseklikCm===h?'vurgu':'secondary'} text-[12px]" onclick="fotoCerceveOlcuSec(${w},${h})">${String(w).replace('.',',')} × ${String(h).replace('.',',')} <span style="opacity:.75;">· sayfada ${d.sayfaBasina}</span></button>`; }).join('')}
         </div>
       </div>`; })() : ''}
       <div>
@@ -44819,13 +44868,14 @@ function renderFotoCerceveKurulum(){
       <div>
         <label class="form-label">Çerçeveler arası boşluk (cm)</label>
         <input type="number" min="0.1" max="2" step="0.1" class="form-input" value="${o.boslukCm}"
-          onchange="FOTO_CERCEVE_OTURUM.boslukCm=Math.max(0.1,parseFloat(this.value)||0.4);">
+          onchange="FOTO_CERCEVE_OTURUM.boslukCm=Math.max(0.1,parseFloat(this.value)||0.4);render({scrollTop:false});">
       </div>
       <div>
         <label class="form-label">Sayfa kenar boşluğu (cm)</label>
         <input type="number" min="0.5" max="3" step="0.1" class="form-input" value="${o.kenarBoslukCm}"
-          onchange="FOTO_CERCEVE_OTURUM.kenarBoslukCm=Math.max(0.5,parseFloat(this.value)||1);">
+          onchange="FOTO_CERCEVE_OTURUM.kenarBoslukCm=Math.max(0.5,parseFloat(this.value)||1);render({scrollTop:false});">
       </div>
+      <div class="sm:col-span-2 flex flex-wrap gap-4">${fotoCerceveKagitHtml()}</div>
       <div class="sm:col-span-2">
         <label class="form-label">Fotoğrafın çerçeveye yerleşimi</label>
         <div class="flex flex-col gap-2">
@@ -44864,7 +44914,7 @@ function renderFotoCerceveKurulum(){
       </div>
       <div class="sm:col-span-2">
         <label class="flex items-center gap-2 text-[13px] cursor-pointer">
-          <input type="checkbox" ${o.isimEkle?'checked':''} onchange="FOTO_CERCEVE_OTURUM.isimEkle=this.checked;">
+          <input type="checkbox" ${o.isimEkle?'checked':''} onchange="FOTO_CERCEVE_OTURUM.isimEkle=this.checked;render({scrollTop:false});">
           Fotoğrafın altına öğrenci adı ekle (havuzdan seçilebilir)
         </label>
       </div>
@@ -44874,9 +44924,9 @@ function renderFotoCerceveKurulum(){
   `;
 }
 
-function fotoCerceveDuzenHesapla(olcu){
+function fotoCerceveDuzenHesapla(olcu, yatay){
   const o = FOTO_CERCEVE_OTURUM;
-  const sayfaW = 21.0, sayfaH = 29.7; /* A4 cm */
+  const sayfaW = yatay ? 29.7 : 21.0, sayfaH = yatay ? 21.0 : 29.7; /* A4 cm */
   const kenar = o.kenarBoslukCm || 1;
   const gap = o.boslukCm || 0.4;
   const isimPay = o.isimEkle ? 0.7 : 0;
@@ -44892,13 +44942,13 @@ function fotoCerceveDuzenHesapla(olcu){
   const kolon = Math.max(1, Math.floor((kullanilabilirW + gap) / (hucreW + gap)));
   const satir = Math.max(1, Math.floor((kullanilabilirH + gap) / (hucreH + gap)));
   const sayfaBasina = Math.max(1, kolon * satir);
-  return { kolon, satir, sayfaBasina, w, h, hucreW, hucreH, kenar, gap, isimPay, sayfaW, sayfaH };
+  return { kolon, satir, sayfaBasina, w, h, hucreW, hucreH, kenar, gap, isimPay, sayfaW, sayfaH, alanW: kullanilabilirW, alanH: kullanilabilirH };
 }
 
 function renderFotoCerceveCalisma(){
   const o = FOTO_CERCEVE_OTURUM;
   const duzen = fotoCerceveDuzenHesapla();
-  const sayfaSayisi = o.fotograflar.length ? fotoCerceveSayfalar().sayfalar.length : 0;
+  const paket = o.fotograflar.length ? fotoCerceveSayfalar() : null, sayfaSayisi = paket ? paket.sayfalar.length : 0, adet = fotoCerceveAdet();
 
   const kartlar = o.fotograflar.map((f,i) => `
     <div class="foto-cerceve-kart" data-idx="${i}" style="width:max(${fotoCerceveKartOlcu(f, duzen).w}cm, 132px);max-width:100%;">
@@ -44938,8 +44988,8 @@ function renderFotoCerceveCalisma(){
     <div>
       <h1 class="panel-baslik">Fotoğraf Çerçeve Baskısı</h1>
       <p class="text-[13px] mt-1" style="color:var(--metin-soft);">
-        ${FOTO_SEKIL_AD[o.sekil] || o.sekil} · ${duzen.w}${o.kesim==='oranaUy'?'':'×'+duzen.h} cm · ${o.fotograflar.length} fotoğraf
-        · <b>${sayfaSayisi}</b> sayfa
+        ${FOTO_SEKIL_AD[o.sekil] || o.sekil} · ${duzen.w}${o.kesim==='oranaUy'?'':'×'+duzen.h} cm · ${o.fotograflar.length} fotoğraf${adet > 1 ? ' × ' + adet + ' adet' : ''}
+        · <b>${sayfaSayisi}</b> sayfa${paket ? (paket.d.sayfaW > paket.d.sayfaH ? ' (yatay)' : ' (dikey)') : ''}
         · <span id="foto-kirpma-ozet">${fotoCerceveOzetHtml()}</span>
         ${o.kirli ? ' · <span style="color:#B45309;font-weight:600;">yedeklenmedi</span>' : (o.sonYedekTarihi ? ' · yedeklendi' : '')}
       </p>
@@ -44953,6 +45003,7 @@ function renderFotoCerceveCalisma(){
   </div>
   ${fotoCerceveYedekUyariHtml()}
 
+  ${o.fotograflar.length ? `<div class="evrak-panel p-4 mb-4 flex flex-wrap gap-4">${fotoCerceveKagitHtml()}</div>` : ''}
   <div class="evrak-panel p-4 mb-4">
     ${fotoCerceveSinifHtml()}${fotoCerceveEksikHtml()}
     <label class="form-label">Fotoğraf seç (toplu)</label>
@@ -45200,17 +45251,17 @@ function fotoCerceveYazdir(){
     const sonSayfa = si === sayfalar.length - 1;
     return '<div class="evrak-sayfa foto-baski-sayfa" style="' +
       'padding:' + d.kenar + 'cm;box-sizing:border-box;' +
-      'width:210mm;min-height:297mm;max-height:297mm;overflow:hidden;' +
+      'width:' + d.sayfaW * 10 + 'mm;min-height:' + d.sayfaH * 10 + 'mm;max-height:' + d.sayfaH * 10 + 'mm;overflow:hidden;' +
       'page-break-after:' + (sonSayfa ? 'auto' : 'always') + ';' +
       'page-break-inside:avoid;break-after:' + (sonSayfa ? 'auto' : 'page') + ';">' +
-      '<div style="display:flex;flex-wrap:wrap;gap:' + d.gap + 'cm;align-content:flex-start;align-items:flex-start;">' +
+      '<div style="display:flex;flex-wrap:wrap;gap:' + d.gap + 'cm;align-content:flex-start;align-items:flex-start;max-width:' + (d.alanW + 0.02).toFixed(2) + 'cm;">' +
         hucreler +
       '</div>' +
     '</div>';
   }).join('');
 
   const stil = '<style>' +
-    '@page{size:A4 portrait;margin:0;}' +
+    '@page{size:A4 ' + (d.sayfaW > d.sayfaH ? 'landscape' : 'portrait') + ';margin:0;}' +
     '@media print{' +
       '.foto-baski-sayfa{page-break-after:always;page-break-inside:avoid;}' +
       '.foto-baski-sayfa:last-child{page-break-after:auto;}' +
@@ -45283,6 +45334,8 @@ function fotoCerceveYedekIndir(){
     boslukCm: o.boslukCm,
     kenarBoslukCm: o.kenarBoslukCm,
     isimEkle: o.isimEkle,
+    kagit: o.kagit,
+    adet: o.adet,
     kesim: o.kesim,
     cerceveCizgisi: o.cerceveCizgisi,
     zemin: o.zemin
@@ -45355,7 +45408,7 @@ function fotoCerceveYedekYukle(input){
       const o = FOTO_CERCEVE_OTURUM;
       (o.fotograflar||[]).forEach(function(f){ try{ URL.revokeObjectURL(f.url); }catch(e){} });
       if(ham.ayarlar && typeof ham.ayarlar==='object'){
-        ['sekil','genislikCm','yukseklikCm','oranKilidi','oran','boslukCm','kenarBoslukCm','isimEkle','kesim','cerceveCizgisi','zemin'].forEach(function(k){
+        ['sekil','genislikCm','yukseklikCm','oranKilidi','oran','boslukCm','kenarBoslukCm','isimEkle','kagit','adet','kesim','cerceveCizgisi','zemin'].forEach(function(k){
           if(ham.ayarlar[k] !== undefined) o[k] = ham.ayarlar[k];
         });
       }
