@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>ÖĞRETMEN ASİSTANI v2.6.9</title>
+<title>ÖĞRETMEN ASİSTANI v2.7.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comic+Neue:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet">
@@ -711,7 +711,7 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
         </div>
         <div class="flex-1 min-w-0">
           <div class="font-display font-semibold text-white text-[15.5px] leading-tight">Öğretmen Asistanı</div>
-          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.6.9</div>
+          <div class="text-[10px] mt-0.5" style="color:rgba(247,243,234,.55);" id="sidebar-surum">v2.7.0</div>
         </div>
         <button onclick="siteHaritasiAc()" class="p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Site Haritası"><i class="fa-solid fa-sitemap text-[15px]"></i></button><button type="button" onclick="turMenuAc()" class="tur-baslat-btn p-1.5 shrink-0" style="color:rgba(247,243,234,.55);" title="Tanıtımlar: programı ve modülleri adım adım tanıtır" aria-label="Tanıtımlar"><span style="font-size:16px;line-height:1;">🎓</span></button>
       </div>
@@ -804,10 +804,16 @@ button.bs-ad{ cursor:pointer; min-height:38px; }
 
 /* Depolama: sürüm değişince eski iskelet kalıntıları (eski checklist, eski
    şema alanları vb.) temizlenir; okul/öğretmen bilgisi ve öğrenci havuzu korunur. */
-const APP_VERSION = '2.6.9';
+const APP_VERSION = '2.7.0';
 /* Sürüm dizisi: 1.2.1, 1.2.2, 1.2.3 ... — her sürümde SURUM_NOTLARI güncellenir */
 const SURUM_GORUNTULEME_KEY = 'oa_surumPopupGosterim'; /* { version, count } */
 const SURUM_NOTLARI = {
+  '2.7.0': [
+    'Fotoğraf Çerçeve Baskısı tek sayfa oldu: fotoğraf yükleme, ayarlar, A4 önizleme ve yazdırma bir arada; ölçü, şekil, boşluk ya da adet değişince kâğıt anında yenilenir',
+    'Fotoğraf Çerçeve Baskısı: kâğıttaki fotoğrafa dokununca taşıma, yakınlaştırma, hizalama, döndürme, ad ve silme açılır; ekrandaki kâğıt neyse o basılır',
+    'Fotoğraf Çerçeve Baskısı: kâğıt kenarı 0,5 cm, çerçeve arası 0,2 cm oldu, boş yere yan çevrilmiş çerçeve sığdırılır (3,5 × 4,5 cm çerçeveden bir A4’e 21 yerine 31 tane)',
+    'Fotoğraf Çerçeve Baskısı: en ve boy 25 cm’ye kadar girilebilir; A4’e sığmayan ölçüde sığan en büyük ölçü önerilir'
+  ],
   '2.6.9': [
     'BEP ve ZEP Planı: özel yetenekli öğrenciler için ZEP sekmesi eklendi; öğrenme çıktıları yıllık plandan seçilip hızlandırma ya da zenginleştirme olarak işaretlenir, seviye sorularıyla öneri alınır',
     'ZEP: destek eğitim saatleri %40 üst sınıra göre sayılır, çıktılar tatiller çıkarılarak aylara dağıtılır; plan, BEP birimi tutanağı, ders izleme çizelgesi, değerlendirme formu ve veli rehberi yazdırılır, PDF ve Word olarak iner',
@@ -2130,7 +2136,7 @@ const MODUL_IPUCU = {
   'nobetCizelgesi': 'Öğrenci nöbet yerlerini dengeli dağıtır ve çizelge yazdırır.',
   'ihtiyacListesi': 'Okul öncesi ve 1–4. sınıf ihtiyaç listesi oluşturur; seçilen maddeleri yazdırırsınız.',
   'beslenmeListesi': 'Okul öncesi haftalık beslenme listesini tablo halinde hazırlar ve yazdırır.',
-  'fotoCerceve': 'Öğrenci fotoğraflarını ölçülü çerçevelere yerleştirip toplu baskı alır. Fotoğraflar tek tek ya da ZIP / RAR arşivinden eklenebilir.',
+  'fotoCerceve': 'Öğrenci fotoğraflarını ölçülü çerçevelere yerleştirip toplu baskı alır; A4 kâğıdı anında önizler, en az kâğıt harcayan yerleşimi bulur. Fotoğraflar tek tek ya da ZIP / RAR arşivinden eklenebilir.',
   'rozetBelge': 'Belirli gün ve haftalar, kulüpler ve motivasyon için rozet ve kokartlar; kitap kurdu, başarı, üstün başarı, teşekkür, ayın öğrencisi vb. belgeler; 48 e-Okul kulübü; örnekler düzenlenebilir; seçilen öğrencilere isimli toplu ya da karışık baskı, verilenler listesi.',
   'panoHazirlama': 'Pano için büyük harf ve sayı kartları üretir; resimli harf (tema motifleri ya da kendi görseliniz harf biçiminde), renkli ve boyama takımı, belirli gün ve haftalar için hazır panolar; 10, 100 gibi sayılar tek kartta kalır, ritmik sayma (2’şer, 5’er, 10’ar…) boş kartlı da hazırlanır; tema ve stil seçebilirsiniz.',
   'sinifGazetesi': 'Bir ya da iki sayfalık sınıf gazetesi hazırlar: manşet, kategorili haberler, fotoğraflar, köşeler ve kelime avı bulmacası; canlı önizleme ile yazdırır.',
@@ -7377,10 +7383,10 @@ function fotoCerceveSinifGetir(){
     const b = atob(u.split(',')[1]), d = new Uint8Array(b.length); for(let i = 0; i < b.length; i++) d[i] = b.charCodeAt(i);
     fotoCerceveKayitEkle(new Blob([d], { type:(u.match(/^data:([^;]+)/) || [])[1] || 'image/jpeg' }), ''); const k = F.fotograflar[F.fotograflar.length - 1]; k.ogrId = o.id; k.ad = o.adSoyad || ''; n++;
   });
-  F.eksik = yok; if(n) fotoCerceveEklemeBitti(); else render(); F.kirli = kirli; if(n) render(), setTimeout(fotoCerceveSuruklemeBagla, 60);
+  F.eksik = yok; F.kirli = kirli; fcCiz();
   bildirimGoster(n ? n + ' fotoğraf eklendi.' + (zaten ? ' ' + zaten + ' tanesi zaten vardı.' : '') : 'Bu sınıfın fotoğrafları zaten ekli.');
 }
-function fotoCerceveEksikHtml(){ const y = FOTO_CERCEVE_OTURUM.eksik || []; return y.length ? '<div class="text-[12.5px] mb-3 p-2.5 rounded-lg" style="background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;"><b>' + y.length + ' öğrencinin fotoğrafı yok:</b> ' + y.map(escapeHtml).join(', ') + '. İsterseniz aşağıdan elle ekleyin.</div>' : ''; }
+function fotoCerceveEksikHtml(){ const y = FOTO_CERCEVE_OTURUM.eksik || []; return y.length ? '<div class="text-[12.5px] mb-3 p-2.5 rounded-lg" style="background:#FFF7ED;border:1px solid #FDBA74;color:#7C2D12;"><b>' + y.length + ' öğrencinin fotoğrafı yok:</b> ' + y.map(escapeHtml).join(', ') + '. İsterseniz elle ekleyin.</div>' : ''; }
 
 /* ============================================================
    ÖĞRENCİ KİMLİK BİLGİLERİ — merkezî kaynak (v1.7.8)
@@ -44549,14 +44555,18 @@ function ihtiyacYazdir(){
    Oturumluk veri (state/localStorage/yedek DIŞI). Sayfa yenilenince sıfırlanır.
    ========================================================================== */
 const FOTO_CERCEVE_OTURUM = {
-  hazir: false,
+  hazir: true,       /* v2.7.0: ayrı ayar ekranı yok, her şey tek sayfada */
+  secili: -1,        /* düzenlenen fotoğraf */
+  sayfa: 0,          /* önizlenen kâğıt */
+  buyuk: false,
+  yanCevir: true,    /* boşluğa sığsın diye çerçeve kâğıtta yan çevrilebilir */
   sekil: 'yuvarlak', /* yuvarlak | elips | kare | dikdortgen */
   genislikCm: 3.5,
   yukseklikCm: 3.5,
   oranKilidi: true, /* en/boy oranını koru (yuvarlak/karede her zaman 1:1) */
   oran: 1, /* genislik/yukseklik — dikdörtgende kilit açıkken kullanılır */
-  boslukCm: 0.4,
-  kenarBoslukCm: 1.0,
+  boslukCm: 0.2,
+  kenarBoslukCm: 0.5,
   isimEkle: false,
   kagit: 'oto',      /* oto = en az kâğıt | dikey | yatay (v2.6.7) */
   adet: 1,           /* her fotoğraftan kaç adet basılacak */
@@ -44577,19 +44587,193 @@ function fotoCerceveKesiyor(){
   return FOTO_CERCEVE_OTURUM.kesim === 'kirp';
 }
 
-/** Bir fotoğrafın çerçeve ölçüsü (cm). 'oranaUy' modunda boy fotoğrafın oranından gelir. */
+/* ---------- v2.7.0: kâğıt yerleşimi ----------
+   Önizleme, baskı ve PDF aynı yerleşimi kullanır; ölçüler cm'dir.
+   Kare = { i, f, x, y, w, h, yan } — x, y kâğıdın sol üst köşesinden; yan = kâğıtta 90° çevrilmiş. */
+const FC_EN_BUYUK = 25;
+function fcSayi(v, vars){ v = parseFloat(String(v === undefined || v === null ? '' : v).replace(',', '.')); return isFinite(v) ? v : vars; }
+function fcCm(v){ return String(Math.round(v * 10) / 10).replace('.', ','); }
+function fotoCerceveDuzenHesapla(olcu, yatay){
+  const o = FOTO_CERCEVE_OTURUM, sayfaW = yatay ? 29.7 : 21.0, sayfaH = yatay ? 21.0 : 29.7; /* A4 cm */
+  const kenar = Math.min(3, Math.max(0.3, fcSayi(o.kenarBoslukCm, 0.5))), gap = Math.min(2, Math.max(0, fcSayi(o.boslukCm, 0.2))), isimPay = o.isimEkle ? 0.5 : 0;
+  let w = o.genislikCm || 3.5, h = (o.sekil === 'kare' || o.sekil === 'yuvarlak') ? w : (o.yukseklikCm || 4.5);
+  if(olcu){ w = olcu.w; h = olcu.h; }
+  return { w: w, h: h, kenar: kenar, gap: gap, isimPay: isimPay, sayfaW: sayfaW, sayfaH: sayfaH, alanW: sayfaW - 2 * kenar, alanH: sayfaH - 2 * kenar };
+}
+/** Bu ölçü izin verilen yönlerden birine sığmak için kaça küçülmeli? 1 = sığıyor */
+function fcSigmaOrani(w, h){
+  const o = FOTO_CERCEVE_OTURUM, d = fotoCerceveDuzenHesapla(), yan = o.yanCevir !== false, l = [];
+  if(o.kagit !== 'yatay' || yan) l.push([d.alanW, d.alanH]);
+  if(o.kagit !== 'dikey' || yan) l.push([d.alanH, d.alanW]);
+  return Math.min(1, Math.max.apply(null, l.map(function(a){ return Math.min(a[0] / w, (a[1] - d.isimPay) / h); })));
+}
+/** Bir fotoğrafın çerçeve ölçüsü (cm). 'oranaUy' modunda boy fotoğrafın oranından gelir, sığmazsa oranı bozulmadan küçülür. */
 function fotoCerceveKartOlcu(f, d){
-  const o = FOTO_CERCEVE_OTURUM;
-  d = d || fotoCerceveDuzenHesapla();
+  const o = FOTO_CERCEVE_OTURUM; d = d || fotoCerceveDuzenHesapla();
   /* «Döndür»: yalnız bu fotoğrafın çerçevesinde en ile boy yer değiştirir, fotoğraf dik kalır */
   if(o.kesim !== 'oranaUy') return f && f.dondur && fotoCerceveDonerMi() ? { w: d.h, h: d.w, oranli: false } : { w: d.w, h: d.h, oranli: false };
-  const w = d.w;
-  const dw = f && f.dogalW, dh = f && f.dogalH;
-  if(!(dw > 0 && dh > 0)) return { w: w, h: d.h, oranli: false };
-  const enBuyukH = Math.max(1, 29.7 - 2 * d.kenar - 0.3 - d.isimPay);
-  let h = w * (dh / dw);
-  h = Math.min(enBuyukH, Math.max(1, Math.round(h * 100) / 100));
-  return { w: w, h: h, oranli: true };
+  const dw = f && f.dogalW, dh = f && f.dogalH; if(!(dw > 0 && dh > 0)) return { w: d.w, h: d.h, oranli: false };
+  const h = d.w * dh / dw, s = fcSigmaOrani(d.w, h), y = function(v){ return Math.max(0.5, Math.floor(v * 100 + 1e-6) / 100); };
+  return { w: s < 1 ? y(d.w * s) : d.w, h: y(h * s), oranli: true };
+}
+function fcSay(L, x, g){ return Math.max(0, Math.floor((L + g + 1e-6) / (x + g))); }
+/** Aynı ölçülü çerçeveler için kâğıt düzenleri: düz ızgara ve (izin varsa) boşluğa yan çevrilmiş çerçeve sığdıranlar */
+function fcDesenler(d, w, h, yanOlur){
+  const W = d.alanW, H = d.alanH, g = d.gap, l = [], izgara = function(x, y, A, B, yan){ const a = yan ? h : w, b = yan ? w : h, k = fcSay(A, a, g), s = fcSay(B, b, g); return { x: x, y: y, k: k, s: s, a: a, b: b, yan: yan, n: k * s }; };
+  const ekle = function(p){ p = p.filter(function(q){ return q.n > 0; }); if(p.length) l.push({ p: p, n: p.reduce(function(t, q){ return t + q.n; }, 0), yan: p.reduce(function(t, q){ return t + (q.yan ? q.n : 0); }, 0) }); };
+  ekle([izgara(0, 0, W, H, false)]);
+  if(yanOlur && Math.abs(w - h) > 0.01){
+    ekle([izgara(0, 0, W, H, true)]);
+    [false, true].forEach(function(ilk){
+      const a = ilk ? h : w, b = ilk ? w : h, sm = fcSay(H, b, g), km = fcSay(W, a, g);
+      for(let s = 1; s <= sm; s++){ const y = s * (b + g); ekle([izgara(0, 0, W, y - g, ilk), izgara(0, y, W, H - y, !ilk)]); }
+      for(let k = 1; k <= km; k++){ const x = k * (a + g); ekle([izgara(0, 0, x - g, H, ilk), izgara(x, 0, W - x, H, !ilk)]); }
+    });
+  }
+  return l;
+}
+/** n çerçeveyi alan düzenlerden en az yan çevireni; hiçbiri almıyorsa en çok alanı seçer */
+function fcDesenSec(l, n){
+  const al = l.filter(function(x){ return x.n >= n; });
+  return (al.length ? al : l).reduce(function(e, x){ if(!e) return x; if(!al.length && x.n !== e.n) return x.n > e.n ? x : e; return x.yan < e.yan || (x.yan === e.yan && x.p.length < e.p.length) ? x : e; }, null);
+}
+function fcDesenYuva(ds, d){
+  const y = []; ds.p.forEach(function(q){ for(let s = 0; s < q.s; s++) for(let k = 0; k < q.k; k++) y.push({ x: q.x + k * (q.a + d.gap), y: q.y + s * (q.b + d.gap), w: q.a, h: q.b, yan: q.yan }); });
+  const mx = Math.max.apply(null, y.map(function(t){ return t.x + t.w; })), my = Math.max.apply(null, y.map(function(t){ return t.y + t.h; }));
+  const ox = d.kenar + (d.alanW - mx) / 2, oy = d.kenar + Math.min((d.alanH - my) / 2, 0.6); /* artan yer iki yana eşit bölünür */
+  y.forEach(function(t){ t.x += ox; t.y += oy; }); return y;
+}
+function fcTekBoy(ogeler, d, w, h, yanOlur){
+  const l = fcDesenler(d, w, h, yanOlur); if(!l.length) return null;
+  const sayfalar = []; let i = 0;
+  while(i < ogeler.length){
+    const ds = fcDesenSec(l, ogeler.length - i), yv = fcDesenYuva(ds, d);
+    sayfalar.push(yv.slice(0, ogeler.length - i).map(function(t, j){ return Object.assign({ i: ogeler[i + j].i, f: ogeler[i + j].f }, t); })); i += yv.length;
+  }
+  return sayfalar;
+}
+/* Farklı ölçülü çerçeveler: sırayla dizme + boş dikdörtgenlere yerleştirme denenir, en az sayfa tutan seçilir */
+function fcSirayla(ogeler, d){
+  const sayfalar = []; let s = [], x = 0, y = 0, sh = 0;
+  ogeler.forEach(function(q){
+    if(x > 0 && x + q.w > d.alanW + 1e-6){ x = 0; y += sh + d.gap; sh = 0; }
+    if(s.length && y + q.h > d.alanH + 1e-6){ sayfalar.push(s); s = []; x = 0; y = 0; sh = 0; }
+    s.push({ i: q.i, f: q.f, x: x, y: y, w: q.w, h: q.h, yan: false }); x += q.w + d.gap; sh = Math.max(sh, q.h);
+  });
+  if(s.length) sayfalar.push(s); return sayfalar;
+}
+function fcBosluga(ogeler, d, yanOlur){
+  const g = d.gap, W = d.alanW + g, H = d.alanH + g, kutular = [], e = 1e-6;
+  ogeler.slice().sort(function(a, b){ return Math.max(b.w, b.h) - Math.max(a.w, a.h) || b.w * b.h - a.w * a.h || a.sira - b.sira; }).forEach(function(q){
+    let en = null;
+    const dene = function(k, kn){ k.bos.forEach(function(r){ [false, true].forEach(function(yan){ if(yan && (!yanOlur || Math.abs(q.w - q.h) < 0.01)) return; const a = (yan ? q.h : q.w) + g, b = (yan ? q.w : q.h) + g; if(a > r.w + e || b > r.h + e) return;
+      const p = Math.min(r.w - a, r.h - b) + (yan ? 0.001 : 0); if(!en || kn < en.kn || (kn === en.kn && p < en.p - e)) en = { k: k, kn: kn, p: p, x: r.x, y: r.y, a: a, b: b, yan: yan }; }); }); };
+    for(let n = 0; n < kutular.length && !en; n++) dene(kutular[n], n);
+    if(!en){ const k = { bos: [{ x: 0, y: 0, w: W, h: H }], s: [] }; kutular.push(k); dene(k, kutular.length - 1); if(!en) en = { k: k, x: 0, y: 0, a: q.w + g, b: q.h + g, yan: false }; }
+    en.k.s.push({ i: q.i, f: q.f, sira: q.sira, x: en.x, y: en.y, w: en.a - g, h: en.b - g, yan: en.yan });
+    const yeni = []; en.k.bos.forEach(function(r){
+      if(en.x >= r.x + r.w - e || en.x + en.a <= r.x + e || en.y >= r.y + r.h - e || en.y + en.b <= r.y + e){ yeni.push(r); return; }
+      if(en.x > r.x + e) yeni.push({ x: r.x, y: r.y, w: en.x - r.x, h: r.h }); if(en.x + en.a < r.x + r.w - e) yeni.push({ x: en.x + en.a, y: r.y, w: r.x + r.w - en.x - en.a, h: r.h });
+      if(en.y > r.y + e) yeni.push({ x: r.x, y: r.y, w: r.w, h: en.y - r.y }); if(en.y + en.b < r.y + r.h - e) yeni.push({ x: r.x, y: en.y + en.b, w: r.w, h: r.y + r.h - en.y - en.b });
+    });
+    en.k.bos = yeni.filter(function(r, i){ return r.w > 0.9 && r.h > 0.9 && !yeni.some(function(t, j){ return i !== j && r.x >= t.x - e && r.y >= t.y - e && r.x + r.w <= t.x + t.w + e && r.y + r.h <= t.y + t.h + e && (j < i || r.w * r.h < t.w * t.h - e); }); });
+  });
+  return kutular.map(function(k){ return k.s; });
+}
+function fcKarisik(ogeler, d, yanOlur){
+  let aday = [fcSirayla(ogeler, d)]; const c = function(l){ return l.reduce(function(t, s){ return t + s.filter(function(k){ return k.yan; }).length; }, 0); };
+  if(ogeler.length <= 260 || (yanOlur && ogeler.some(function(q){ return q.w > d.alanW + 1e-6 || q.h > d.alanH + 1e-6; }))){ aday.push(fcBosluga(ogeler, d, false)); if(yanOlur) aday.push(fcBosluga(ogeler, d, true)); }
+  else aday.push(fcSirayla(ogeler.slice().sort(function(a, b){ return b.h - a.h || a.sira - b.sira; }), d));
+  aday = aday.filter(function(l){ return l.every(function(s){ return s.every(function(k){ return k.x + k.w <= d.alanW + 1e-4 && k.y + k.h <= d.alanH + 1e-4; }); }); });
+  const en = aday.reduce(function(e, l){ return !e || l.length < e.length || (l.length === e.length && c(l) < c(e)) ? l : e; }, null);
+  en.forEach(function(s){ const mx = Math.max.apply(null, s.map(function(k){ return k.x + k.w; })), ox = d.kenar + Math.max(0, (d.alanW - mx) / 2); s.forEach(function(k){ k.x += ox; k.y += d.kenar; }); });
+  return en;
+}
+/** Seçili ayarlarla bir yönün yerleşimi. Fotoğraf yokken kâğıdı dolduran örnek çerçeveler döner. */
+function fotoCerceveSayfaDagit(yatay){
+  const o = FOTO_CERCEVE_OTURUM, d = fotoCerceveDuzenHesapla(null, yatay), adet = fotoCerceveAdet(), yan = o.yanCevir !== false, l = o.fotograflar || [], ogeler = [];
+  l.forEach(function(f, i){ const k = fotoCerceveKartOlcu(f, d); for(let a = 0; a < adet; a++) ogeler.push({ i: i, f: f, w: k.w, h: k.h + d.isimPay, sira: ogeler.length }); });
+  const sig = function(w, h){ const e = 1e-6; return (w <= d.alanW + e && h <= d.alanH + e) || (yan && h <= d.alanW + e && w <= d.alanH + e); };
+  if(!l.length){ const ds = fcDesenSec(fcDesenler(d, d.w, d.h + d.isimPay, yan), 1e9); return { sayfalar: ds ? [fcDesenYuva(ds, d).map(function(t){ return Object.assign({ i: -1, f: null }, t); })] : [], d: d, sigar: !!ds, yan: ds ? ds.yan : 0, kapasite: ds ? ds.n : 0 }; }
+  const sigar = ogeler.every(function(q){ return sig(q.w, q.h); }), tek = ogeler.every(function(q){ return Math.abs(q.w - ogeler[0].w) < 0.005 && Math.abs(q.h - ogeler[0].h) < 0.005; });
+  if(!sigar) return { sayfalar: [], d: d, sigar: false, yan: 0 };
+  const s = tek ? fcTekBoy(ogeler, d, ogeler[0].w, ogeler[0].h, yan) : fcKarisik(ogeler, d, yan);
+  return { sayfalar: s, d: d, sigar: true, yan: s.reduce(function(t, x){ return t + x.filter(function(k){ return k.yan; }).length; }, 0) };
+}
+/** Dikey ve yatay A4'ü karşılaştırır. Otomatikte en az sayfa, eşitse en az yan çevirme, o da eşitse dikey kazanır. */
+function fotoCerceveKagitBilgi(){
+  const o = FOTO_CERCEVE_OTURUM, foto = (o.fotograflar || []).length > 0, dik = fotoCerceveSayfaDagit(false), yat = fotoCerceveSayfaDagit(true);
+  const puan = function(p){ return foto ? p.sayfalar.length : -p.kapasite; };
+  [dik, yat].forEach(function(p){ p.n = foto ? p.sayfalar.length : p.kapasite; });
+  let yatay = o.kagit === 'yatay';
+  if(o.kagit !== 'dikey' && o.kagit !== 'yatay') yatay = !dik.sigar ? yat.sigar : yat.sigar && (puan(yat) < puan(dik) || (puan(yat) === puan(dik) && yat.yan < dik.yan));
+  return { dik: dik, yat: yat, yatay: yatay, foto: foto, paket: yatay ? yat : dik };
+}
+function fotoCerceveSayfalar(){ return fotoCerceveKagitBilgi().paket; }
+
+/** Kâğıt önizlemesindeki bir çerçevenin HTML'i (konumlar kâğıdın yüzdesidir). Baskı ve PDF aynı yerleşimi fcSayfaCiz ile çizer. */
+function fcKareHtml(k, d, no){
+  const o = FOTO_CERCEVE_OTURUM, y = function(v){ return +v.toFixed(4) + '%'; }, kw = k.yan ? k.h : k.w, kh = k.yan ? k.w : k.h, ch = kh - d.isimPay, f = k.f;
+  const ic = f ? fotoCerceveKutu(f, kw, ch) : null, oval = fotoCerceveOvalMi(), cizgi = o.cerceveCizgisi !== false;
+  const maske = '<div class="fc-m" style="position:absolute;left:0;top:0;width:100%;height:' + y(ch / kh * 100) + ';border-radius:' + (oval ? '50%' : '2px') + ';overflow:hidden;box-sizing:border-box;background:' + (f ? o.zemin || '#ffffff' : '#EEF1F4') + ';' +
+    'border:1px ' + (cizgi ? 'solid #9aa0a6' : 'dashed #D5DADF') + ';">' + (f ? '<img src="' + f.url + '" alt="' + escapeHtml(f.ad || '') + '" style="' + fotoCerceveImgStil(f, ic) + '">' : '<span class="fc-no">' + no + '</span>') + '</div>';
+  let ad = '';
+  if(d.isimPay && f && f.ad){ const pt = Math.max(4.5, Math.min(8, kw * 28.35 / (String(f.ad).length * 0.64))); ad = '<div style="position:absolute;left:0;right:0;bottom:0;height:' + y((d.isimPay - 0.08) / kh * 100) + ';text-align:center;white-space:nowrap;overflow:hidden;color:#111;line-height:1.35;font-size:' + (pt * 0.03528 / d.sayfaW * 100).toFixed(3) + 'cqw' + ';">' + escapeHtml(f.ad) + '</div>'; }
+  const yer = 'position:absolute;left:' + y(k.x / d.sayfaW * 100) + ';top:' + y(k.y / d.sayfaH * 100) + ';width:' + y(k.w / d.sayfaW * 100) + ';height:' + y(k.h / d.sayfaH * 100) + ';';
+  const icerik = k.yan ? '<div style="position:absolute;left:50%;top:50%;width:' + y(kw / k.w * 100) + ';height:' + y(kh / k.h * 100) + ';transform:translate(-50%,-50%) rotate(90deg);">' + maske + ad + '</div>' : maske + ad;
+  return f ? '<button type="button" class="fc-k' + (o.secili === k.i ? ' on' : '') + '" data-i="' + k.i + '"' + (k.yan ? ' data-yan="1"' : '') + ' aria-label="' + (k.i + 1) + '. fotoğraf' + (f.ad ? ', ' + escapeHtml(f.ad) : '') + ': düzenle" style="' + yer + '">' + icerik + '</button>' : '<div style="' + yer + '">' + icerik + '</div>';
+}
+function fotoCerceveYazdir(){
+  const o = FOTO_CERCEVE_OTURUM;
+  if(!o.fotograflar.length){ bildirimGoster('Önce fotoğraf ekleyin.', true); return; }
+  const p = fotoCerceveSayfalar(), d = p.d;
+  if(!p.sigar || !p.sayfalar.length){ bildirimGoster('Bu ölçü A4 kâğıda sığmıyor. Önerilen ölçüyü seçin.', true); return; }
+  if(fcPdf._mesgul) return; fcPdf._mesgul = true; bildirimGoster('Baskı hazırlanıyor…');
+  fcSayfaResimleri(p).then(function(l){
+    /* Her kâğıt tek resimdir: yan duran çerçeveler sayfa sonunda bölünmez, ekrandaki kâğıt neyse o basılır */
+    (fotoCerceveYazdir._eski || []).forEach(function(u){ URL.revokeObjectURL(u); });
+    const son = l.length - 1, u = fotoCerceveYazdir._eski = l.map(function(s){ return URL.createObjectURL(s.blob); });
+    portalPrint('<style>@page{size:A4 ' + (d.sayfaW > d.sayfaH ? 'landscape' : 'portrait') + ';margin:0;}</style>' + u.map(function(a, i){ return '<div class="evrak-sayfa foto-baski-sayfa" style="padding:0;margin:0;line-height:0;overflow:hidden;width:' + d.sayfaW * 10 + 'mm;page-break-after:' + (i === son ? 'auto' : 'always') + ';break-after:' + (i === son ? 'auto' : 'page') + ';"><img src="' + a + '" alt="" style="display:block;max-width:none;width:' + d.sayfaW * 10 + 'mm;height:' + (d.sayfaH * 10 - 0.4) + 'mm;object-fit:cover;object-position:top;"></div>'; }).join(''));
+  }).catch(function(e){ console.error(e); bildirimGoster('Baskı hazırlanamadı.', true); }).then(function(){ fcPdf._mesgul = false; });
+}
+/** Kâğıtların 300 dpi resimleri: [{ blob, pw, ph }] — baskı ve PDF bunu kullanır */
+async function fcSayfaResimleri(p){
+  const resim = [], l = []; for(const f of FOTO_CERCEVE_OTURUM.fotograflar) resim.push(await fcResim(f.url));
+  for(const s of p.sayfalar){ const c = await fcSayfaCiz(s, p.d, resim, 300), b = await new Promise(function(r){ c.toBlob(r, 'image/jpeg', 0.94); }); if(!b) throw new Error('resim'); l.push({ blob: b, pw: c.width, ph: c.height }); c.width = c.height = 1; }
+  return l;
+}
+/* ---- PDF: sayfalar 300 dpi çizilir, internet gerekmez ---- */
+function fcResim(url){ return new Promise(function(r, j){ const i = new Image(); i.onload = function(){ r(i); }; i.onerror = j; i.src = url; }); }
+async function fcSayfaCiz(s, d, resim, dpi){
+  const o = FOTO_CERCEVE_OTURUM, P = dpi / 2.54, c = document.createElement('canvas'); c.width = Math.round(d.sayfaW * P); c.height = Math.round(d.sayfaH * P);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingQuality = 'high'; const oval = fotoCerceveOvalMi();
+  s.forEach(function(k){
+    const w = (k.yan ? k.h : k.w) * P, H = (k.yan ? k.w : k.h) * P, h = H - d.isimPay * P, q = fotoCerceveKutu(k.f, w / P, h / P), yol = function(){ x.beginPath(); if(oval) x.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 7); else x.rect(0, 0, w, h); };
+    x.save(); x.translate((k.x + k.w / 2) * P, (k.y + k.h / 2) * P); if(k.yan) x.rotate(Math.PI / 2); x.translate(-w / 2, -H / 2);
+    x.save(); yol(); x.clip(); x.fillStyle = o.zemin || '#fff'; x.fillRect(0, 0, w, h); x.drawImage(resim[k.i], q.sol * w, q.ust * h, q.W * w, q.H * h);
+    if(o.cerceveCizgisi !== false){ yol(); x.lineWidth = 0.05 * P; x.strokeStyle = '#9aa0a6'; x.stroke(); } x.restore();
+    if(d.isimPay && k.f.ad){ const pt = Math.max(4.5, Math.min(8, k.f ? (w / P) * 28.35 / (String(k.f.ad).length * 0.64) : 8)); x.fillStyle = '#111'; x.textAlign = 'center'; x.textBaseline = 'top'; x.font = (pt / 72 * dpi) + 'px "Noto Sans", Inter, Arial, sans-serif'; x.fillText(k.f.ad, w / 2, h + 0.1 * P, w); }
+    x.restore();
+  });
+  return c;
+}
+function fcPdfYaz(sayfalar){ /* sayfalar: [{ veri: Uint8Array (JPEG), pw, ph, W, H (pt) }] */
+  const enc = new TextEncoder(), par = [], yer = []; let boy = 0; const yaz = function(v){ const b = typeof v === 'string' ? enc.encode(v) : v; par.push(b); boy += b.length; }, nesne = function(n, t, v){ yer[n] = boy; yaz(n + ' 0 obj\n' + t); if(v){ yaz('\nstream\n'); yaz(v); yaz('\nendstream'); } yaz('\nendobj\n'); };
+  yaz('%PDF-1.4\n'); nesne(1, '<</Type/Catalog/Pages 2 0 R>>'); nesne(2, '<</Type/Pages/Count ' + sayfalar.length + '/Kids[' + sayfalar.map(function(_, i){ return (3 + i * 3) + ' 0 R'; }).join(' ') + ']>>');
+  sayfalar.forEach(function(s, i){ const n = 3 + i * 3, ic = enc.encode('q ' + s.W + ' 0 0 ' + s.H + ' 0 0 cm /I Do Q');
+    nesne(n, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + s.W + ' ' + s.H + ']/Resources<</XObject<</I ' + (n + 2) + ' 0 R>>>>/Contents ' + (n + 1) + ' 0 R>>'); nesne(n + 1, '<</Length ' + ic.length + '>>', ic);
+    nesne(n + 2, '<</Type/XObject/Subtype/Image/Width ' + s.pw + '/Height ' + s.ph + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + s.veri.length + '>>', s.veri); });
+  const x = boy; yaz('xref\n0 ' + yer.length + '\n0000000000 65535 f \n' + yer.slice(1).map(function(v){ return String(v).padStart(10, '0') + ' 00000 n \n'; }).join('') + 'trailer\n<</Size ' + yer.length + '/Root 1 0 R>>\nstartxref\n' + x + '\n%%EOF');
+  return new Blob(par, { type: 'application/pdf' });
+}
+async function fcPdf(){
+  const o = FOTO_CERCEVE_OTURUM, p = fotoCerceveSayfalar(), d = p.d; if(!o.fotograflar.length || !p.sigar || fcPdf._mesgul) return;
+  fcPdf._mesgul = true; bildirimGoster('PDF hazırlanıyor…');
+  try{
+    const l = []; for(const s of await fcSayfaResimleri(p)) l.push({ veri: new Uint8Array(await s.blob.arrayBuffer()), pw: s.pw, ph: s.ph, W: +(d.sayfaW / 2.54 * 72).toFixed(2), H: +(d.sayfaH / 2.54 * 72).toFixed(2) });
+    const ad = 'Fotoğraf Çerçeve - ' + bugunISO() + '.pdf'; dosyaIndirBlob(fcPdfYaz(l), ad); bildirimGoster('PDF indirildi: ' + ad);
+  }catch(e){ console.error(e); bildirimGoster('PDF hazırlanamadı. Yazdır menüsünden «PDF olarak kaydet» deneyin.', true); }
+  fcPdf._mesgul = false;
 }
 
 /** Tek tek döndürme yalnız eni boyundan farklı, sabit ölçülü çerçevede anlamlıdır */
@@ -44601,7 +44785,7 @@ function fotoCerceveDondur(i){
   const f = FOTO_CERCEVE_OTURUM.fotograflar[i]; if(!f) return;
   f.dondur = !f.dondur; fotoCerceveKonumBaslangic(f);
   FOTO_CERCEVE_OTURUM.kirli = true;
-  render({ scrollTop:false }); setTimeout(fotoCerceveSuruklemeBagla, 50);
+  fcCiz();
 }
 /** Elips yönü: dik (boy uzun) / yatay (en uzun) */
 function fotoCerceveYon(yatay){
@@ -44610,90 +44794,12 @@ function fotoCerceveYon(yatay){
 }
 function fotoCerceveOlcuSec(w, h){
   const o = FOTO_CERCEVE_OTURUM;
-  o.genislikCm = Math.min(12, w); o.yukseklikCm = Math.min(15, h); o.oran = o.genislikCm / o.yukseklikCm;
-  (o.fotograflar || []).forEach(fotoCerceveKonumBaslangic); o.kirli = true;
-  render({ scrollTop:false });
+  o.genislikCm = Math.min(FC_EN_BUYUK, w); o.yukseklikCm = Math.min(FC_EN_BUYUK, h); o.oran = o.genislikCm / o.yukseklikCm;
+  (o.fotograflar || []).forEach(fotoCerceveKonumBaslangic); fcKirli();
+  fcCiz();
 }
 /** Her fotoğraftan basılacak adet (1–50) */
 function fotoCerceveAdet(){ return Math.min(50, Math.max(1, parseInt(FOTO_CERCEVE_OTURUM.adet, 10) || 1)); }
-/** Dikey ve yatay A4'ü karşılaştırır, kullanılacak yönü verir. Otomatikte en az sayfa kazanır, eşitlikte dikey kalır. */
-function fotoCerceveKagitBilgi(olcu){
-  const o = FOTO_CERCEVE_OTURUM, foto = !olcu && (o.fotograflar || []).length > 0;
-  const bak = function(yatay){
-    if(foto){ const p = fotoCerceveSayfaDagit(yatay); return { sigar: p.sigar, n: p.sayfalar.length, paket: p }; }
-    const d = fotoCerceveDuzenHesapla(olcu, yatay);
-    return { sigar: d.w <= d.alanW + 0.001 && d.hucreH <= d.alanH + 0.001, n: (!olcu && o.kesim === 'oranaUy') ? 0 : d.sayfaBasina };
-  };
-  const dik = bak(false), yat = bak(true);
-  let yatay = o.kagit === 'yatay' || (o.kagit !== 'dikey' && (foto ? yat.n < dik.n : yat.n > dik.n));
-  if(yatay && !yat.sigar) yatay = false;                                              /* çerçeve yatay kâğıda sığmıyor */
-  else if(!yatay && !dik.sigar && yat.sigar && o.kagit !== 'dikey') yatay = true;
-  return { dik: dik, yat: yat, yatay: yatay, foto: foto };
-}
-function fotoCerceveSayfalar(){ const b = fotoCerceveKagitBilgi(); return (b.yatay ? b.yat : b.dik).paket || fotoCerceveSayfaDagit(b.yatay); }
-function fotoCerceveKagitSec(k){ FOTO_CERCEVE_OTURUM.kagit = k; render({ scrollTop:false }); }
-function fotoCerceveAdetSec(n){ FOTO_CERCEVE_OTURUM.adet = n; FOTO_CERCEVE_OTURUM.adet = fotoCerceveAdet(); render({ scrollTop:false }); }
-/** Kâğıt yönü + adet seçimi (ayar ve çalışma ekranında ortak) */
-function fotoCerceveKagitHtml(){
-  const o = FOTO_CERCEVE_OTURUM, b = fotoCerceveKagitBilgi(), n = fotoCerceveAdet(), sec = o.kagit === 'dikey' || o.kagit === 'yatay' ? o.kagit : 'oto';
-  const say = function(x){ return !x.sigar ? ' · sığmaz' : !x.n ? '' : b.foto ? ' · ' + x.n + ' sayfa' : ' · sayfada ' + x.n; };
-  const sim = function(w, hh){ return '<span style="display:inline-block;width:' + w + 'px;height:' + hh + 'px;border:1.5px solid currentColor;border-radius:2px;vertical-align:-2px;margin-right:5px;"></span>'; };
-  const dug = function(k, ic, kapali){ return '<button type="button" class="btn-' + (sec === k ? 'vurgu' : 'secondary') + ' text-[12px]" aria-pressed="' + (sec === k) + '" onclick="fotoCerceveKagitSec(\'' + k + '\')"' + (kapali ? ' disabled' : '') + '>' + ic + '</button>'; };
-  const fark = b.foto && b.dik.sigar && b.yat.sigar ? Math.abs(b.dik.n - b.yat.n) : 0, azYatay = b.yat.n < b.dik.n;
-  let not = 'Baskı: <b>' + (b.yatay ? 'yatay' : 'dikey') + ' A4</b>';
-  if(fark) not += (azYatay === b.yatay) ? ' · <span style="color:#2E7D32;font-weight:600;">' + (b.yatay ? 'dikeye' : 'yataya') + ' göre ' + fark + ' sayfa az</span>'
-                                       : ' · <span style="color:#B45309;font-weight:600;">' + (b.yatay ? 'dikey' : 'yatay') + ' seçilirse ' + fark + ' sayfa azalır</span>';
-  if(sec === 'yatay' && !b.yatay) not += ' · <span style="color:#B45309;font-weight:600;">çerçeve yatay kâğıda sığmadığı için dikey basılır</span>';
-  return '<div><label class="form-label">Kâğıt yönü</label><div class="flex flex-wrap gap-2">' +
-      dug('oto', '<i class="fa-solid fa-leaf" style="margin-right:4px;"></i>Otomatik (en az kâğıt)') +
-      dug('dikey', sim(10, 14) + 'Dikey' + say(b.dik)) + dug('yatay', sim(14, 10) + 'Yatay' + say(b.yat), !b.yat.sigar && sec !== 'yatay') +
-    '</div><p class="text-[11.5px] mt-1" style="color:var(--metin-soft);">' + not + '</p></div>' +
-    '<div><label class="form-label" for="foto-adet">Her fotoğraftan kaç adet?</label><div style="display:flex;align-items:center;gap:6px;">' +
-      '<button type="button" class="btn-secondary" aria-label="Azalt" style="min-width:40px;justify-content:center;" onclick="fotoCerceveAdetSec(' + (n - 1) + ')"' + (n <= 1 ? ' disabled' : '') + '>−</button>' +
-      '<input type="number" id="foto-adet" min="1" max="50" step="1" inputmode="numeric" class="form-input" style="width:64px;text-align:center;" value="' + n + '" onchange="fotoCerceveAdetSec(this.value)">' +
-      '<button type="button" class="btn-secondary" aria-label="Artır" style="min-width:40px;justify-content:center;" onclick="fotoCerceveAdetSec(' + (n + 1) + ')"' + (n >= 50 ? ' disabled' : '') + '>+</button>' +
-    '</div></div>';
-}
-/** Değişken yükseklikli kartları seçilen yöndeki A4 sayfalarına taşırmadan dağıtır. */
-function fotoCerceveSayfaDagit(yatay){
-  const o = FOTO_CERCEVE_OTURUM;
-  const d = fotoCerceveDuzenHesapla(null, yatay), adet = fotoCerceveAdet();
-  let sigar = true;
-  const maxW = Math.max(1, d.alanW);
-  const maxH = Math.max(1, d.alanH);
-  const sayfalar = [];
-  let sayfa = [], sayfaH = 0, satir = [], satirW = 0, satirH = 0;
-
-  const satirKapat = function(){
-    if(!satir.length) return;
-    const ek = (sayfaH > 0 ? d.gap : 0) + satirH;
-    if(sayfaH > 0 && sayfaH + ek > maxH + 0.001){
-      sayfalar.push(sayfa);
-      sayfa = satir.slice();
-      sayfaH = satirH;
-    } else {
-      sayfa = sayfa.concat(satir);
-      sayfaH += ek;
-    }
-    satir = []; satirW = 0; satirH = 0;
-  };
-
-  (o.fotograflar || []).forEach(function(f, i){
-    const k = fotoCerceveKartOlcu(f, d);
-    const hucreH = k.h + d.isimPay;
-    if(k.w > maxW + 0.001 || hucreH > maxH + 0.001) sigar = false;
-    for(let a = 0; a < adet; a++){
-      if(satirW > 0 && satirW + d.gap + k.w > maxW + 0.001) satirKapat();
-      satirW += (satirW > 0 ? d.gap : 0) + k.w;
-      satir.push({ i: i, f: f, w: k.w, h: k.h });
-      satirH = Math.max(satirH, hucreH);
-    }
-  });
-  satirKapat();
-  if(sayfa.length) sayfalar.push(sayfa);
-  return { sayfalar: sayfalar, d: d, sigar: sigar };
-}
-
 /** Fotoğrafın çerçevedeki kutusu (çerçevenin oranı olarak).
  *  v2.5.1: Fotoğraf kendi oranında, KIRPILMADAN yerleştirilir; kırpmayı yalnızca çerçeve maskesi yapar.
  *  konumX / konumY 0–1: 0 = sol/üst kenar, 0.5 = orta, 1 = sağ/alt kenar.
@@ -44749,23 +44855,6 @@ function fotoCerceveImgStil(f, k){
     'object-fit:' + (k.hazir ? 'fill' : (kesiyor ? 'cover' : 'contain')) + ';';
 }
 
-/** Çerçeve içindeki görsel kutusunun HTML'i — önizleme ve baskı aynı kodu kullanır. */
-function fotoCerceveGorselHtml(f, i, w, h, onizleme){
-  const o = FOTO_CERCEVE_OTURUM;
-  const yuvarlak = fotoCerceveOvalMi();
-  const cizgi = (o.cerceveCizgisi !== false);
-  const k = fotoCerceveKutu(f, w, h);
-  return '<div class="' + (onizleme ? 'foto-cerceve-maske' : 'foto-baski-maske') + '"' + (onizleme ? ' data-idx="' + i + '"' : '') +
-    ' style="width:' + w + 'cm;height:' + h + 'cm;border-radius:' + (yuvarlak ? '50%' : '4px') +
-    ';overflow:hidden;position:relative;box-sizing:border-box;margin:0 auto;background:' + (o.zemin || '#ffffff') +
-    (onizleme ? ';border:1px solid #bbb;cursor:' + (k.tasinir ? 'grab' : 'default') + ';touch-action:' + (k.tasinir ? 'none' : 'auto')
-              : (cizgi ? ';border:0.25mm solid #9aa0a6' : '')) +
-    ';page-break-inside:avoid;break-inside:avoid;">' +
-    '<img src="' + f.url + '" alt=""' + (onizleme ? ' draggable="false" onload="fotoCerceveBoyutYakala(' + i + ', this)"' : '') +
-    ' style="' + fotoCerceveImgStil(f, k) + '">' +
-    '</div>';
-}
-
 /** Fotoğrafın gerçek piksel ölçüsünü yakalar (bütün yerleşim hesapları buna dayanır). */
 function fotoCerceveBoyutYakala(i, img){
   const f = FOTO_CERCEVE_OTURUM.fotograflar[i];
@@ -44778,7 +44867,7 @@ function fotoCerceveBoyutYakala(i, img){
 function fotoCerceveYenileBekle(){
   clearTimeout(window.__fotoBoyutZaman);
   window.__fotoBoyutZaman = setTimeout(function(){
-    if(state.aktifModul === 'fotoCerceve') render({ scrollTop:false });
+    fcCiz();
   }, 120);
 }
 
@@ -44794,7 +44883,7 @@ function fotoCerceveKonumBaslangic(f){
 function fotoCerceveSifirla(){
   (FOTO_CERCEVE_OTURUM.fotograflar||[]).forEach(f => { try{ URL.revokeObjectURL(f.url); }catch(e){} });
   FOTO_CERCEVE_OTURUM.fotograflar = [];
-  FOTO_CERCEVE_OTURUM.hazir = false;
+  FOTO_CERCEVE_OTURUM.secili = -1;
 }
 
 /** Şekle göre en-boy oranını uygular. oranKilidi kapalıysa dikdörtgende serbest bırakır. */
@@ -44818,8 +44907,10 @@ function fotoCerceveOranUygula(kaynak){
   } else {
     o.oran = w / h;
   }
-  o.genislikCm = Math.min(12, Math.max(1, Math.round(w * 10) / 10));
-  o.yukseklikCm = Math.min(15, Math.max(1, Math.round(h * 10) / 10));
+  /* sınırı aşan kenar oranı bozmadan küçülür */
+  const kucul = Math.min(1, FC_EN_BUYUK / w, FC_EN_BUYUK / h); if(kucul < 1){ w *= kucul; h *= kucul; }
+  o.genislikCm = Math.min(FC_EN_BUYUK, Math.max(1, Math.round(w * 10) / 10));
+  o.yukseklikCm = Math.min(FC_EN_BUYUK, Math.max(1, Math.round(h * 10) / 10));
 }
 
 /** Yerleşim modunu değiştirir; konumlar yeni yerleşime göre baştan ayarlanır. */
@@ -44827,9 +44918,8 @@ function fotoCerceveKesimSec(mod){
   const o = FOTO_CERCEVE_OTURUM;
   o.kesim = (mod === 'kirp' || mod === 'oranaUy') ? mod : 'sigdir';
   (o.fotograflar || []).forEach(fotoCerceveKonumBaslangic);
-  o.kirli = true;
-  render();
-  setTimeout(function(){ try{ fotoCerceveSuruklemeBagla(); }catch(e){} }, 40);
+  fcKirli();
+  fcCiz();
 }
 
 function fotoCerceveSekilSec(sekil){
@@ -44849,16 +44939,9 @@ function fotoCerceveSekilSec(sekil){
     }
   }
   fotoCerceveOranUygula('genislik');
-  render();
+  fcKirli(); fcCiz();
 }
 
-function fotoCerceveOlcuDegistir(alan, deger){
-  const o = FOTO_CERCEVE_OTURUM;
-  const v = Math.max(1, parseFloat(deger) || (alan === 'genislikCm' ? 3.5 : 4.5));
-  o[alan] = v;
-  fotoCerceveOranUygula(alan === 'yukseklikCm' ? 'yukseklik' : 'genislik');
-  render();
-}
 
 
 /* ==========================================================================
@@ -45435,240 +45518,147 @@ function fotoArsivCiz(){
 }
 
 
+/* ---------- v2.7.0: tek sayfa ekran ---------- */
 function renderFotoCerceve(){
-  const o = FOTO_CERCEVE_OTURUM;
-  if(!o.hazir) return renderFotoCerceveKurulum();
-  return renderFotoCerceveCalisma();
+  return '<div id="fc-kok">' + fcStil() + '<h1 class="panel-baslik">Fotoğraf Çerçeve Baskısı</h1><div class="fc-duzen"><div class="fc-sag" id="fc-sag">' + fcKagitHtml() + '</div><div class="fc-sol"><div id="fc-foto">' + fcFotoHtml() + '</div><div id="fc-ayar">' + fcAyarHtml() + '</div><div id="fc-yedek">' + fotoCerceveYedekUyariHtml() + '</div><div id="fc-duz">' + fcDuzenleHtml() + '</div></div></div></div>';
 }
-
-function renderFotoCerceveKurulum(){
-  const o = FOTO_CERCEVE_OTURUM;
-  return `
-  <div class="mb-6">
-    <h1 class="panel-baslik">Fotoğraf Çerçeve Baskısı</h1>
-    ${ipucu('<b>İpucu:</b> Çerçeve boyutunu cm cinsinden ayarlayın. Varsayılan ayarda fotoğraflar <b>hiçbir yerden kesilmez</b>. Bu modülün yedeğini ayrı alın; genel yedek fotoğrafları kapsamaz.')}
-    ${(fotoCerceveOvalMi()&&o.kesim==='sigdir')?ipucu('<b>Not:</b> '+FOTO_SEKIL_AD[o.sekil]+' çerçevede fotoğrafın köşelerinin kesilmemesi için fotoğraf çerçevenin içine tam sığdırılır; bu yüzden biraz küçük görünür. Fotoğrafın daha büyük görünmesini istiyorsanız <b>Kare</b> veya <b>Dikdörtgen</b> şeklini seçin.'):''}
-    <p class="text-[13.5px] mt-1 mb-3" style="color:var(--metin-soft);">
-      Toplu fotoğrafı yuvarlak, elips, kare veya dikdörtgen çerçeveye yerleştirip A4 yazdırın.
-    </p>
-    ${fotoCerceveYedekUyariHtml()}
-  </div>
-  <div class="evrak-panel p-5 max-w-xl">
-    <div class="bolum-baslik mb-3">Başlamadan önce ayarlar</div>
-    <div class="grid sm:grid-cols-2 gap-3 mb-3">
-      <div class="sm:col-span-2">
-        <label class="form-label">Çerçeve şekli</label>
-        <div class="flex flex-wrap gap-2">
-          ${[['yuvarlak','Yuvarlak (1:1)'],['elips','Elips (oval)'],['kare','Kare (1:1)'],['dikdortgen','Dikdörtgen']].map(([v,l])=>`
-            <button type="button" class="btn-${o.sekil===v?'vurgu':'secondary'} text-[12px]" onclick="fotoCerceveSekilSec('${v}')">${l}</button>
-          `).join('')}
-        </div>
-      </div>
-      ${o.sekil==='elips' ? (() => { const yat = o.genislikCm > o.yukseklikCm; return `
-      <div class="sm:col-span-2">
-        <label class="form-label">Elipsin yönü</label>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" class="btn-${yat?'secondary':'vurgu'} text-[12px]" onclick="fotoCerceveYon(false)"><span style="display:inline-block;width:9px;height:13px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-2px;margin-right:5px;"></span>Dik</button>
-          <button type="button" class="btn-${yat?'vurgu':'secondary'} text-[12px]" onclick="fotoCerceveYon(true)"><span style="display:inline-block;width:14px;height:9px;border:1.5px solid currentColor;border-radius:50%;vertical-align:-1px;margin-right:5px;"></span>Yatay</button>
-        </div>
-      </div>
-      <div class="sm:col-span-2">
-        <label class="form-label">Hazır ölçüler (cm)</label>
-        <div class="flex flex-wrap gap-2">
-          ${[[3.5,4.5],[5,7],[9,12]].map(([a,b])=>{ const w = yat?b:a, h = yat?a:b, kb = fotoCerceveKagitBilgi({w:w,h:h}), d = fotoCerceveDuzenHesapla({w:w,h:h}, kb.yatay); return `<button type="button" class="btn-${o.genislikCm===w&&o.yukseklikCm===h?'vurgu':'secondary'} text-[12px]" onclick="fotoCerceveOlcuSec(${w},${h})">${String(w).replace('.',',')} × ${String(h).replace('.',',')} <span style="opacity:.75;">· sayfada ${d.sayfaBasina}</span></button>`; }).join('')}
-        </div>
-      </div>`; })() : ''}
-      <div>
-        <label class="form-label">Genişlik / En (cm)</label>
-        <input type="number" min="1" max="12" step="0.1" class="form-input" value="${o.genislikCm}"
-          onchange="fotoCerceveOlcuDegistir('genislikCm', this.value)">
-      </div>
-      <div>
-        <label class="form-label">Yükseklik / Boy (cm)</label>
-        <input type="number" min="1" max="15" step="0.1" class="form-input" value="${o.yukseklikCm}"
-          ${(o.sekil==='kare'||o.sekil==='yuvarlak')?'disabled title="Yuvarlak/karede en = boy"':''}
-          onchange="fotoCerceveOlcuDegistir('yukseklikCm', this.value)">
-      </div>
-      <div class="sm:col-span-2">
-        <label class="flex items-center gap-2 text-[13px] cursor-pointer">
-          <input type="checkbox" ${o.oranKilidi?'checked':''}
-            onchange="FOTO_CERCEVE_OTURUM.oranKilidi=this.checked;if(this.checked){const o=FOTO_CERCEVE_OTURUM;o.oran=(o.genislikCm||3.5)/(o.yukseklikCm||4.5);fotoCerceveOranUygula('genislik');}render();">
-          <span><b>Oranı koru</b> — en değişince boy (veya boy değişince en) otomatik ayarlansın
-            ${o.sekil==='yuvarlak'||o.sekil==='kare'
-              ? '<span style="color:var(--metin-soft);"> (yuvarlak/karede her zaman 1:1)</span>'
-              : (o.oranKilidi ? ' <span style="color:var(--metin-soft);">(oran ≈ '+(Math.round((o.oran||1)*100)/100)+')</span>' : '')}
-          </span>
-        </label>
-        <p class="text-[11.5px] mt-1" style="color:var(--metin-soft);">İsteğe bağlıdır. Kapalıyken dikdörtgende ve elipste en ve boy bağımsız girilebilir; açıkken seçtiğiniz oran korunur.</p>
-      </div>
-      <div>
-        <label class="form-label">Çerçeveler arası boşluk (cm)</label>
-        <input type="number" min="0.1" max="2" step="0.1" class="form-input" value="${o.boslukCm}"
-          onchange="FOTO_CERCEVE_OTURUM.boslukCm=Math.max(0.1,parseFloat(this.value)||0.4);render({scrollTop:false});">
-      </div>
-      <div>
-        <label class="form-label">Sayfa kenar boşluğu (cm)</label>
-        <input type="number" min="0.5" max="3" step="0.1" class="form-input" value="${o.kenarBoslukCm}"
-          onchange="FOTO_CERCEVE_OTURUM.kenarBoslukCm=Math.max(0.5,parseFloat(this.value)||1);render({scrollTop:false});">
-      </div>
-      <div class="sm:col-span-2 flex flex-wrap gap-4">${fotoCerceveKagitHtml()}</div>
-      <div class="sm:col-span-2">
-        <label class="form-label">Fotoğrafın çerçeveye yerleşimi</label>
-        <div class="flex flex-col gap-2">
-          ${[
-            ['sigdir','Hiç kesme — fotoğrafın tamamı görünsün','Çerçeve girdiğiniz ölçüde kalır; fotoğraf tam sığdırılır, artan yerler zemin rengiyle dolar. Siz yakınlaştırmadıkça ya da taşımadıkça kırpılmaz.'],
-            ['oranaUy','Çerçeve fotoğrafın oranına uysun','En sabit kalır, boy her fotoğrafın kendi oranından hesaplanır. Ne kesme olur ne de boşluk; kareler farklı yükseklikte olabilir.'],
-            ['kirp','Çerçeveyi doldur (kırpar)','Tüm kareler birebir aynı ölçüde olur ama fotoğrafın taşan kısmı kesilir. Baş kesilmesin diye üstten hizalanır; sürükleyerek değiştirebilirsiniz.']
-          ].map(([v,l,aciklama])=>`
-            <label class="flex items-start gap-2 text-[13px] cursor-pointer p-2 rounded-lg"
-              style="border:1px solid ${o.kesim===v?'var(--vurgu,#4F46E5)':'var(--cizgi,#D9E1EA)'};background:${o.kesim===v?'var(--vurgu-soft,#EEF2FF)':'transparent'};">
-              <input type="radio" name="foto-kesim" value="${v}" ${o.kesim===v?'checked':''} class="mt-0.5"
-                onchange="fotoCerceveKesimSec('${v}')">
-              <span><b>${l}</b><br><span class="text-[11.5px]" style="color:var(--metin-soft);">${aciklama}</span></span>
-            </label>
-          `).join('')}
-        </div>
-      </div>
-      ${o.kesim!=='kirp'?`
-      <div class="sm:col-span-2">
-        <label class="form-label">Boşlukların zemin rengi</label>
-        <div class="flex flex-wrap items-center gap-2">
-          ${[['#ffffff','Beyaz'],['#f3f4f6','Açık gri'],['#e8eef7','Açık mavi'],['#111111','Siyah']].map(([v,l])=>`
-            <button type="button" class="btn-${o.zemin===v?'vurgu':'secondary'} text-[12px]"
-              onclick="FOTO_CERCEVE_OTURUM.zemin='${v}';render();">
-              <span style="display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid #999;background:${v};margin-right:4px;"></span>${l}</button>
-          `).join('')}
-          <input type="color" value="${o.zemin}" style="width:38px;height:30px;padding:0;border:1px solid var(--cizgi);border-radius:6px;"
-            onchange="FOTO_CERCEVE_OTURUM.zemin=this.value;render();">
-        </div>
-      </div>`:''}
-      <div class="sm:col-span-2">
-        <label class="flex items-center gap-2 text-[13px] cursor-pointer">
-          <input type="checkbox" ${o.cerceveCizgisi!==false?'checked':''} onchange="FOTO_CERCEVE_OTURUM.cerceveCizgisi=this.checked;render();">
-          Baskıda çerçeve kenarına ince çizgi çiz <span class="text-[11.5px]" style="color:var(--metin-soft);">(nereden keseceğinizi gösterir; yuvarlak ve elips çerçevede kavisi görünür kılar)</span>
-        </label>
-      </div>
-      <div class="sm:col-span-2">
-        <label class="flex items-center gap-2 text-[13px] cursor-pointer">
-          <input type="checkbox" ${o.isimEkle?'checked':''} onchange="FOTO_CERCEVE_OTURUM.isimEkle=this.checked;render({scrollTop:false});">
-          Fotoğrafın altına öğrenci adı ekle (havuzdan seçilebilir)
-        </label>
-      </div>
-    </div>
-    <button class="btn-primary" onclick="FOTO_CERCEVE_OTURUM.hazir=true;render();"><i class="fa-solid fa-arrow-right"></i> Devam et</button>
-  </div>
-  `;
+/** Ekranı yeniler. yalniz: 'kagit' = yalnız kâğıt ve özet (yazı yazarken kutular bozulmaz) */
+function fcCiz(yalniz){
+  if(state.aktifModul !== 'fotoCerceve') return;
+  const y = function(id, h){ const e = document.getElementById(id); if(e) e.innerHTML = h; return e; };
+  if(!document.getElementById('fc-kok')){ render({ scrollTop:false }); return; }
+  y('fc-sag', fcKagitHtml());
+  if(yalniz !== 'kagit'){ y('fc-foto', fcFotoHtml()); y('fc-ayar', fcAyarHtml()); y('fc-yedek', fotoCerceveYedekUyariHtml()); y('fc-duz', fcDuzenleHtml()); fotoCerceveSuruklemeBagla(); }
+  else { y('fc-yon', fcYonHtml()); y('fc-uyari', fcSigmaHtml()); }
 }
+function fcKirli(){ const o = FOTO_CERCEVE_OTURUM; if((o.fotograflar || []).length) o.kirli = true; }
+function fcAyar(alan, deger, yalniz){ FOTO_CERCEVE_OTURUM[alan] = deger; fcKirli(); fcCiz(yalniz); }
+function fotoCerceveKagitSec(k){ FOTO_CERCEVE_OTURUM.sayfa = 0; fcAyar('kagit', k); }
+function fotoCerceveAdetSec(n){ FOTO_CERCEVE_OTURUM.adet = n; fcAyar('adet', fotoCerceveAdet()); }
+function fcSayfa(n){ FOTO_CERCEVE_OTURUM.sayfa = n; fcCiz('kagit'); }
+function fcBuyut(){ FOTO_CERCEVE_OTURUM.buyuk = !FOTO_CERCEVE_OTURUM.buyuk; fcCiz('kagit'); }
 
-function fotoCerceveDuzenHesapla(olcu, yatay){
-  const o = FOTO_CERCEVE_OTURUM;
-  const sayfaW = yatay ? 29.7 : 21.0, sayfaH = yatay ? 21.0 : 29.7; /* A4 cm */
-  const kenar = o.kenarBoslukCm || 1;
-  const gap = o.boslukCm || 0.4;
-  const isimPay = o.isimEkle ? 0.7 : 0;
-  let w = o.genislikCm || 3.5;
-  let h = (o.sekil==='kare' || o.sekil==='yuvarlak') ? w : (o.yukseklikCm || 4.5);
-  if(olcu){ w = olcu.w; h = olcu.h; }
-  const hucreW = w;
-  const hucreH = h + isimPay;
-  /* 0.3 cm güvenlik payı: yazdırırken kartların sayfa kenarında bölünmesini önler */
-  const guvenlik = 0.3;
-  const kullanilabilirW = sayfaW - 2*kenar - guvenlik;
-  const kullanilabilirH = sayfaH - 2*kenar - guvenlik;
-  const kolon = Math.max(1, Math.floor((kullanilabilirW + gap) / (hucreW + gap)));
-  const satir = Math.max(1, Math.floor((kullanilabilirH + gap) / (hucreH + gap)));
-  const sayfaBasina = Math.max(1, kolon * satir);
-  return { kolon, satir, sayfaBasina, w, h, hucreW, hucreH, kenar, gap, isimPay, sayfaW, sayfaH, alanW: kullanilabilirW, alanH: kullanilabilirH };
+/* Üstte sabit duran menü çubuğunun yüksekliği: kâğıt onun altında durur */
+function fcUstPay(){ const k = document.getElementById('fc-kok'), a = document.getElementById('app-shell'); if(k && a) k.style.setProperty('--fc-ust', (window.innerWidth < 768 ? Math.max(0, a.offsetTop) : 0) + 'px'); }
+/* ---- kâğıt ---- */
+function fcKagitHtml(){
+  const o = FOTO_CERCEVE_OTURUM, b = fotoCerceveKagitBilgi(), p = b.paket, d = p.d, n = p.sayfalar.length, l = o.fotograflar, adet = fotoCerceveAdet(), yon = b.yatay ? 'Yatay' : 'Dikey';
+  const s = o.sayfa = Math.max(0, Math.min(n - 1, parseInt(o.sayfa, 10) || 0)), k = p.sayfalar[s] || [], yan = k.filter(function(x){ return x.yan; }).length;
+  const ozet = !p.sigar ? '<b>' + yon + ' A4</b> · bu ölçü sığmıyor' : b.foto ? '<b>' + yon + ' A4 · ' + n + ' sayfa</b> · ' + l.length + ' fotoğraf' + (adet > 1 ? ' × ' + adet : '') : '<b>' + yon + ' A4</b> · bir kâğıda <b>' + p.n + '</b> çerçeve sığar';
+  const alt = !p.sigar ? '' : b.foto ? 'Bu kâğıtta ' + k.length + ' çerçeve' + (yan ? ', ' + yan + ' tanesi yan' : '') + ' · <span id="foto-kirpma-ozet">' + fotoCerceveOzetHtml() + '</span>' : 'Örnek yerleşim' + (yan ? ' · ' + yan + ' çerçeve yan durur' : '') + '. Fotoğraf ekleyince buraya gelir.';
+  return '<div class="fc-ust"><div class="fc-oz" role="status">' + ozet + '<small>' + alt + '</small></div>' +
+      '<button type="button" class="fc-ib" aria-pressed="' + !!o.buyuk + '" title="' + (o.buyuk ? 'Kâğıdı küçült' : 'Kâğıdı büyüt') + '" aria-label="' + (o.buyuk ? 'Kâğıdı küçült' : 'Kâğıdı büyüt') + '" onclick="fcBuyut()"><i class="fa-solid fa-' + (o.buyuk ? 'compress' : 'expand') + '"></i></button>' +
+      '<button type="button" class="fc-ib" title="PDF indir" aria-label="PDF indir" data-eye-done="1" onclick="fcPdf()"' + (b.foto && p.sigar ? '' : ' disabled') + '><i class="fa-solid fa-file-pdf"></i></button>' +
+      '<button type="button" class="btn-vurgu fc-yaz" data-eye-done="1" onclick="fotoCerceveYazdir()"' + (b.foto && p.sigar ? '' : ' disabled') + '><i class="fa-solid fa-print"></i> Yazdır</button></div>' +
+    '<div class="fc-masa' + (o.buyuk ? ' buyuk' : '') + '"><div class="fc-kagit ' + (b.yatay ? 'yatay' : 'dikey') + '" id="fc-kagit" onclick="fcKagitTik(event)" onpointerdown="fcKagitBas(event)" style="aspect-ratio:' + d.sayfaW + '/' + d.sayfaH + ';">' + (p.sigar ? k.map(function(x, i){ return fcKareHtml(x, d, i + 1); }).join('') : fcSigmazHtml(d)) + '</div></div>' +
+    (n > 1 ? '<div class="fc-sf"><button type="button" class="fc-ib" aria-label="Önceki sayfa" onclick="fcSayfa(' + (s - 1) + ')"' + (s ? '' : ' disabled') + '><i class="fa-solid fa-chevron-left"></i></button><span>' + 'Sayfa ' + (s + 1) + ' / ' + n + '</span><button type="button" class="fc-ib" aria-label="Sonraki sayfa" onclick="fcSayfa(' + (s + 1) + ')"' + (s < n - 1 ? '' : ' disabled') + '><i class="fa-solid fa-chevron-right"></i></button></div>' : '');
 }
-
-function renderFotoCerceveCalisma(){
-  const o = FOTO_CERCEVE_OTURUM;
-  const duzen = fotoCerceveDuzenHesapla();
-  const paket = o.fotograflar.length ? fotoCerceveSayfalar() : null, sayfaSayisi = paket ? paket.sayfalar.length : 0, adet = fotoCerceveAdet();
-
-  const kartlar = o.fotograflar.map((f,i) => `
-    <div class="foto-cerceve-kart" data-idx="${i}" style="width:max(${fotoCerceveKartOlcu(f, duzen).w}cm, 132px);max-width:100%;">
-      ${fotoCerceveGorselHtml(f, i, fotoCerceveKartOlcu(f, duzen).w, fotoCerceveKartOlcu(f, duzen).h, true)}
-      ${o.isimEkle ? (() => {
-        const ogrList = (typeof tumOgrenciler === 'function') ? tumOgrenciler() : [];
-        const adlar = ogrList.map(x => x.adSoyad).filter(Boolean);
-        const mevcut = f.ad || '';
-        const listede = adlar.includes(mevcut);
-        return `<select class="form-input text-[11px] mt-1 py-0.5" onchange="fotoCerceveIsimSec(${i},this)">
-          <option value="">— Öğrenci seç —</option>
-          ${adlar.map(ad => `<option value="${escapeHtml(ad)}" ${mevcut===ad?'selected':''}>${escapeHtml(ad)}</option>`).join('')}
-          <option value="__ozel__" ${mevcut && !listede?'selected':''}>Diğer (elle yaz)...</option>
-        </select>
-        <input class="form-input text-[11px] mt-1 text-center py-0.5" id="foto-isim-ozel-${i}" placeholder="Elle yaz..."
-          value="${mevcut && !listede ? escapeHtml(mevcut) : ''}"
-          style="display:${mevcut && !listede?'block':'none'};"
-          onchange="FOTO_CERCEVE_OTURUM.fotograflar[${i}].ad=this.value;">`;
-      })() : ''}
-      <div class="mt-1" style="min-width:0;">
-        <input type="range" min="0.5" max="3" step="0.05" value="${f.zoom||1}" title="Yakınlaştır / uzaklaştır" aria-label="Yakınlaştır / uzaklaştır"
-          style="display:block;width:100%;min-width:0;margin:0;" oninput="fotoCerceveZoom(${i},this.value)">
-        <div class="foto-kart-durum text-[10px]" style="text-align:center;color:var(--metin-soft);line-height:1.3;">${(() => { const s = fotoCerceveKartOlcu(f, duzen); return fotoCerceveDurumHtml(fotoCerceveKutu(f, s.w, s.h)); })()}</div>
-        <div style="display:flex;justify-content:center;gap:2px;">
-          <button type="button" class="icon-btn" title="Üste hizala (baş kesilmesin)" onclick="fotoCerceveHizala(${i},'ust')"><i class="fa-solid fa-arrows-up-to-line text-[12px]"></i></button>
-          <button type="button" class="icon-btn" title="Ortala" onclick="fotoCerceveHizala(${i},'ortala')"><i class="fa-solid fa-arrows-up-down text-[12px]"></i></button>
-          <button type="button" class="icon-btn" title="Sıfırla (ilk konum)" onclick="fotoCerceveHizala(${i},'sifirla')"><i class="fa-solid fa-rotate-left text-[12px]"></i></button>
-          ${fotoCerceveDonerMi() ? `<button type="button" class="icon-btn" title="Döndür: yalnız bu çerçeve ${(fotoCerceveKartOlcu(f, duzen).w > fotoCerceveKartOlcu(f, duzen).h) ? 'dik' : 'yatay'} olur, fotoğraf dönmez" aria-label="Çerçeveyi döndür" onclick="fotoCerceveDondur(${i})" style="${f.dondur ? 'color:var(--vurgu,#4F46E5);' : ''}"><i class="fa-solid fa-rotate text-[12px]"></i></button>` : ''}
-          <button type="button" class="icon-btn" title="Kaldır" onclick="fotoCerceveSil(${i})"><i class="fa-solid fa-xmark text-[12px]"></i></button>
-        </div>
-      </div>
-    </div>
-  `).join('');
-
-  return `
-  <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
-    <div>
-      <h1 class="panel-baslik">Fotoğraf Çerçeve Baskısı</h1>
-      <p class="text-[13px] mt-1" style="color:var(--metin-soft);">
-        ${FOTO_SEKIL_AD[o.sekil] || o.sekil} · ${duzen.w}${o.kesim==='oranaUy'?'':'×'+duzen.h} cm · ${o.fotograflar.length} fotoğraf${adet > 1 ? ' × ' + adet + ' adet' : ''}
-        · <b>${sayfaSayisi}</b> sayfa${paket ? (paket.d.sayfaW > paket.d.sayfaH ? ' (yatay)' : ' (dikey)') : ''}
-        · <span id="foto-kirpma-ozet">${fotoCerceveOzetHtml()}</span>
-        ${o.kirli ? ' · <span style="color:#B45309;font-weight:600;">yedeklenmedi</span>' : (o.sonYedekTarihi ? ' · yedeklendi' : '')}
-      </p>
-    </div>
-    <div class="flex flex-wrap gap-2">
-      <button class="btn-secondary" onclick="if(FOTO_CERCEVE_OTURUM.kirli && FOTO_CERCEVE_OTURUM.fotograflar.length && !confirm('Yedeklenmemiş fotoğraflar var. Ayarlara dönülürse kaybolabilir. Devam?'))return;FOTO_CERCEVE_OTURUM.hazir=false;render();"><i class="fa-solid fa-sliders"></i> Ayarlar</button>
-      <button class="btn-secondary" onclick="if(confirm('Tüm fotoğraflar silinsin mi?')){fotoCerceveSifirla();FOTO_CERCEVE_OTURUM.hazir=true;render();}"><i class="fa-solid fa-eraser"></i> Temizle</button>
-      <button type="button" class="btn-secondary" onclick="fotoCerceveYedekIndir()"><i class="fa-solid fa-download"></i> Yedekle</button>
-      <button class="btn-vurgu" onclick="fotoCerceveYazdir()" ${!o.fotograflar.length?'disabled':''}><i class="fa-solid fa-print"></i> Yazdır</button>
-    </div>
-  </div>
-  ${fotoCerceveYedekUyariHtml()}
-
-  ${o.fotograflar.length ? `<div class="evrak-panel p-4 mb-4 flex flex-wrap gap-4">${fotoCerceveKagitHtml()}</div>` : ''}
-  <div class="evrak-panel p-4 mb-4">
-    ${fotoCerceveSinifHtml()}${fotoCerceveEksikHtml()}
-    <label class="form-label">Fotoğraf seç (toplu)</label>
-    <input type="file" accept="image/*" multiple class="form-input" onchange="fotoCerceveDosyaSec(this)">
-    <div class="flex flex-wrap items-center gap-2 mt-2">
-      <label class="btn-secondary text-[12px]" style="cursor:pointer;"><i class="fa-solid fa-file-zipper"></i> Arşivden ekle (.zip / .rar)
-        <input type="file" accept=".zip,.rar,application/zip,application/x-zip-compressed,application/x-rar-compressed,application/vnd.rar,application/x-rar" multiple style="display:none;" onchange="fotoArsivSec(this)"></label>
-      <span class="text-[11.5px]" style="color:var(--metin-soft);">Arşivdeki bütün klasörler taranır, fotoğraflar seçilip eklenir. Arşiv bu cihazda açılır.</span>
-    </div>
-    <div class="flex flex-wrap gap-2 mt-2">
-    <button type="button" class="btn-secondary text-[12px]" onclick="fotoCerceveTumunuHizala('ust')"><i class="fa-solid fa-arrows-up-to-line"></i> Tümünü üste hizala</button>
-    <button type="button" class="btn-secondary text-[12px]" onclick="fotoCerceveTumunuHizala('ortala')"><i class="fa-solid fa-arrows-up-down"></i> Tümünü ortala</button>
-    <button type="button" class="btn-secondary text-[12px]" onclick="fotoCerceveTumunuHizala('sifirla')"><i class="fa-solid fa-rotate-left"></i> Tümünü sıfırla</button>
-  </div>
-  <p class="text-[12px] mt-2" style="color:var(--metin-soft);">
-    Fotoğrafı çerçevenin içinde <b>sürükleyerek taşıyın</b>, altındaki çubukla yakınlaştırın ya da uzaklaştırın; ekranda gördüğünüz konum aynen basılır.
-    ${fotoCerceveDonerMi() ? 'Grup fotoğrafı gibi enine fotoğraflarda <b>Döndür</b> <i class="fa-solid fa-rotate"></i> düğmesi yalnız o çerçeveyi yatay yapar.' : ''}
-    ${o.kesim === 'kirp'
-      ? 'Çerçeveden taşan kısım görünmez; kaydırınca ortaya çıkar. Payı olmayan yöne çekince fotoğraf, boşluk kalmayacak kadar kendiliğinden büyür.'
-      : (o.kesim === 'oranaUy'
-        ? 'Fotoğraf çerçeveye tam oturur; sürüklediğinizde boşluk kalmayacak kadar kendiliğinden büyür.'
-        : 'Fotoğraf her yöne serbestçe kayar; boş kalan yer zemin rengiyle dolar, çerçevenin dışına taşan kısım kırpılır.')} <b>Sıfırla</b> ilk hâline döndürür.
-  </p>
-  </div>
-
-  <div class="flex flex-wrap gap-3 mb-4" id="foto-cerceve-galeri">
-    ${o.fotograflar.length ? kartlar : `<div class="bos-durum w-full">Henüz fotoğraf yok. Sınıfın fotoğraflarını getirin, dosya seçin ya da ZIP / RAR arşivinden ekleyin.</div>`}
-  </div>
-  `;
+function fcSigmazHtml(d){ return '<div style="position:absolute;left:0;top:0;width:' + (d.w / d.sayfaW * 100) + '%;height:' + ((d.h + d.isimPay) / d.sayfaH * 100) + '%;border:2px dashed #C62828;background:rgba(198,40,40,.08);border-radius:' + (fotoCerceveOvalMi() ? '50%' : '3px') + ';"></div>'; }
+/** Sığmayan ölçü için uyarı ve sığan en büyük ölçü */
+function fcOneri(){ const d = fotoCerceveDuzenHesapla(), s = fcSigmaOrani(d.w, d.h), a = function(v){ return Math.max(1, Math.floor(v * 10 + 1e-6) / 10); }; return s < 1 ? { w: a(d.w * s), h: a(d.h * s) } : null; }
+function fcSigmaHtml(){
+  if(FOTO_CERCEVE_OTURUM.kesim === 'oranaUy' && FOTO_CERCEVE_OTURUM.fotograflar.length) return '';
+  const n = fcOneri(), d = fotoCerceveDuzenHesapla(), o = FOTO_CERCEVE_OTURUM; if(!n) return '';
+  if(o.kagit === 'dikey' || o.kagit === 'yatay'){ const e = o.kagit; o.kagit = 'oto'; const olur = !fcOneri(); o.kagit = e;
+    if(olur) return '<div class="fc-uy"><span><b>' + fcCm(d.w) + ' × ' + fcCm(d.h) + ' cm ' + e + ' kâğıda sığmıyor,</b> öbür yönde sığıyor.</span><button type="button" class="btn-secondary" onclick="fotoCerceveKagitSec(\'oto\')">Kâğıt yönünü otomatik yap</button></div>'; }
+  return '<div class="fc-uy"><span><b>' + fcCm(d.w) + ' × ' + fcCm(d.h) + ' cm A4’e sığmıyor.</b> Aynı oranda sığan en büyük ölçü ' + fcCm(n.w) + ' × ' + fcCm(n.h) + ' cm.</span><button type="button" class="btn-secondary" onclick="fotoCerceveOlcuSec(' + n.w + ',' + n.h + ')">' + fcCm(n.w) + ' × ' + fcCm(n.h) + ' yap</button></div>';
+}
+/* ---- fotoğraflar ---- */
+function fcFotoHtml(){
+  const o = FOTO_CERCEVE_OTURUM, n = o.fotograflar.length;
+  return '<section class="fc-p"><h2>Fotoğraflar' + (n ? ' <small>' + n + ' fotoğraf' + (o.kirli ? ' · yedeklenmedi' : '') + '</small>' : '') + '</h2>' + fotoCerceveSinifHtml() + fotoCerceveEksikHtml() +
+    '<div class="fc-d"><label class="btn-' + (n ? 'secondary' : 'primary') + '" style="cursor:pointer;"><i class="fa-solid fa-images"></i> Fotoğraf seç<input type="file" accept="image/*" multiple class="fc-gizli" onchange="fotoCerceveDosyaSec(this)"></label>' +
+    '<label class="btn-secondary" style="cursor:pointer;"><i class="fa-solid fa-file-zipper"></i> ZIP / RAR<input type="file" accept=".zip,.rar,application/zip,application/x-zip-compressed,application/x-rar-compressed,application/vnd.rar,application/x-rar" multiple class="fc-gizli" onchange="fotoArsivSec(this)"></label>' +
+    (n ? '<button type="button" class="btn-secondary" onclick="fcTemizle()"><i class="fa-solid fa-eraser"></i> Tümünü sil</button>' : '') + '</div>' +
+    (n ? '<p class="fc-n">Düzenlemek için kâğıttaki fotoğrafa dokunun.</p>' : '') + '</section>';
+}
+function fcTemizle(){ if(!confirm('Tüm fotoğraflar silinsin mi?')) return; fotoCerceveSifirla(); const o = FOTO_CERCEVE_OTURUM; o.kirli = false; o.eksik = []; o.secili = -1; o.sayfa = 0; fcCiz(); }
+/* ---- ayarlar ---- */
+function fcSecim(l, secili, fn){ return '<div class="fc-d">' + l.map(function(x){ const on = x[0] === secili; return '<button type="button" class="fc-c' + (on ? ' on' : '') + '" aria-pressed="' + on + '"' + (x[2] ? ' disabled' : '') + ' onclick="' + fn + '(\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '</div>'; }
+function fcOlcuKutu(ad, id, v, kapali){ return '<div><label class="form-label" for="' + id + '">' + ad + '</label><input id="' + id + '" type="number" inputmode="decimal" min="1" max="' + FC_EN_BUYUK + '" step="0.1" class="form-input" value="' + v + '"' + (kapali ? ' disabled' : '') + ' oninput="fcOlcuYaz(\'' + id + '\')" onchange="fcOlcuYaz(\'' + id + '\',true)"></div>'; }
+/** Ölçü yazılırken kâğıt anında yenilenir; kutudan çıkınca sınırlar uygulanır */
+function fcOlcuYaz(id, bitti){
+  const o = FOTO_CERCEVE_OTURUM, e = document.getElementById(id), v = fcSayi(e.value, 0), en = id === 'fc-en';
+  if(v >= 1){ o[en ? 'genislikCm' : 'yukseklikCm'] = Math.min(FC_EN_BUYUK, v); fotoCerceveOranUygula(en ? 'genislik' : 'yukseklik'); fcKirli(); }
+  if(bitti){ if(v > FC_EN_BUYUK) bildirimGoster('En büyük ölçü ' + FC_EN_BUYUK + ' cm.'); fcCiz(); return; }
+  if(v < 1) return;
+  const y = document.getElementById(en ? 'fc-boy' : 'fc-en'); if(y) y.value = en ? o.yukseklikCm : o.genislikCm;
+  fcCiz('kagit');
+}
+function fcSayiYaz(alan, e, enAz, enCok, bitti){ const v = fcSayi(e.value, NaN); if(isFinite(v) && v >= enAz) FOTO_CERCEVE_OTURUM[alan] = Math.min(enCok, v); else if(bitti && isFinite(v)) FOTO_CERCEVE_OTURUM[alan] = enAz; else if(!bitti) return; if(alan === 'adet') FOTO_CERCEVE_OTURUM.adet = fotoCerceveAdet(); fcKirli(); fcCiz(bitti ? '' : 'kagit'); }
+function fcHazir(){
+  const o = FOTO_CERCEVE_OTURUM, es = o.sekil === 'kare' || o.sekil === 'yuvarlak', yat = !es && o.genislikCm > o.yukseklikCm;
+  return (es ? [3, 3.5, 4, 5, 6, 8, 10] : [[3.5, 4.5], [4.5, 6], [5, 7], [6, 9], [9, 12], [10, 15], [13, 18]].map(function(x){ return yat ? [x[1], x[0]] : x; })).map(function(x){ return es ? [x, x] : x; });
+}
+function fcAyarHtml(){
+  const o = FOTO_CERCEVE_OTURUM, es = o.sekil === 'kare' || o.sekil === 'yuvarlak', yat = o.genislikCm > o.yukseklikCm, n = fotoCerceveAdet();
+  const tik = function(alan, ad, on){ return '<label class="fc-t"><input type="checkbox"' + (on ? ' checked' : '') + ' onchange="fcAyar(\'' + alan + '\',this.checked)"><span>' + ad + '</span></label>'; };
+  const sekil = function(v, s, ad){ return [v, '<i class="fc-s" style="' + s + '"></i>' + ad]; };
+  return '<section class="fc-p"><h2>Çerçeve</h2>' + fcSecim([sekil('yuvarlak', 'width:14px;height:14px;border-radius:50%', 'Yuvarlak'), sekil('elips', 'width:11px;height:15px;border-radius:50%', 'Elips'), sekil('kare', 'width:13px;height:13px', 'Kare'), sekil('dikdortgen', 'width:11px;height:15px', 'Dikdörtgen')], o.sekil, 'fotoCerceveSekilSec') +
+      '<div class="fc-2">' + fcOlcuKutu(o.sekil === 'kare' ? 'Kenar (cm)' : es ? 'Çap (cm)' : 'En (cm)', 'fc-en', o.genislikCm) + (es ? '' : fcOlcuKutu('Boy (cm)', 'fc-boy', o.yukseklikCm)) + '</div>' +
+      '<div class="fc-d fc-kucuk">' + fcHazir().map(function(x){ const on = o.genislikCm === x[0] && o.yukseklikCm === x[1]; return '<button type="button" class="fc-c' + (on ? ' on' : '') + '" aria-pressed="' + on + '" onclick="fotoCerceveOlcuSec(' + x[0] + ',' + x[1] + ')">' + (es ? fcCm(x[0]) : fcCm(x[0]) + ' × ' + fcCm(x[1])) + '</button>'; }).join('') + '</div>' +
+      (es ? '' : '<div class="fc-d fc-ara">' + '<button type="button" class="btn-secondary" onclick="fotoCerceveYon(' + !yat + ')"><i class="fa-solid fa-rotate"></i> ' + (yat ? 'Dik yap' : 'Yatay yap') + '</button><label class="fc-t"><input type="checkbox"' + (o.oranKilidi ? ' checked' : '') + ' onchange="FOTO_CERCEVE_OTURUM.oran=FOTO_CERCEVE_OTURUM.genislikCm/FOTO_CERCEVE_OTURUM.yukseklikCm;fcAyar(\'oranKilidi\',this.checked)"><span>Oranı koru</span></label></div>') +
+      '<div id="fc-uyari">' + fcSigmaHtml() + '</div></section>' +
+    '<section class="fc-p"><h2>Kâğıt</h2><div id="fc-yon">' + fcYonHtml() + '</div>' +
+      '<div class="fc-2"><div><label class="form-label" for="fc-adet">Her fotoğraftan kaç adet?</label><div class="fc-adet"><button type="button" class="btn-secondary" aria-label="Azalt" onclick="fotoCerceveAdetSec(' + (n - 1) + ')"' + (n <= 1 ? ' disabled' : '') + '>−</button><input type="number" id="fc-adet" min="1" max="50" step="1" inputmode="numeric" class="form-input" value="' + n + '" oninput="fcSayiYaz(\'adet\',this,1,50)" onchange="fcSayiYaz(\'adet\',this,1,50,true)"><button type="button" class="btn-secondary" aria-label="Artır" onclick="fotoCerceveAdetSec(' + (n + 1) + ')"' + (n >= 50 ? ' disabled' : '') + '>+</button></div></div>' +
+      '<div><label class="form-label" for="fc-gap">Çerçeve arası (cm)</label><input type="number" id="fc-gap" min="0" max="2" step="0.1" inputmode="decimal" class="form-input" value="' + o.boslukCm + '" oninput="fcSayiYaz(\'boslukCm\',this,0,2)" onchange="fcSayiYaz(\'boslukCm\',this,0,2,true)"></div>' +
+      '<div><label class="form-label" for="fc-kenar">Kâğıt kenarı (cm)</label><input type="number" id="fc-kenar" min="0.3" max="3" step="0.1" inputmode="decimal" class="form-input" value="' + o.kenarBoslukCm + '" oninput="fcSayiYaz(\'kenarBoslukCm\',this,0.3,3)" onchange="fcSayiYaz(\'kenarBoslukCm\',this,0.3,3,true)"></div></div>' +
+      (o.kenarBoslukCm < 0.5 ? '<p class="fc-n" style="color:#8A4B00;">Bazı yazıcılar 0,5 cm’den dar kenarı basamaz. Önce bir sayfa deneyin.</p>' : '') +
+      tik('yanCevir', 'Boş yere sığsın diye bazı çerçeveler yan çevrilebilsin', o.yanCevir !== false) + '</section>' +
+    '<section class="fc-p"><h2>Fotoğrafın çerçeveye yerleşimi</h2>' + [['sigdir', 'Hiç kesme', 'Fotoğrafın tamamı görünür, artan yer zemin rengiyle dolar.'], ['oranaUy', 'Çerçeve fotoğrafa uysun', 'En sabit kalır, boy her fotoğrafın oranından gelir.'], ['kirp', 'Çerçeveyi doldur', 'Bütün çerçeveler dolar, taşan kısım kesilir.']].map(function(x){ const on = o.kesim === x[0]; return '<label class="fc-r' + (on ? ' on' : '') + '"><input type="radio" name="foto-kesim"' + (on ? ' checked' : '') + ' onchange="fotoCerceveKesimSec(\'' + x[0] + '\')"><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></label>'; }).join('') +
+      (o.fotograflar.length ? '<div class="fc-d fc-kucuk"><button type="button" class="btn-secondary" onclick="fotoCerceveTumunuHizala(\'ust\')">Tümünü üste al</button><button type="button" class="btn-secondary" onclick="fotoCerceveTumunuHizala(\'ortala\')">Tümünü ortala</button><button type="button" class="btn-secondary" onclick="fotoCerceveTumunuHizala(\'sifirla\')">Tümünü sıfırla</button></div>' : '') +
+      (o.kesim !== 'kirp' ? '<div class="fc-d fc-ara"><span class="form-label" style="margin:0;">Zemin</span>' + [['#ffffff', 'Beyaz'], ['#f3f4f6', 'Açık gri'], ['#111827', 'Siyah']].map(function(x){ return '<button type="button" class="fc-c' + (o.zemin === x[0] ? ' on' : '') + '" aria-pressed="' + (o.zemin === x[0]) + '" onclick="fcAyar(\'zemin\',\'' + x[0] + '\')">' + x[1] + '</button>'; }).join('') + '<input type="color" aria-label="Başka zemin rengi" value="' + o.zemin + '" oninput="fcAyar(\'zemin\',this.value,\'kagit\')" onchange="fcAyar(\'zemin\',this.value)"></div>' : '') + '</section>' +
+    '<section class="fc-p"><h2>Baskı</h2>' + tik('cerceveCizgisi', 'Çerçevenin kenarına ince kesme çizgisi çiz', o.cerceveCizgisi !== false) + tik('isimEkle', 'Fotoğrafın altına öğrenci adını yaz', o.isimEkle) + '</section>';
+}
+function fcYonHtml(){
+  const o = FOTO_CERCEVE_OTURUM, b = fotoCerceveKagitBilgi(), sec = o.kagit === 'dikey' || o.kagit === 'yatay' ? o.kagit : 'oto', fark = b.foto && b.dik.sigar && b.yat.sigar ? b.yat.n - b.dik.n : 0;
+  const say = function(x){ return !x.sigar ? ' · sığmaz' : b.foto ? ' · ' + x.n + ' sayfa' : ' · ' + x.n + ' çerçeve'; };
+  let not = ''; if(sec === 'dikey' && fark < 0) not = 'Yatay seçilirse ' + -fark + ' sayfa azalır.'; if(sec === 'yatay' && fark > 0) not = 'Dikey seçilirse ' + fark + ' sayfa azalır.';
+  return fcSecim([['oto', 'Otomatik (en az kâğıt)'], ['dikey', '<i class="fc-s" style="width:10px;height:14px"></i>Dikey' + say(b.dik)], ['yatay', '<i class="fc-s" style="width:14px;height:10px"></i>Yatay' + say(b.yat)]], sec, 'fotoCerceveKagitSec') + (not ? '<p class="fc-n" style="color:#8A4B00;">' + not + '</p>' : '');
+}
+/* ---- seçili fotoğrafı düzenleme ---- */
+function fcSecFoto(i){
+  const o = FOTO_CERCEVE_OTURUM, n = o.fotograflar.length; o.secili = i >= 0 && i < n ? i : -1;
+  if(o.secili >= 0){ const p = fotoCerceveSayfalar().sayfalar, s = p.findIndex(function(x){ return x.some(function(k){ return k.i === i; }); }), bu = p[o.sayfa || 0] || []; if(s >= 0 && !bu.some(function(k){ return k.i === i; })) o.sayfa = s; }
+  fcCiz('kagit'); const e = document.getElementById('fc-duz'); if(e) e.innerHTML = fcDuzenleHtml(); fotoCerceveSuruklemeBagla();
+  /* telefonda düzenleme alttan açılır: kâğıt görünsün diye yukarı alınır */
+  const g = document.getElementById('fc-sag'), a = document.getElementById('app-shell'), pay = a ? a.offsetTop : 0;
+  if(o.secili >= 0 && g && window.innerWidth < 768){ const u = g.getBoundingClientRect().top - pay; if(u > 8) window.scrollBy(0, u); }
+}
+function fcKagitTik(e){ if(fcKagitTik._yut){ fcKagitTik._yut = false; return; } const k = e.target.closest('.fc-k'); if(k) fcSecFoto(+k.dataset.i); }
+function fcDuzenleHtml(){
+  const o = FOTO_CERCEVE_OTURUM, i = o.secili, f = o.fotograflar[i]; if(!f) return '';
+  const s = fotoCerceveKartOlcu(f), k = fotoCerceveKutu(f, s.w, s.h), en = 168 * Math.min(1, s.w / s.h), n = o.fotograflar.length, B = function(ic, ad, fn, on){ return '<button type="button" class="fc-ib' + (on ? ' on' : '') + '" title="' + ad + '" aria-label="' + ad + '" onclick="' + fn + '"><i class="fa-solid fa-' + ic + '"></i></button>'; };
+  let isim = '';
+  if(o.isimEkle){ const l = tumOgrenciler().map(function(x){ return x.adSoyad; }).filter(Boolean), v = l.indexOf(f.ad || '') >= 0;
+    isim = '<select class="form-input" data-evd="disi" aria-label="Öğrenci seç" onchange="fotoCerceveIsimSec(' + i + ',this);fcCiz(\'kagit\')"><option value="">— Öğrenci seç —</option>' + l.map(function(a){ return '<option value="' + escapeHtml(a) + '"' + (f.ad === a ? ' selected' : '') + '>' + escapeHtml(a) + '</option>'; }).join('') + '<option value="__ozel__"' + (f.ad && !v ? ' selected' : '') + '>Diğer (elle yaz)</option></select><input class="form-input" id="foto-isim-ozel-' + i + '" aria-label="Adı elle yaz" placeholder="Adı yazın" value="' + (f.ad && !v ? escapeHtml(f.ad) : '') + '" style="display:' + (f.ad && !v ? 'block' : 'none') + ';" oninput="FOTO_CERCEVE_OTURUM.fotograflar[' + i + '].ad=this.value;fcKirli();fcCiz(\'kagit\')">'; }
+  return '<div class="fc-e foto-cerceve-kart" role="dialog" aria-label="' + (i + 1) + '. fotoğrafı düzenle"><div class="fc-eb">' + B('chevron-left', 'Önceki fotoğraf', 'fcSecFoto(' + (i > 0 ? i - 1 : n - 1) + ')') + '<b>Fotoğraf ' + (i + 1) + ' / ' + n + '</b>' + B('chevron-right', 'Sonraki fotoğraf', 'fcSecFoto(' + (i < n - 1 ? i + 1 : 0) + ')') + '<button type="button" class="btn-primary" onclick="fcSecFoto(-1)">Bitti</button></div>' +
+    '<div class="fc-eg"><div class="fc-em"><div class="foto-cerceve-maske" data-idx="' + i + '" style="width:' + en.toFixed(1) + 'px;aspect-ratio:' + s.w + '/' + s.h + ';border-radius:' + (fotoCerceveOvalMi() ? '50%' : '4px') + ';background:' + (o.zemin || '#fff') + ';touch-action:none;cursor:grab;"><img src="' + f.url + '" alt="" draggable="false" onload="fotoCerceveBoyutYakala(' + i + ',this)" style="' + fotoCerceveImgStil(f, k) + '"></div></div>' +
+    '<div class="fc-ek"><div class="fc-n" style="margin:0;">Fotoğrafı sürükleyip taşıyın.</div><label class="form-label" style="margin:0;">Yakınlaştır<input type="range" min="0.5" max="3" step="0.05" value="' + (f.zoom || 1) + '" oninput="fotoCerceveZoom(' + i + ',this.value)"></label><div class="foto-kart-durum">' + fotoCerceveDurumHtml(k) + '</div>' +
+    '<div class="fc-d" style="margin:0;">' + B('arrows-up-to-line', 'Üste al (baş kesilmesin)', 'fotoCerceveHizala(' + i + ',\'ust\')') + B('arrows-up-down', 'Ortala', 'fotoCerceveHizala(' + i + ',\'ortala\')') + B('rotate-left', 'Sıfırla', 'fotoCerceveHizala(' + i + ',\'sifirla\')') + (fotoCerceveDonerMi() ? B('rotate', 'Yalnız bu çerçeveyi ' + (s.w > s.h ? 'dik' : 'yatay') + ' yap', 'fotoCerceveDondur(' + i + ')', f.dondur) : '') + B('trash', 'Fotoğrafı sil', 'fotoCerceveSil(' + i + ')') + '</div>' + isim + '</div></div></div>';
+}
+/* Bilgisayarda fotoğraf doğrudan kâğıt üzerinde de sürüklenir (telefonda kâğıda dokunmak seçer, sayfa kaymaya devam eder) */
+function fcKagitBas(e){
+  const k = e.target.closest('.fc-k'); if(!k || e.pointerType !== 'mouse' || e.button !== 0) return;
+  const i = +k.dataset.i, f = FOTO_CERCEVE_OTURUM.fotograflar[i], m = k.querySelector('.fc-m'), yan = !!k.dataset.yan; if(!f || !f.dogalW) return;
+  e.preventDefault(); const s = fotoCerceveKartOlcu(f), q = fotoCerceveKutu(f, s.w, s.h), r = m.getBoundingClientRect(), x0 = e.clientX, y0 = e.clientY, b = { sol: q.sol, ust: q.ust, W: q.W, H: q.H, W1: q.W1, H1: q.H1, serbest: q.serbest, px: fotoCerceveOran01(f.konumX, 0.5), py: fotoCerceveOran01(f.konumY, 0.5) }; let oldu = false;
+  const git = function(v){ const dx = v.clientX - x0, dy = v.clientY - y0; if(!oldu && Math.hypot(dx, dy) < 4) return; if(!oldu){ oldu = true; document.body.style.cursor = 'grabbing'; }
+    if(yan) fotoCerceveTasi(f, b, dy / r.height, -dx / r.width); else fotoCerceveTasi(f, b, dx / r.width, dy / r.height); FOTO_CERCEVE_OTURUM.kirli = true; fotoCerceveKonumUygula(i); };
+  const bit = function(){ window.removeEventListener('pointermove', git); window.removeEventListener('pointerup', bit); window.removeEventListener('pointercancel', bit); document.body.style.cursor = ''; if(oldu){ fcKagitTik._yut = true; setTimeout(function(){ fcKagitTik._yut = false; }, 60); fcSecFoto(i); } };
+  window.addEventListener('pointermove', git); window.addEventListener('pointerup', bit); window.addEventListener('pointercancel', bit);
+}
+function fcStil(){
+  return '<style>body{overflow-x:clip!important;overflow-y:visible!important}#fc-kok{padding-bottom:12px}.fc-duzen{display:flex;flex-direction:column;gap:12px;margin-top:8px}' +
+  '.fc-sag{position:sticky;top:var(--fc-ust,0px);z-index:20;background:var(--fc-zemin,#F7F3EA);padding:8px 0;margin:0 -4px;border-bottom:1px solid var(--cizgi)}.fc-ust{display:flex;align-items:center;gap:8px;padding:0 4px 8px}.fc-oz{flex:1;min-width:0;font-size:14px;line-height:1.3;color:var(--koyu-3)}.fc-oz small{display:block;font-size:12px;color:var(--metin-soft)}' +
+  '.fc-ib{width:40px;height:40px;flex:0 0 40px;border:1px solid var(--cizgi-koyu,#b9ae93);border-radius:9px;background:#fff;color:var(--koyu-3);cursor:pointer}.fc-ib:disabled,.fc-yaz:disabled{opacity:.4;cursor:default}.fc-ib.on{background:#1F4E46;color:#fff;border-color:#1F4E46}' +
+  '.fc-masa{overflow:hidden;background:#D9DDE1;border-radius:10px;padding:8px;display:flex;justify-content:center}.fc-kagit{position:relative;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.35);container-type:inline-size;flex:0 0 auto;--by:34vh}.fc-kagit.dikey{width:min(100%,calc(var(--by) * .70707))}.fc-kagit.yatay{width:min(100%,calc(var(--by) * 1.41428))}@supports(height:1svh){.fc-kagit{--by:34svh}}.fc-masa.buyuk .fc-kagit{width:100%!important;max-width:620px}' +
+  '.fc-k{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer}.fc-k.on{outline:3px solid #C2410C;outline-offset:1px;z-index:2;border-radius:3px}.fc-k:focus-visible{outline:3px solid #1D4ED8;outline-offset:1px;z-index:2}.fc-k img{pointer-events:none}.fc-no{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(7px,2.6cqw,15px);color:#6B7480}' +
+  '.fc-sf{display:flex;align-items:center;justify-content:center;gap:12px;padding-top:8px;font-size:13.5px;font-weight:600}.fc-p{border:1px solid var(--cizgi);background:#fff;border-radius:10px;padding:12px;margin-bottom:10px}.fc-p h2{font-size:15.5px;font-weight:700;color:var(--koyu-3);margin:0 0 9px}.fc-p h2 small{font-size:12.5px;font-weight:400;color:var(--metin-soft);margin-left:4px}' +
+  '.fc-d{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.fc-kucuk{margin-top:9px}.fc-ara{margin-top:10px;gap:12px}.fc-c{border:1px solid var(--cizgi-koyu,#b9ae93);background:#fff;color:var(--koyu-3);border-radius:9px;padding:7px 11px;font-size:13px;min-height:38px;cursor:pointer}.fc-c.on{background:#1F4E46;border-color:#1F4E46;color:#fff;font-weight:600}.fc-s{display:inline-block;border:1.6px solid currentColor;border-radius:2px;margin-right:6px;vertical-align:-2px}' +
+  '.fc-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px;align-items:end}.fc-adet{display:flex;gap:6px}.fc-adet input{width:60px;text-align:center;flex:1;min-width:0}.fc-adet button{min-width:40px;justify-content:center}.fc-t{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;margin-top:10px;cursor:pointer}.fc-t input{width:18px;height:18px;flex:0 0 18px}.fc-ara .fc-t{margin-top:0;align-items:center}' +
+  '.fc-r{display:flex;gap:9px;border:1px solid var(--cizgi);border-radius:9px;padding:9px 10px;margin-bottom:6px;cursor:pointer;font-size:13.5px}.fc-r.on{border-color:#1F4E46;background:#F0F6F4}.fc-r small{display:block;font-size:12.5px;color:var(--metin-soft)}.fc-r input{margin-top:3px}.fc-n{font-size:12.5px;color:var(--metin-soft);margin:8px 0 0}.fc-uy{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;border:1px solid #D98080;background:#FDEEEE;color:#7F1414;border-radius:9px;padding:9px 10px;font-size:13px}.fc-uy span{flex:1;min-width:190px}.fc-gizli{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.fc-p input[type=color]{width:42px;height:36px;padding:2px;border:1px solid var(--cizgi);border-radius:8px;background:#fff}' +
+  '.fc-e{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#fff;border-top:2px solid #C2410C;box-shadow:0 -6px 20px rgba(0,0,0,.22);padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto;border-radius:14px 14px 0 0}.fc-eb{display:flex;align-items:center;gap:8px;margin-bottom:8px}.fc-eb b{font-size:14px;min-width:0}.fc-eb .btn-primary{margin-left:auto}.fc-eg{display:flex;gap:14px;align-items:center}.fc-em{flex:0 0 168px;height:168px;display:flex;align-items:center;justify-content:center;background:#E7EAED;border-radius:8px}.fc-em .foto-cerceve-maske{position:relative;overflow:hidden;box-sizing:border-box;border:1px solid #9aa0a6}.fc-ek{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}.fc-ek input[type=range]{display:block;width:100%;margin:4px 0 0}.foto-kart-durum{font-size:12.5px;color:var(--metin-soft)}#fc-kok:has(.fc-e){padding-bottom:270px}' +
+  '@media(min-width:768px){.fc-duzen{flex-direction:row-reverse;align-items:flex-start}.fc-sag{flex:1 1 52%;min-width:0;border-bottom:0;padding:4px 0}.fc-sol{flex:1 1 48%;min-width:0}.fc-kagit{--by:calc(100vh - 215px)}.fc-masa{padding:16px}#fc-duz{position:sticky;bottom:10px;z-index:30}.fc-e{position:static;border:2px solid #C2410C;border-radius:12px;max-width:none}#fc-kok:has(.fc-e){padding-bottom:12px}}</style>';
 }
 
 function fotoCerceveDosyaSec(input){
@@ -45685,10 +45675,7 @@ function fotoCerceveDosyalariEkle(files){
 }
 function fotoCerceveEklemeBitti(){
   FOTO_CERCEVE_OTURUM.kirli = true;
-  render();
-  setTimeout(function(){
-    fotoCerceveSuruklemeBagla();
-  }, 50);
+  fcCiz();
 }
 function fotoCerceveKayitEkle(file, dosyaAdi, gw, gh){
   {
@@ -45729,20 +45716,22 @@ function fotoCerceveIsimSec(i, sel){
 function fotoCerceveSil(i){
   const f = FOTO_CERCEVE_OTURUM.fotograflar[i];
   if(f){ try{ URL.revokeObjectURL(f.url); }catch(e){} }
-  FOTO_CERCEVE_OTURUM.fotograflar.splice(i,1);
-  FOTO_CERCEVE_OTURUM.kirli = true;
-  render();
-  setTimeout(fotoCerceveSuruklemeBagla, 50);
+  const o = FOTO_CERCEVE_OTURUM; o.fotograflar.splice(i,1);
+  o.kirli = o.fotograflar.length > 0; o.secili = -1;
+  fcCiz();
 }
 
 /** Bir fotoğrafın konumunu ekranda günceller (yeniden çizmeden). */
 function fotoCerceveKonumUygula(i){
   const o = FOTO_CERCEVE_OTURUM, f = o.fotograflar[i];
-  const maske = document.querySelector('.foto-cerceve-maske[data-idx="' + i + '"]');
-  const img = maske && maske.querySelector('img');
-  if(!f || !img) return;
+  if(!f) return;
   const olcu = fotoCerceveKartOlcu(f);
   const k = fotoCerceveKutu(f, olcu.w, olcu.h);
+  document.querySelectorAll('#fc-kagit .fc-k[data-i="' + i + '"] img').forEach(function(x){ x.style.cssText = fotoCerceveImgStil(f, k); });
+  const ozetK = document.getElementById('foto-kirpma-ozet'); if(ozetK) ozetK.innerHTML = fotoCerceveOzetHtml();
+  const maske = document.querySelector('.foto-cerceve-maske[data-idx="' + i + '"]');
+  const img = maske && maske.querySelector('img');
+  if(!img) return;
   img.style.cssText = fotoCerceveImgStil(f, k);
   maske.style.touchAction = k.tasinir ? 'none' : 'auto';
   if(!maske._fotoSurukle) maske.style.cursor = k.tasinir ? 'grab' : 'default';
@@ -45752,8 +45741,6 @@ function fotoCerceveKonumUygula(i){
     if(durum) durum.innerHTML = fotoCerceveDurumHtml(k);
     if(kaydirici) kaydirici.value = k.z;
   }
-  const ozet = document.getElementById('foto-kirpma-ozet');
-  if(ozet) ozet.innerHTML = fotoCerceveOzetHtml();
 }
 function fotoCerceveDurumHtml(k){
   return '%' + Math.round(k.z * 100) + ' · ' + (k.kirpiliyor ? '<span style="color:#B45309;">kırpılıyor</span>' : k.kose ? '<span style="color:#B45309;">yalnız köşeler kesiliyor</span>' : '<span style="color:#2E7D32;">tamamı görünüyor</span>');
@@ -45833,6 +45820,7 @@ function fotoCerceveTasi(f, b, dx, dy){
 }
 /** Sürükleyerek taşıma — bütün yerleşim seçeneklerinde, her yöne çalışır (fare ve dokunmatik). */
 function fotoCerceveSuruklemeBagla(){
+  fcUstPay();
   document.querySelectorAll('.foto-cerceve-maske').forEach(function(mask){
     if(mask._fotoBagli) return;
     mask._fotoBagli = true;
@@ -45859,54 +45847,6 @@ function fotoCerceveSuruklemeBagla(){
     mask.addEventListener('pointerup', bitir);
     mask.addEventListener('pointercancel', bitir);
   });
-}
-
-function fotoCerceveYazdir(){
-  const o = FOTO_CERCEVE_OTURUM;
-  if(!o.fotograflar.length){ bildirimGoster('Fotoğraf yok.', true); return; }
-  const paket = fotoCerceveSayfalar();
-  const d = paket.d;
-  const sayfalar = paket.sayfalar;
-  if(!sayfalar.length){ bildirimGoster('Yerleşim hesaplanamadı.', true); return; }
-
-  const sayfaHtml = sayfalar.map(function(grup, si){
-    const hucreler = grup.map(function(k){
-      const f = k.f;
-      const isimHtml = o.isimEkle
-        ? (f.ad
-            ? '<div style="font-size:8pt;margin-top:2mm;line-height:1.2;page-break-inside:avoid;break-inside:avoid;">' + escapeHtml(f.ad) + '</div>'
-            : '<div style="height:6mm;"></div>')
-        : '';
-      const kartStil = 'width:' + k.w + 'cm;text-align:center;page-break-inside:avoid;break-inside:avoid;' +
-        '-webkit-column-break-inside:avoid;display:inline-block;vertical-align:top;box-sizing:border-box;';
-      return '<div class="foto-baski-kart" style="' + kartStil + '">' +
-        fotoCerceveGorselHtml(f, k.i, k.w, k.h, false) +
-        isimHtml +
-      '</div>';
-    }).join('');
-    const sonSayfa = si === sayfalar.length - 1;
-    return '<div class="evrak-sayfa foto-baski-sayfa" style="' +
-      'padding:' + d.kenar + 'cm;box-sizing:border-box;' +
-      'width:' + d.sayfaW * 10 + 'mm;min-height:' + d.sayfaH * 10 + 'mm;max-height:' + d.sayfaH * 10 + 'mm;overflow:hidden;' +
-      'page-break-after:' + (sonSayfa ? 'auto' : 'always') + ';' +
-      'page-break-inside:avoid;break-after:' + (sonSayfa ? 'auto' : 'page') + ';">' +
-      '<div style="display:flex;flex-wrap:wrap;gap:' + d.gap + 'cm;align-content:flex-start;align-items:flex-start;max-width:' + (d.alanW + 0.02).toFixed(2) + 'cm;">' +
-        hucreler +
-      '</div>' +
-    '</div>';
-  }).join('');
-
-  const stil = '<style>' +
-    '@page{size:A4 ' + (d.sayfaW > d.sayfaH ? 'landscape' : 'portrait') + ';margin:0;}' +
-    '@media print{' +
-      '.foto-baski-sayfa{page-break-after:always;page-break-inside:avoid;}' +
-      '.foto-baski-sayfa:last-child{page-break-after:auto;}' +
-      '.foto-baski-kart{page-break-inside:avoid!important;break-inside:avoid!important;}' +
-      '.foto-baski-maske{page-break-inside:avoid!important;break-inside:avoid!important;}' +
-      'img{page-break-inside:avoid!important;break-inside:avoid!important;}' +
-    '}' +
-  '</style>';
-  portalPrint(stil + sayfaHtml);
 }
 
 /** Blob/data URL → data URL (yedek için) */
@@ -45971,6 +45911,7 @@ function fotoCerceveYedekIndir(){
     kenarBoslukCm: o.kenarBoslukCm,
     isimEkle: o.isimEkle,
     kagit: o.kagit,
+    yanCevir: o.yanCevir !== false,
     adet: o.adet,
     kesim: o.kesim,
     cerceveCizgisi: o.cerceveCizgisi,
@@ -46016,7 +45957,7 @@ function fotoCerceveYedekIndir(){
     o.kirli = false;
     o.sonYedekTarihi = tarih + ' ' + new Date().toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
     if(typeof bildirimGoster==='function') bildirimGoster('Fotoğraf çerçeve yedeği indirildi.');
-    render();
+    fcCiz();
   }).catch(function(err){
     console.error(err);
     if(typeof bildirimGoster==='function') bildirimGoster('Yedek oluşturulamadı. Fotoğraflar okunamadı.', true);
@@ -46044,7 +45985,7 @@ function fotoCerceveYedekYukle(input){
       const o = FOTO_CERCEVE_OTURUM;
       (o.fotograflar||[]).forEach(function(f){ try{ URL.revokeObjectURL(f.url); }catch(e){} });
       if(ham.ayarlar && typeof ham.ayarlar==='object'){
-        ['sekil','genislikCm','yukseklikCm','oranKilidi','oran','boslukCm','kenarBoslukCm','isimEkle','kagit','adet','kesim','cerceveCizgisi','zemin'].forEach(function(k){
+        ['sekil','genislikCm','yukseklikCm','oranKilidi','oran','boslukCm','kenarBoslukCm','isimEkle','kagit','yanCevir','adet','kesim','cerceveCizgisi','zemin'].forEach(function(k){
           if(ham.ayarlar[k] !== undefined) o[k] = ham.ayarlar[k];
         });
       }
@@ -46065,12 +46006,12 @@ function fotoCerceveYedekYukle(input){
         }
         return k;
       }).filter(function(f){ return !!f.url; });
-      o.hazir = true;
+      o.secili = -1; o.sayfa = 0; o.eksik = [];
+      o.fotograflar.forEach(function(k){ const ic = new Image(); ic.onload = function(){ k.dogalW = ic.naturalWidth; k.dogalH = ic.naturalHeight; fotoCerceveYenileBekle(); }; ic.src = k.url; });
       o.kirli = false;
       o.sonYedekTarihi = (ham.yedekTarihi||'').slice(0,16).replace('T',' ') || null;
       if(typeof bildirimGoster==='function') bildirimGoster(o.fotograflar.length + ' fotoğraf yüklendi.');
-      render();
-      setTimeout(function(){ if(typeof fotoCerceveSuruklemeBagla==='function') fotoCerceveSuruklemeBagla(); }, 80);
+      fcCiz();
     }catch(err){
       console.error(err);
       if(typeof bildirimGoster==='function') bildirimGoster('Yedek okunamadı.', true);
