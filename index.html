@@ -3597,7 +3597,7 @@ function bilgiAc() {
   if (hedef) dugmeler.push({ ad: ad + ' →', sinif: 'btn-hayalet', tik: () => { modalKapat(); hedef.git(); } });
   if (BLG.liste.length > 1) dugmeler.push({ ad: 'Sonraki bilgi ›', sinif: 'btn-dolu', tik: () => { bilgiSonraki(); bilgiAc(); } });
   modalAc('📢 Bunu biliyor muydunuz?', `<p style="margin:0;font-size:16px;font-weight:700;line-height:1.45">${kacis(x.cumle)}</p>
-    ${x.aciklama ? `<p style="margin:10px 0 0">${kacis(x.aciklama)}</p>` : ''}
+    ${x.aciklama ? `<p style="margin:10px 0 0;white-space:pre-line">${kacis(x.aciklama)}</p>` : ''}
     ${x.not ? `<div class="ortak-not" style="margin-top:10px">📝 ${kacis(x.not)}</div>` : ''}
     ${x.kaynak ? `<p class="bk-kaynak"><b>Kaynak:</b> ${kacis(x.kaynak)}</p>` : ''}`, dugmeler);
 }
